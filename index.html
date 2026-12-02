@@ -748,7 +748,7 @@ body.sitelk header nav,body.sitelk .side,body.sitelk #jkmini{visibility:hidden}
 .jkib.jkpp{width:36px;height:36px;border:1px solid var(--fg)}.jkib.jkpp svg{width:12px;height:12px}
 .jkvol{margin-left:auto;display:flex;align-items:center;gap:4px}
 .jkvol .jkib svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.jkvol input{width:76px;height:16px;margin:0;padding:0;border:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;--v:21%}
+.jkvol input{width:76px;height:16px;margin:0;padding:0;border:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;--v:20%}
 .jkvol input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(var(--fg),var(--fg)) 0/var(--v) 100% no-repeat,var(--line)}
 .jkvol input::-moz-range-track{height:2px;background:var(--line)}.jkvol input::-moz-range-progress{height:2px;background:var(--fg)}
 .jkls{max-height:240px;overflow:auto;margin:10px 0 0;padding:4px 0;list-style:none;border-top:1px solid var(--line)}
@@ -799,7 +799,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;heigh
 input[type=range]::-moz-range-thumb{width:10px;height:6px;border:0;border-radius:0;background:var(--fg)}
 input[type=range]:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
 /* the music volume: filled to the level, handle only on hover */
-input.jkr{--v:21%}
+input.jkr{--v:20%}
 input.jkr::-webkit-slider-runnable-track{background:linear-gradient(var(--fg),var(--fg)) 0/var(--v) 100% no-repeat,var(--line)}
 input.jkr::-moz-range-progress{height:2px;background:var(--fg)}
 input.jkr::-webkit-slider-thumb{opacity:0;transition:opacity .15s}input.jkr::-moz-range-thumb{opacity:0;transition:opacity .15s}
@@ -1660,6 +1660,10 @@ html.mlock,html.mlock body{overflow:hidden}
 /* a blank line (an empty paragraph) is a small scene gap, and the paragraph after it starts flush */
 .pg p.gap{height:.7em;margin:0;overflow:hidden;line-height:0;color:transparent}
 .pg p.gap+p{text-indent:0}
+/* iPhone/iPad: the browser ignores volume set by a page (only the side buttons work), so the slider is not shown there */
+html.ios input.jkr{display:none}
+/* memo grid: cards show only the text; title and tags appear when the memo is opened */
+.msh .mst{display:none}.msh .msf .tg{display:none}.msh .msf:not(:has(.vb)){display:none}
 /* phone editor: the header wraps to two rows so SAVE stays on screen */
 @media(max-width:700px){.win .wh{flex-wrap:wrap;row-gap:6px;padding-top:calc(env(safe-area-inset-top,0px) + 6px);padding-bottom:6px;gap:6px}
  .win .wh .gh{padding:0 6px}.win .wh b.nm{white-space:nowrap;font-size:10px}.win .wh .vsg{order:5;flex:1 1 60%;display:flex}.win .wh .vsg button{flex:1;padding:0 6px}
@@ -1719,7 +1723,7 @@ setTimeout(function(){if(el.parentNode&&!done)gone()},8000);
 <div class="shell">
 <aside class="side"><div class="im" id="im"></div></aside>
 <div class="col">
-<header><nav><a href="#/" data-n="">check</a><a href="#/posts" data-n="posts">e4</a><a href="#/log" data-n="log">e5</a><a href="#/memo" data-n="memo">f4</a><a href="#/lines" data-n="lines">exf4</a><a href="#/gallery" data-n="gallery">?!</a></nav><script>document.querySelectorAll('nav a').forEach(function(a){a.dataset.t=a.textContent});try{var LM=JSON.parse(localStorage.getItem('e4lkm')||'{}'),SC={'':'home',posts:'post',log:'log',memo:'memo',lines:'line',gallery:'gallery'};document.querySelectorAll('nav a').forEach(function(a){if(LM[SC[a.dataset.n]]==='private')a.hidden=true})}catch(e){}</script><span class="hr"><span class="hcap"><span data-k="mate">mate</span><span data-k="puzzle">puzzle</span></span><span class="hpcs"><button class="hp" id="mateNav" data-k="mate" aria-label="Mate" title="Mate">#</button><button class="hp" id="puzzleNav" data-k="puzzle" aria-label="Puzzle" title="Puzzle"><svg class="bolt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.8 1.2L3.6 8.8h3.9l-1 5.8 5.9-7.7H8.6z"/></svg></button></span><button class="ib" id="theme" aria-label="Toggle theme"></button></span></header>
+<header><nav><a href="#/" data-n="">check</a><a href="#/posts" data-n="posts">e4</a><a href="#/log" data-n="log">e5</a><a href="#/memo" data-n="memo">f4</a><a href="#/lines" data-n="lines">exf4</a><a href="#/gallery" data-n="gallery">?!</a></nav><script>if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');</script><script>document.querySelectorAll('nav a').forEach(function(a){a.dataset.t=a.textContent});try{var LM=JSON.parse(localStorage.getItem('e4lkm')||'{}'),SC={'':'home',posts:'post',log:'log',memo:'memo',lines:'line',gallery:'gallery'};document.querySelectorAll('nav a').forEach(function(a){if(LM[SC[a.dataset.n]]==='private')a.hidden=true})}catch(e){}</script><span class="hr"><span class="hcap"><span data-k="mate">mate</span><span data-k="puzzle">puzzle</span></span><span class="hpcs"><button class="hp" id="mateNav" data-k="mate" aria-label="Mate" title="Mate">#</button><button class="hp" id="puzzleNav" data-k="puzzle" aria-label="Puzzle" title="Puzzle"><svg class="bolt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.8 1.2L3.6 8.8h3.9l-1 5.8 5.9-7.7H8.6z"/></svg></button></span><button class="ib" id="theme" aria-label="Toggle theme"></button></span></header>
 <main id="app"></main>
 <footer><button id="lkset" class="lkset" type="button" aria-label="Settings" title="Settings" hidden><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><path d="M14 4v6M6 14v6"/></svg></button><button id="mode" class="mode" type="button">checkmate</button><button id="adm" aria-label="Admin"><svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v5M9.6 4.3h4.8" fill="none"/><path d="M12 8.4C11 6.8 8 6.5 6.5 8.4 5 10.4 6 13 8.2 14.2L7.2 18.2h9.6l-1-4C18 13 19 10.4 17.5 8.4 16 6.5 13 6.8 12 8.4Z"/><path d="M5.8 18.2h12.4v3.4H5.8Z"/></svg></button></footer>
 </div></div>
@@ -2250,7 +2254,7 @@ const lvKeys=s=>{const p=lvData().players[s]||{};return[p.name,p.en,...String(p.
 const lvSideOfTag=i=>{const T=(i.tags||[]).map(t=>String(t).replace(/^#/,'').toLowerCase()),w=lvKeys('w'),b=lvKeys('b'),hw=T.some(t=>w.includes(t)),hb=T.some(t=>b.includes(t));return hw&&!hb?'w':hb&&!hw?'b':null};
 const lvSideOfPrefix=line=>{const m=/^\s*([^:：]{1,24})\s*[:：]\s*(.+)$/.exec(line);if(!m)return null;const k=m[1].trim().toLowerCase();return lvKeys('w').includes(k)?['w',m[2]]:lvKeys('b').includes(k)?['b',m[2]]:null};
 function lvGame(){const L=lvData(),o=cxSpec(L.pgn),Gm=cxPlay(o),n=Math.max(1,Gm.M.length);
- const pend=ITEMS.filter(i=>i.kind==='post'||i.kind==='log').sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)).map(i=>({i,s:lvSideOfTag(i)})),seq=[];
+ const pend=ITEMS.filter(i=>i.kind==='post'||i.kind==='log'||i.kind==='memo').sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)).map(i=>({i,s:lvSideOfTag(i)})),seq=[];
  while(pend.length){const want=seq.length%2?'b':'w';let k=pend.findIndex(x=>!x.s||x.s===want);if(k<0)k=0;seq.push(pend.splice(k,1)[0].i)}
  const game=Math.max(1,Math.ceil(seq.length/n)),chunk=seq.slice((game-1)*n,game*n);return{o,G:Gm,n,seq:chunk,game,base:(game-1)*n}}
 const lvTurn=()=>LVS.cur%2?'b':'w';
@@ -2321,7 +2325,7 @@ const jkList=()=>{const L=lvData();return Array.isArray(L.juke)?L.juke:JK_DEF};
 const jkOwn=()=>{const L=lvData();if(!Array.isArray(L.juke))L.juke=JSON.parse(JSON.stringify(JK_DEF));return L.juke};
 const ytId=u=>{const m=/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/.exec(u||'');return m?m[1]:/^[\w-]{11}$/.test(String(u||'').trim())?String(u).trim():''};
 const ytList=u=>{const m=/[?&]list=([\w-]+)/.exec(u||'');return m?m[1]:''};
-let JKV=21;try{const v=localStorage.getItem('e4vol');if(v!==null)JKV=+v}catch(e){}
+let JKV=20;try{const v=localStorage.getItem('e4vol');if(v!==null)JKV=+v}catch(e){}
 const JK={ai:-1,al:null,cur:0,on:false,mute:false,yt:null,ready:false,loading:false,q:[],busy:0,tick:null,tt:{},t:0,d:0,msg:''};
 const JKI={play:'<svg viewBox="0 0 10 10"><path d="M2.5 1l6.5 4-6.5 4z"/></svg>',pause:'<svg viewBox="0 0 10 10"><path d="M2 1h2.2v8H2zM5.8 1H8v8H5.8z"/></svg>',
  prev:'<svg viewBox="0 0 12 12"><path d="M2 1.5h1.6v9H2zM10.5 1.5v9L4.2 6z"/></svg>',next:'<svg viewBox="0 0 12 12"><path d="M8.4 1.5H10v9H8.4zM1.5 1.5v9L7.8 6z"/></svg>',
@@ -2434,7 +2438,7 @@ document.addEventListener('click',e=>{const mi=e.target.closest&&e.target.closes
  if(!(x=e.target.closest('[data-jkm]')))return;const k=x.dataset.jkm;
  if(k==='o')JK.mo=!JK.mo;
  else if(k==='p')jkToggle();else if(k==='-')jkGo(JK.t>3?JK.cur:Math.max(0,JK.cur-1));else if(k==='+')jkGo(JK.cur+1>=T.length?0:JK.cur+1);
- else if(k==='m'){JK.mute=!JK.mute;if(!JK.mute&&JKV==0)JKV=21;$('#jkmvo').value=JK.mute?0:JKV;jkVolApply()}
+ else if(k==='m'){JK.mute=!JK.mute;if(!JK.mute&&JKV==0)JKV=20;$('#jkmvo').value=JK.mute?0:JKV;jkVolApply()}
  else if(k==='x'){JK.mo=false;jkStop()}
  jkMini()});
 /* arriving on the site: once the entrance animation is gone, the open album starts. Browsers refuse sound before the visitor
@@ -2503,7 +2507,7 @@ document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#
   if(k==='p'){JK.touched=true;jkToggle()}
   else if(k==='-')jkGo(JK.t>3?JK.cur:Math.max(0,JK.cur-1));
   else if(k==='+')jkGo(JK.cur+1>=T.length?0:JK.cur+1);
-  else if(k==='m'){JK.mute=!JK.mute;if(!JK.mute&&JKV==0)JKV=21;$('#jkvo').value=JK.mute?0:JKV;jkVolApply();jkPaint()}
+  else if(k==='m'){JK.mute=!JK.mute;if(!JK.mute&&JKV==0)JKV=20;$('#jkvo').value=JK.mute?0:JKV;jkVolApply();jkPaint()}
   else if(k==='l'){JK.lyOn=!JK.lyOn;JK.lyi=-2;jkLyr()}return}
  if(x=t.closest('#jkbar')){if(!JK.d||!JK.yt)return;const r=x.getBoundingClientRect(),p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));try{JK.yt.seekTo(p*JK.d,true)}catch(z){}JK.t=p*JK.d;return jkBar()}
  if(x=t.closest('[data-jkt]'))return jkGo(+x.dataset.jkt);
