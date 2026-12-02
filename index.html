@@ -1660,6 +1660,9 @@ html.mlock,html.mlock body{overflow:hidden}
 /* a blank line (an empty paragraph) is a small scene gap, and the paragraph after it starts flush */
 .pg p.gap{height:.7em;margin:0;overflow:hidden;line-height:0;color:transparent}
 .pg p.gap+p{text-indent:0}
+/* log body: the same tight rhythm as the archive (paragraphs .45em apart, a blank line is a .7em gap), without the indent */
+.e5b{line-height:1.75}.e5b p{margin:0 0 .45em}.e5b p:has(+:not(p)){margin-bottom:.9em}
+.e5b p.gap{height:.7em;margin:0;overflow:hidden;line-height:0;color:transparent}
 /* editor: unsaved draft offer */
 .edraft{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--soft);font:600 12px var(--sans)}
 .edraft span{margin-right:auto}
@@ -2027,7 +2030,9 @@ const mdE=s=>{HB_ED=true;try{return marked.parse(s||'')}finally{HB_ED=false}};
 marked.use({renderer:{paragraph(t){if(HB_ED)return false;const v=typeof t==='string'?t:(t&&t.text)||'';return /^\s*(&nbsp;|\u00a0|&amp;nbsp;|<br>)*\s*$/.test(v)&&v.trim()?'<p class="gap">&nbsp;</p>\n':false}}});
 /* dialogue lines: "Name|line" or "Name(w)|"line"" — quotes dropped, name in a column beside the line; (w)/(b) puts a white/black square by the name and sticks for that name until changed in the same text */
 let DLS={};
-marked.use({hooks:{preprocess(md){DLS={};return md}},extensions:[{name:'dlg',level:'block',
+/* closing quotes must never start a line (Chrome's keep-all lets them): glue “ ” ‘ ’ to the word beside them with an invisible word joiner (not in the editor, so it never gets saved) */
+const glueQ=t=>String(t).replace(/([^\s\u2060])([”’])/g,'$1\u2060$2').replace(/([“‘])([^\s\u2060])/g,'$1\u2060$2');
+marked.use({hooks:{preprocess(md){DLS={};return HB_ED?md:glueQ(md)}},extensions:[{name:'dlg',level:'block',
  start(src){const m=/(^|\n) {0,3}[A-Za-z][A-Za-z0-9 .'_-]{0,23}?\s*(?:\((?:w|b|white|black|백|흑)\))?\s*\|\s*\S/i.exec(src);return m?m.index+(m[1]?1:0):undefined},
  tokenizer(src){const LR=/^ {0,3}([A-Za-z][A-Za-z0-9 .'_-]{0,23}?)\s*(?:\((w|b|white|black|백|흑)\))?\s*\|\s*(\S.*)(?:\n|$)/i;let rest=src,raw='';const items=[];let m;
   while((m=LR.exec(rest))){if(/^\s*\|?\s*:?-{2,}/.test(rest.slice(m[0].length)))break;raw+=m[0];rest=rest.slice(m[0].length);const t=m[3].trim().replace(/^["“”]\s*/,'').replace(/\s*["“”]$/,'');items.push({n:m[1].trim(),k:(m[2]||'').toLowerCase(),t,tokens:this.lexer.inlineTokens(t)})}
