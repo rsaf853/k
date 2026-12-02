@@ -2292,7 +2292,7 @@ const lvKeys=s=>{const p=lvData().players[s]||{};return[p.name,p.en,...String(p.
 const lvSideOfTag=i=>{const T=(i.tags||[]).map(t=>String(t).replace(/^#/,'').toLowerCase()),w=lvKeys('w'),b=lvKeys('b'),hw=T.some(t=>w.includes(t)),hb=T.some(t=>b.includes(t));return hw&&!hb?'w':hb&&!hw?'b':null};
 const lvSideOfPrefix=line=>{const m=/^\s*([^:：]{1,24})\s*[:：]\s*(.+)$/.exec(line);if(!m)return null;const k=m[1].trim().toLowerCase();return lvKeys('w').includes(k)?['w',m[2]]:lvKeys('b').includes(k)?['b',m[2]]:null};
 function lvGame(){const L=lvData(),o=cxSpec(L.pgn),Gm=cxPlay(o),n=Math.max(1,Gm.M.length);
- const pend=ITEMS.filter(i=>i.kind==='post'||i.kind==='log'||i.kind==='memo').sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)).map(i=>({i,s:lvSideOfTag(i)})),seq=[];
+ const pend=ITEMS.filter(i=>i.kind==='post'||i.kind==='log'||(i.kind==='memo'&&lvSideOfTag(i))).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)).map(i=>({i,s:lvSideOfTag(i)})),seq=[];
  while(pend.length){const want=seq.length%2?'b':'w';let k=pend.findIndex(x=>!x.s||x.s===want);if(k<0)k=0;seq.push(pend.splice(k,1)[0].i)}
  const game=Math.max(1,Math.ceil(seq.length/n)),chunk=seq.slice((game-1)*n,game*n);return{o,G:Gm,n,seq:chunk,game,base:(game-1)*n}}
 const lvTurn=()=>LVS.cur%2?'b':'w';
