@@ -763,13 +763,15 @@ body.sitelk header nav,body.sitelk .side,body.sitelk #jkmini{visibility:hidden}
 @keyframes jkeq{from{height:25%}to{height:100%}}
 /* home player (T2a): title with the controls at the right edge, progress, album name over a flowing track list, L1 lyrics */
 .jkrow{display:flex;align-items:center;gap:12px}
-.jkrow .jkttl{flex:1;min-width:0;font-size:17px;letter-spacing:-.06em}
+.jkrow .jkhd2{flex:1;min-width:0}.jkrow .jkttl{font-size:17px;letter-spacing:-.06em}
+.jksub{margin-top:2px;font:500 11px/1.3 var(--sans);letter-spacing:-.02em;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jksub i{font-style:normal;margin:0 .45em;opacity:.5}.jksub #jkal{opacity:.6}.jksub span:empty+i,.jksub i:has(+span:empty){display:none}
+.jkrow .jkly{margin-right:-6px}
 @media(min-width:721px){.jk.open .jkrack{--jh:230px}}
 .jkrow .jkct{flex:none;margin:0;gap:0;margin-right:-5px}
 .jkrow .jkct .jkib{width:22px;height:22px}.jkrow .jkct .jkib svg{width:9px;height:9px}
 .jkrow .jkr{flex:none;width:64px}
 .jkmut .jkib svg{width:14px!important;height:14px!important;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.jkah{display:flex;align-items:flex-end;gap:8px;margin-top:14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.jkah{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
 .jkah>div{flex:1;min-width:0}
 .jkah small{display:block;font:600 11px/1.2 var(--sans);letter-spacing:-.03em;color:var(--mut);opacity:.7}
 .jkah b{display:block;margin-top:1px;font:900 17px/1.1 var(--sans);letter-spacing:-.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -791,7 +793,8 @@ body.sitelk header nav,body.sitelk .side,body.sitelk #jkmini{visibility:hidden}
 .jklyr li[data-s]{cursor:pointer}.jklyr li[data-s]:hover{opacity:.7}
 .jklyr.plain ol{padding-top:4px}.jklyr.plain li{opacity:.9;color:var(--fg);font-size:15px}
 .jklyr.plain{overflow:auto;-webkit-mask:none;mask:none}
-.jk .jkpl[data-v="l"] .jkfl,.jk .jkpl:not([data-v="l"]) .jklyr{display:none}
+.jk .jkpl:not([data-v="l"]) .jklyr{display:none}
+.jkfl{padding-top:10px;border-top:1px solid var(--line)}
 /* range controls across the site: a 2px line and a flat square handle */
 input[type=range]{-webkit-appearance:none;appearance:none;height:16px;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line)}
@@ -2413,9 +2416,9 @@ function jkStageHtml(a){return`<div class="jkst" id="jkst"><div class="jksl"><di
 function lvJuke(){const el=$('#lvjk');if(!el)return;const L=jkList(),ed=em();if(JK.ai<0||!L[JK.ai])JK.ai=jkDef();const a=JK.ai>=0?L[JK.ai]:null;if(!a){JK.ai=-1;JK.al=null}
  el.innerHTML=`<div class="jk${a?' open':''}${JK.on?' playing':''}" id="jkv"><div class="jkrack" id="jkrack">${L.map((x,i)=>`<div class="jksp${i===JK.ai?' cur':''}" role="button" tabindex="0" data-jk="${i}" aria-label="${esc(x.a)} — ${esc(x.t)}">${x.sp?`<div class="jkspi"><img src="${esc(x.sp)}" alt="" loading="lazy"></div>`:`<div class="jkspi gen"><span>${esc(String(x.a+' · '+x.t).toUpperCase())}</span></div>`}<div class="jkbox"></div></div>`).join('')}</div>
  <div class="jkcap"><span>${L.length?L.length+' ALBUMS':'NO ALBUMS YET'}</span>${ed?'<button class="btn" data-jkadd>+ ALBUM</button>':''}</div>
- <div class="jkpl" id="jkpl"><div class="jkrow"><div class="jkttl" id="jkttl"></div><div class="jkct jkmut"><button class="jkib" type="button" data-jkp="m" id="jkmu" aria-label="mute" title="Mute"></button></div><input type="range" class="jkr" id="jkvo" min="0" max="100" value="${JK.mute?0:JKV}" aria-label="volume"></div>
+ <div class="jkpl" id="jkpl"><div class="jkrow"><div class="jkhd2"><div class="jkttl" id="jkttl"></div><div class="jksub"><span id="jkar"></span><i>—</i><span id="jkal"></span></div></div><button class="jkly" type="button" data-jkp="l" id="jkly" aria-label="lyrics" title="Lyrics" hidden><svg viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h6"/></svg></button><div class="jkct jkmut"><button class="jkib" type="button" data-jkp="m" id="jkmu" aria-label="mute" title="Mute"></button></div><input type="range" class="jkr" id="jkvo" min="0" max="100" value="${JK.mute?0:JKV}" aria-label="volume"></div>
  <div class="jkpg"><span class="jktm" id="jktc">0:00</span><div class="jkbar" id="jkbar" role="slider" aria-label="position"><i id="jkfill"></i><b class="jkknob"></b></div><span class="jktm r" id="jktd">0:00</span></div>
- <div class="jkah"><div><small id="jkar"></small><b id="jkal"></b></div>${ed?'<button class="btn" data-jkadd>+ ALBUM</button><button class="btn" data-jked>EDIT</button>':''}<button class="jkly" type="button" data-jkp="l" id="jkly" aria-label="lyrics" title="Lyrics" hidden><svg viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h6"/></svg></button></div>
+ ${ed?'<div class="jkah"><button class="btn" data-jkadd>+ ALBUM</button><button class="btn" data-jked>EDIT</button></div>':''}
  <p class="jkmsg" id="jkmsg"></p><p class="jkfl" id="jkls"></p><div class="jklyr" id="jklyr"><ol></ol></div></div></div>`;
  if(a){JK.al=a;const box=el.querySelector('.jksp.cur .jkbox');box.innerHTML=jkStageHtml(a);const st=$('#jkst');st.classList.add('now','in','out');requestAnimationFrame(()=>st.classList.remove('now'))}
  jkList2();jkPaint();jkTick();jkFit();document.dispatchEvent(new Event('jk:rack'));requestAnimationFrame(jkReveal)}
