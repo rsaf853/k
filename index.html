@@ -2361,9 +2361,12 @@ const JK_DEF=[
  {a:'Scorpions',t:'Humanity: Hour I',sp:'jk/humanity-spine.jpg',cov:'jk/humanity-cover.jpg',cd:'jk/humanity-cd.webp',tr:JKT("Hour I/The Game of Life/We Were Born to Fly/The Future Never Dies/You're Lovin' Me to Death/321/Love Will Keep Us Alive/We Will Rise Again/Your Last Song/Love Is War/The Cross/Humanity")},
  {a:'Arctic Monkeys',t:'Favourite Worst Nightmare',sp:'jk/fwn-spine.jpg',cov:'jk/fwn-cover.jpg',cd:'jk/fwn-cd.webp',tr:JKT('Brianstorm/Teddy Picker/D Is for Dangerous/Balaclava/Fluorescent Adolescent/Only Ones Who Know/Do Me a Favour/This House Is a Circus/If You Were There, Beware/The Bad Thing/Old Yellow Bricks/505')},
  {a:'Megadeth',t:'Youthanasia',sp:'jk/youth-spine.jpg',cov:'jk/youth-cover.jpg',cd:'jk/youth-cd.webp',tr:JKT('Reckoning Day/Train of Consequences/Addicted to Chaos/A Tout le Monde/Elysian Fields/The Killing Road/Blood of Heroes/Family Tree/Youthanasia/I Thought I Knew It All/Black Curtains/Victory')},
- {a:'Scorpions',t:'Love at First Sting',sp:'jk/lafs-spine.jpg',cov:'jk/lafs-cover.jpg',cd:'jk/lafs-cd.webp',tr:JKT("Bad Boys Running Wild/Rock You Like a Hurricane/I'm Leaving You/Coming Home/The Same Thrill/Big City Nights/As Soon as the Good Times Roll/Crossfire/Still Loving You")}];
-const jkList=()=>{const L=lvData();return Array.isArray(L.juke)?L.juke:JK_DEF};
-const jkOwn=()=>{const L=lvData();if(!Array.isArray(L.juke))L.juke=JSON.parse(JSON.stringify(JK_DEF));return L.juke};
+ {a:'Scorpions',t:'Love at First Sting',sp:'jk/lafs-spine.jpg',cov:'jk/lafs-cover.jpg',cd:'jk/lafs-cd.webp',tr:JKT("Bad Boys Running Wild/Rock You Like a Hurricane/I'm Leaving You/Coming Home/The Same Thrill/Big City Nights/As Soon as the Good Times Roll/Crossfire/Still Loving You")},
+ {add:1,a:'Amy Winehouse',t:'Back to Black',sp:'jk/amy-spine.jpg',cov:'jk/amy-cover.jpg',cd:'jk/amy-cd.webp',tr:JKT("Rehab/You Know I'm No Good/Me & Mr Jones/Just Friends/Back to Black/Love Is a Losing Game/Tears Dry on Their Own/Wake Up Alone/Some Unholy War/He Can Only Hold Her/Addicted")}];
+/* albums shipped later than the owner's saved list are added to the end of it once; a shipped album the owner deletes stays gone (HOME.live.jkGone) */
+const jkMerge=L=>{const gone=L.jkGone||[];JK_DEF.forEach(a=>{if(!L.juke.some(x=>x.sp===a.sp)&&!gone.includes(a.sp)&&a.add&&!L.juke.some(x=>(x.a||'').toLowerCase()===a.a.toLowerCase()&&(x.t||'').toLowerCase()===a.t.toLowerCase())){const c=JSON.parse(JSON.stringify(a));delete c.add;L.juke.push(c)}});return L.juke};
+const jkList=()=>{const L=lvData();return Array.isArray(L.juke)?jkMerge(L):JK_DEF};
+const jkOwn=()=>{const L=lvData();if(!Array.isArray(L.juke))L.juke=JSON.parse(JSON.stringify(JK_DEF));return jkMerge(L)};
 const ytId=u=>{const m=/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/.exec(u||'');return m?m[1]:/^[\w-]{11}$/.test(String(u||'').trim())?String(u).trim():''};
 const ytList=u=>{const m=/[?&]list=([\w-]+)/.exec(u||'');return m?m[1]:''};
 let JKV=20;try{const v=localStorage.getItem('e4vol');if(v!==null)JKV=+v}catch(e){}
@@ -2541,7 +2544,7 @@ function jkEdit(i){const n=i==null,a=n?{a:'',t:'',sp:'',cov:'',cd:'',tr:[],pl:''
  <p id="st" class="st"></p><div class="acts">${n?'':'<button type="button" class="btn" data-jkmv="-1" title="Move left">◀</button><button type="button" class="btn" data-jkmv="1" title="Move right">▶</button><button type="button" class="btn" data-jkdel>DELETE</button>'}<button type="button" class="btn" data-x>CANCEL</button><button class="btn pri">SAVE</button></div></form>`);
  const after=async()=>{await saveHome();closeM();if(JK.ai>=0)jkStop();JK.ai=-1;JK.al=null;lvJuke()};
  if(!n){$('#mb').querySelectorAll('[data-jkmv]').forEach(b=>b.onclick=async()=>{const L=jkOwn(),j=i+ +b.dataset.jkmv;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];await after()});
-  $('#mb').querySelector('[data-jkdel]').onclick=async()=>{if(!confirm('Delete this album?'))return;jkOwn().splice(i,1);await after()}}
+  $('#mb').querySelector('[data-jkdel]').onclick=async()=>{if(!confirm('Delete this album?'))return;const dl=jkOwn().splice(i,1)[0],LD=lvData();if(dl&&/^jk\//.test(dl.sp||''))(LD.jkGone=LD.jkGone||[]).push(dl.sp);await after()}}
  $('#f').onsubmit=async e=>{e.preventDefault();const F=e.target,o={a:F.elements.a.value.trim(),t:F.elements.t.value.trim(),tr:[],pl:''};msg('Saving…');
   try{for(const k of['sp','cov','cd']){let u=F.elements[k].value.trim();const fl=F.elements[k+'f'].files[0];if(fl)u=await upload(k==='cd'?await jkCut(fl):fl);o[k]=u}}catch(x){return msg('Upload failed: '+x.message)}
   F.elements.tr.value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{const m=/^(.*?)\s*\|\s*(\S+)\s*$/.exec(line),t=m?m[1].trim():line,u=m?m[2]:(/^https?:\/\//.test(line)?line:'');
