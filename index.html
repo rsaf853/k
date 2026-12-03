@@ -1833,7 +1833,7 @@ const auNorm=a=>{const D=AU_NEW(a);const o={...D,...a,pair:{...D.pair,...(a.pair
  const bl=Array.isArray(a.blocks)?a.blocks.filter(b=>b&&BT[b.t]):[];const have=new Set(bl.map(b=>b.t));o.blocks=[...['fx_chars','fx_guide'].filter(t=>!have.has(t)).map(t=>({t,v:0})),...bl];
  o.slug=String(o.slug||'').replace(/[^A-Za-z0-9_-]/g,'')||'v';return o};
 const DEF0=DEF;DEF=()=>{const o=DEF0();o.au=auFromLegacy(o).map(auNorm);return o};
-let sb=null,S=null,logged=false,editing=false,preview=false,lgOpen=false,lgErr='',ft=null,cur=-1;
+let S=null,logged=false,editing=false,preview=false,lgOpen=false,lgErr='',ft=null,cur=-1;
 
 /* ---- helpers ---- */
 const getp=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
