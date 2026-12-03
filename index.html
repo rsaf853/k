@@ -2829,7 +2829,7 @@ const jkItem=i=>document.querySelector(`#jkrack .jksp[data-jk="${i}"]`);
 function jkMiniFit(m){const im=document.querySelector('.side .im'),r=im&&im.getBoundingClientRect(),ok=r&&innerWidth>720&&r.width>=160&&r.height>=200&&!document.body.classList.contains('fp');
  if(!ok){m.style.left=m.style.bottom=m.style.height='';m.style.removeProperty('--jmw');return}
  const nb=m.querySelectorAll('.jkmnb').length;m.style.left=Math.round(r.left)+'px';m.style.bottom=Math.round(innerHeight-r.bottom)+'px';
- m.style.height=Math.round(Math.min(300,r.height))+'px';m.style.setProperty('--jmw',Math.max(200,Math.round(r.width-24-nb*7))+'px')}
+ m.style.height=Math.round(Math.min(264,r.height))+'px';m.style.setProperty('--jmw',Math.max(200,Math.round(r.width-21-nb*7))+'px')}
 addEventListener('resize',()=>{const m=document.getElementById('jkmini');if(m&&!m.hidden)jkMiniFit(m)});
 addEventListener('hashchange',()=>setTimeout(()=>{if(JK.live)jkMini()},0));
 /* mini player: shown on every other page while an album is loaded */
