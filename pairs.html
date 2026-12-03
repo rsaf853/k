@@ -433,7 +433,7 @@ label.av{cursor:pointer}
 @media(max-width:759px){.bx-im{height:var(--mh,200px)}.bx-im img{object-position:var(--mfx,50%) var(--mfy,50%)}.bx-pi .bx-im:not(.sq){height:var(--mh,140px)}.bx-cols{column-count:1}.bx-sp2,.bx-cp{grid-template-columns:1fr}.bx-q2{font-size:18px}.bx-cmp .hd2,.bx-cmp .cr{grid-template-columns:78px 1fr 1fr}}
 </style></head>
 <body>
-<div class="eb" id="eb"><span id="ebm">EDIT MODE</span><button id="pv">PREVIEW</button><button id="sv">SAVE</button><button id="ex">EXIT</button></div>
+<div class="eb" id="eb"><span id="ebm">EDIT MODE</span><button id="pv">PREVIEW</button><button id="sv">SAVE</button><button id="ex">EXIT</button><button id="mp" hidden>MOVE PHOTOS</button></div>
 <div id="app"></div>
 <script>
 /* ===== Supabase (publishable key: safe to be public) ===== */
@@ -761,7 +761,7 @@ let painting=false;
 function paint(an=false){
  if(painting)return;painting=true;
  document.body.classList.toggle('edit',editing);document.body.classList.toggle('prev',editing&&preview);
- $('#pv').classList.toggle('on',preview);
+ $('#pv').classList.toggle('on',preview);$('#mp').hidden=!OLDP().length;
  
  try{$('#app').innerHTML=pageAll(an)}finally{painting=false}
 }
@@ -869,6 +869,14 @@ app.addEventListener('change',async e=>{
 document.addEventListener('contextmenu',e=>{const t=e.target;if(t.closest&&t.closest('img,.av')&&!t.closest('[contenteditable]'))e.preventDefault()});
 document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 $('#sv').onclick=save;
+/* photos that still sit in the old info storage: copy them into k's storage, then save */
+const OLDH='ouixfhlrqqhgppyvtuql.supabase.co';
+function OLDP(){const o=[];const w=(x,p)=>{if(typeof x==='string'){if(x.includes(OLDH))o.push(p)}else if(x&&typeof x==='object')for(const k in x)w(x[k],p?p+'.'+k:k)};w(S,'');return o}
+$('#mp').onclick=async()=>{const ps=OLDP();if(!ps.length)return;let n=0,bad=0;
+ for(const p of ps){flash(`MOVING PHOTOS ${n+bad+1}/${ps.length}…`,60000);
+  try{const u=getp(S,p),r=await fetch(u);if(!r.ok)throw new Error(r.status);const b=await r.blob(),nm=(u.split('?')[0].split('/').pop()||'photo.jpg');
+   setp(S,p,await P.upload(new File([b],nm,{type:b.type||'image/jpeg'})));n++}catch(err){console.error(p,err);bad++}}
+ paint();if(bad){flash(`MOVED ${n}, FAILED ${bad} — try again`,6000);return}await save();flash(`MOVED ${n} PHOTOS ✓`,4000)};
 $('#pv').onclick=()=>{preview=!preview;paint()};
 $('#ex').onclick=async()=>{await load();preview=false;paint()};
 window.addEventListener('hashchange',route);
