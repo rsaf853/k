@@ -3504,14 +3504,14 @@ function stkRender(src,T,bc,sc){const w=Math.max(1,Math.round(src.naturalWidth*s
  const lab=new Int32Array(N).fill(-1),sz=[],qq=new Int32Array(N);let tot=0;for(let i=0;i<N;i++){const v=D[i*4+3];D[i*4+3]=v<90?0:v>170?255:(v-90)*255/80|0;if(D[i*4+3]>=128)tot++}
  for(let i=0;i<N;i++){if(D[i*4+3]<128||lab[i]>=0)continue;const id=sz.length;let h0=0,t0=0;qq[t0++]=i;lab[i]=id;while(h0<t0){const j=qq[h0++],x0=j%w;for(const k of[x0>0?j-1:-1,x0<w-1?j+1:-1,j-w,j+w])if(k>=0&&k<N&&D[k*4+3]>=128&&lab[k]<0){lab[k]=id;qq[t0++]=k}}sz.push(t0)}
  let big=0;sz.forEach((v,j)=>{if(v>sz[big])big=j});const mn=Math.max(40,tot*.006);const ok=l=>l>=0&&(l===big||sz[l]>=mn);for(let i=0;i<N;i++){const l=lab[i];if(l>=0){if(!ok(l))D[i*4+3]=0}else if(D[i*4+3]){const x0=i%w;if(!((x0>0&&ok(lab[i-1]))||(x0<w-1&&ok(lab[i+1]))||(i>=w&&ok(lab[i-w]))||(i<N-w&&ok(lab[i+w]))))D[i*4+3]=0}}
- /* tiny nubs along the edge (a short hair tip, a stray pixel bump) are shaved off so round parts get one clean curve; anything that sticks out further, like a real strand, stays */
- {const m=new Uint8Array(N);for(let i=0;i<N;i++)m[i]=D[i*4+3]>=128?255:0;const ro=Math.max(1,Math.round(Math.max(w,h)/250)),dl=(q,r)=>{const t=new Uint8Array(N),o2=new Uint8Array(N);
+ /* tiny nubs along the edge (a short hair tip, a stray pixel bump) are left out of the border's shape only, never cut from the picture: they are shorter than the border is wide, so the border still covers them and the round parts get one clean curve. Anything longer, like a real strand, gets its own border */
+ const OM=new Uint8Array(N);{const m=new Uint8Array(N);for(let i=0;i<N;i++)m[i]=D[i*4+3]>=128?255:0;const ro=Math.max(1,Math.round(Math.max(w,h)/250)),dl=(q,r)=>{const t=new Uint8Array(N),o2=new Uint8Array(N);
    for(let y=0;y<h;y++)for(let x0=0;x0<w;x0++){let v=0;for(let k=-r;k<=r;k++){const z=x0+k;if(z>=0&&z<w&&q[y*w+z]>v)v=q[y*w+z]}t[y*w+x0]=v}
    for(let y=0;y<h;y++)for(let x0=0;x0<w;x0++){let v=0;for(let k=-r;k<=r;k++){const z=y+k;if(z>=0&&z<h&&t[z*w+x0]>v)v=t[z*w+x0]}o2[y*w+x0]=v}return o2};
-  const op=dl(ero(m,ro),ro),Lmin=Math.max(8,Math.round(Math.max(w,h)/25)),lb=new Int32Array(N).fill(-1),q2=new Int32Array(N),drop=[];
+  const op=dl(ero(m,ro),ro),Lmin=Math.max(3,Math.round(T*.85)),lb=new Int32Array(N).fill(-1),q2=new Int32Array(N),drop=[];
   for(let i=0;i<N;i++){if(!m[i]||op[i]||lb[i]>=0)continue;let h0=0,t0=0,x1=1e9,x2=-1,y1=1e9,y2=-1;q2[t0++]=i;lb[i]=1;while(h0<t0){const j=q2[h0++],xx=j%w,yy=(j-xx)/w;if(xx<x1)x1=xx;if(xx>x2)x2=xx;if(yy<y1)y1=yy;if(yy>y2)y2=yy;for(const k of[xx>0?j-1:-1,xx<w-1?j+1:-1,j-w,j+w])if(k>=0&&k<N&&m[k]&&!op[k]&&lb[k]<0){lb[k]=1;q2[t0++]=k}}
    if(Math.max(x2-x1,y2-y1)+1<Lmin)for(let k=0;k<t0;k++)drop.push(q2[k])}
-  for(const i of drop)D[i*4+3]=0}
+  for(let i=0;i<N;i++)OM[i]=m[i]?1:0;for(const i of drop)OM[i]=0}
  ax.putImageData(d,0,0);
  /* the border is measured with true distances (a distance transform), so it is a smooth, evenly thick curve at any size:
     grow the shape by the border plus a small margin K, then shave K back off from the outside. That fills the gaps between hair strands
@@ -3524,7 +3524,7 @@ function stkRender(src,T,bc,sc){const w=Math.max(1,Math.round(src.naturalWidth*s
   const edt=inn=>{const g=new Float64Array(M2);for(let i=0;i<M2;i++)g[i]=inn[i]?0:BIG;
    for(let xx=0;xx<W2;xx++){for(let y=0;y<H2;y++)f1[y]=g[y*W2+xx];dt1(H2);for(let y=0;y<H2;y++)g[y*W2+xx]=d1[y]}
    for(let y=0;y<H2;y++){const r=y*W2;for(let xx=0;xx<W2;xx++)f1[xx]=g[r+xx];dt1(W2);for(let xx=0;xx<W2;xx++)g[r+xx]=Math.sqrt(d1[xx])}return g};
-  const sh=new Uint8Array(M2);for(let y=0;y<h;y++)for(let x0=0;x0<w;x0++)if(D[(y*w+x0)*4+3]>=128)sh[(y+p)*W2+x0+p]=1;
+  const sh=new Uint8Array(M2);for(let y=0;y<h;y++)for(let x0=0;x0<w;x0++)if(OM[y*w+x0])sh[(y+p)*W2+x0+p]=1;
   const dOut=edt(sh),grown=new Uint8Array(M2);for(let i=0;i<M2;i++)grown[i]=dOut[i]<=T+K?0:1;const dBack=edt(grown);
   const od=x.createImageData(W2,H2),OD=od.data,cr=parseInt(bc.slice(1,3),16)||0,cg=parseInt(bc.slice(3,5),16)||0,cb=parseInt(bc.slice(5,7),16)||0;
   /* smooth the border line itself: take the signed distance to the border edge and blur it a little; small wiggles and bumps along the curve flatten out, the overall shape stays */
