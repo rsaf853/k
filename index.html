@@ -2746,6 +2746,23 @@ const ytId=u=>{const m=/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/|\/live\/)([\w
 const ytList=u=>{const m=/[?&]list=([\w-]+)/.exec(u||'');return m?m[1]:''};
 /* Amy Winehouse's thin striped spine lettering breaks up when shrunk, so it uses a pre-shrunk copy */
 const jkSpS=sp=>/^jk\/amy-spine\.jpg/.test(sp||'')?'jk/amy-spine-s.jpg?v=2':sp;
+/* dark mode: the clear jewel-case frame baked into spine photos (shot on white: caps top and bottom, rails at the sides)
+   is redrawn as smoky see-through plastic with light edges; the printed spine in the middle is untouched */
+const SPD={};
+function spDarkMake(src){SPD[src]=null;const im=new Image();im.crossOrigin='anonymous';
+ im.onload=()=>{try{const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h||w/h<.055||w/h>.095){SPD[src]='';return}
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,w,h),d=D.data;
+  const t=Math.round(h*47/2000),bt=Math.round(h*1954/2000),l=Math.round(w*17/150),r=Math.round(w*133/150);
+  let cs=0,cn=0;for(let y=0;y<t;y++)for(let i=0;i<w;i++){const k=(y*w+i)*4;cs+=d[k]+d[k+1]+d[k+2];cn++}
+  if(!cn||cs/cn/765<.55){SPD[src]='';return}
+  for(let y=0;y<h;y++){const row=y<t||y>=bt;for(let i=0;i<w;i++){if(!row&&i>=l&&i<r)continue;const k=(y*w+i)*4,q=1-(d[k]+d[k+1]+d[k+2])/765,v=Math.min(255,255*(.55+q*.6));d[k]=d[k+1]=d[k+2]=v;d[k+3]=Math.min(255,255*(.18+q*.9))}}
+  x.putImageData(D,0,0);c.toBlob(b=>{SPD[src]=b?URL.createObjectURL(b):'';jkSpSweep()},'image/png')}catch(e){SPD[src]=''}};
+ im.onerror=()=>{SPD[src]=''};im.src=src}
+function jkSpSweep(){const dk=isDark(),pick=o=>{if(!dk||!o)return o;const v=SPD[o];if(v===undefined){spDarkMake(o);return o}return v||o};
+ document.querySelectorAll('.jkspi img').forEach(e=>{const o=e.dataset.sp0||(e.dataset.sp0=e.getAttribute('src'));const n=pick(o);if(e.getAttribute('src')!==n)e.setAttribute('src',n)});
+ document.querySelectorAll('.jkhg,.jkmsv,.jkmnb,.jkmab button').forEach(e=>{let o=e.dataset.sp0;if(o===undefined){const m=/url\(["']?([^"')]+)["']?\)/.exec(e.style.backgroundImage||'');o=e.dataset.sp0=m?m[1]:''}if(!o)return;const n=pick(o);if(!e.style.backgroundImage.includes(n))e.style.backgroundImage=`url("${n}")`})}
+{let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;jkSpSweep()})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-theme']});
+ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>jkSpSweep())}
 let JKV=20;try{const v=localStorage.getItem('e4vol');if(v!==null)JKV=+v}catch(e){}
 const JK={ai:-1,al:null,cur:0,on:false,mute:false,yt:null,ready:false,loading:false,q:[],busy:0,tick:null,tt:{},t:0,d:0,msg:''};
 try{JK.lyOn=localStorage.getItem('e4ly')!=='0'}catch(e){JK.lyOn=true}
