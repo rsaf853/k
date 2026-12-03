@@ -3507,7 +3507,7 @@ function stkRender(src,T,bc,sc){const w=Math.max(1,Math.round(src.naturalWidth*s
  /* the border is measured with true distances (a distance transform), so it is a smooth, evenly thick curve at any size:
     grow the shape by the border plus a small margin K, then shave K back off from the outside. That fills the gaps between hair strands
     without blunting the outline, the edge gets a one-pixel anti-aliased ramp, and nothing of the picture itself is cut */
- const K=T>0?Math.max(2,Math.round(Math.max(w,h)/110)):0,BR=Math.max(2,Math.round(Math.max(w,h)/220)),p=T+K+BR+3,W2=w+p*2,H2=h+p*2,M2=W2*H2,o=document.createElement('canvas');o.width=W2;o.height=H2;const x=o.getContext('2d');
+ const K=T>0?Math.max(2,Math.round(Math.max(w,h)/110)):0,BR=Math.max(3,Math.round(Math.max(w,h)/90)),p=T+K+BR+3,W2=w+p*2,H2=h+p*2,M2=W2*H2,o=document.createElement('canvas');o.width=W2;o.height=H2;const x=o.getContext('2d');
  if(T>0){const BIG=1e20,n0=Math.max(W2,H2),f1=new Float64Array(n0),d1=new Float64Array(n0),v1=new Int32Array(n0),z1=new Float64Array(n0+1);
   const dt1=len=>{let k=0;v1[0]=0;z1[0]=-BIG;z1[1]=BIG;for(let q=1;q<len;q++){let s=((f1[q]+q*q)-(f1[v1[k]]+v1[k]*v1[k]))/(2*q-2*v1[k]);while(s<=z1[k]){k--;s=((f1[q]+q*q)-(f1[v1[k]]+v1[k]*v1[k]))/(2*q-2*v1[k])}k++;v1[k]=q;z1[k]=s;z1[k+1]=BIG}
    k=0;for(let q=0;q<len;q++){while(z1[k+1]<q)k++;d1[q]=(q-v1[k])*(q-v1[k])+f1[v1[k]]}};
