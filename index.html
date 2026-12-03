@@ -2744,6 +2744,8 @@ const jkList=()=>{const L=lvData();return Array.isArray(L.juke)?jkMerge(L):JK_DE
 const jkOwn=()=>{const L=lvData();if(!Array.isArray(L.juke))L.juke=JSON.parse(JSON.stringify(JK_DEF));return jkMerge(L)};
 const ytId=u=>{const m=/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/.exec(u||'');return m?m[1]:/^[\w-]{11}$/.test(String(u||'').trim())?String(u).trim():''};
 const ytList=u=>{const m=/[?&]list=([\w-]+)/.exec(u||'');return m?m[1]:''};
+/* Amy Winehouse's thin striped spine lettering breaks up when shrunk, so it uses a pre-shrunk copy */
+const jkSpS=sp=>/^jk\/amy-spine\.jpg/.test(sp||'')?'jk/amy-spine-s.jpg?v=1':sp;
 let JKV=20;try{const v=localStorage.getItem('e4vol');if(v!==null)JKV=+v}catch(e){}
 const JK={ai:-1,al:null,cur:0,on:false,mute:false,yt:null,ready:false,loading:false,q:[],busy:0,tick:null,tt:{},t:0,d:0,msg:''};
 try{JK.lyOn=localStorage.getItem('e4ly')!=='0'}catch(e){JK.lyOn=true}
@@ -2791,9 +2793,9 @@ function jkStop(){JK.on=false;try{JK.yt&&JK.yt.stopVideo()}catch(e){}JK.live=fal
 function jkTick(){if(JK.tick)return;JK.tick=setInterval(()=>{if(JK.ready&&JK.on){try{JK.t=JK.yt.getCurrentTime();JK.d=JK.yt.getDuration()}catch(e){}jkBar()}jkMini()},500)}
 const jkCd=a=>a.cd?`<img class="a" src="${esc(a.cd)}" alt=""><img class="t" src="jk/cd-light.webp" alt="">`:`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><mask id="jkm"><rect width="200" height="200" fill="#fff"/><circle cx="100" cy="100" r="57" fill="#777"/><circle cx="100" cy="100" r="12.5" fill="#000"/></mask></defs><g mask="url(#jkm)"><circle cx="100" cy="100" r="99" fill="#d9dcdf"/><circle cx="100" cy="100" r="95" fill="#c9cdd1"/><circle cx="100" cy="100" r="29" fill="#e9ebee"/></g><text x="100" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="12" letter-spacing="2" fill="#222">${esc(String(a.a||'').toUpperCase())}</text><text x="100" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500" font-size="10" fill="#333">${esc(a.t||'')}</text></svg><img class="t" src="jk/cd-light.webp" alt="">`;
 function jkStageHtml(a){return`<div class="jkst" id="jkst"><div class="jksl"><div class="jkcd" id="jkcd">${jkCd(a)}</div><div class="jksh a"></div><div class="jksh b"></div><div class="jkshd"></div></div>
- <div class="jkcase"><div class="jkhg"${a.sp?` style="background-image:url('${esc(a.sp)}')"`:''}></div><img src="jk/case.webp" alt=""><div class="jkcov${a.cov?'':' gen'}"${a.cov?` style="background-image:url('${esc(a.cov)}')"`:''}>${a.cov?'':esc(a.t||'')+'<small>'+esc(a.a||'')+'</small>'}</div><img src="jk/case-light.webp" alt=""></div></div>`}
+ <div class="jkcase"><div class="jkhg"${a.sp?` style="background-image:url('${esc(jkSpS(a.sp))}')"`:''}></div><img src="jk/case.webp" alt=""><div class="jkcov${a.cov?'':' gen'}"${a.cov?` style="background-image:url('${esc(a.cov)}')"`:''}>${a.cov?'':esc(a.t||'')+'<small>'+esc(a.a||'')+'</small>'}</div><img src="jk/case-light.webp" alt=""></div></div>`}
 function lvJuke(){const el=$('#lvjk');if(!el)return;const L=jkList(),ed=em();if(JK.ai<0||!L[JK.ai])JK.ai=jkDef();const a=JK.ai>=0?L[JK.ai]:null;if(!a){JK.ai=-1;JK.al=null}
- el.innerHTML=`<div class="jk${a?' open':''}${JK.on?' playing':''}" id="jkv"><div class="jkrack" id="jkrack">${L.map((x,i)=>`<div class="jksp${i===JK.ai?' cur':''}" role="button" tabindex="0" data-jk="${i}" aria-label="${esc(x.a)} — ${esc(x.t)}">${x.sp?`<div class="jkspi"><img src="${esc(/^jk\/amy-spine\.jpg/.test(x.sp)?'jk/amy-spine-s.jpg?v=1':x.sp)}" alt="" loading="lazy"></div>`:`<div class="jkspi gen"><span>${esc(String(x.a+' · '+x.t).toUpperCase())}</span></div>`}<div class="jkbox"></div></div>`).join('')}</div>
+ el.innerHTML=`<div class="jk${a?' open':''}${JK.on?' playing':''}" id="jkv"><div class="jkrack" id="jkrack">${L.map((x,i)=>`<div class="jksp${i===JK.ai?' cur':''}" role="button" tabindex="0" data-jk="${i}" aria-label="${esc(x.a)} — ${esc(x.t)}">${x.sp?`<div class="jkspi"><img src="${esc(jkSpS(x.sp))}" alt="" loading="lazy"></div>`:`<div class="jkspi gen"><span>${esc(String(x.a+' · '+x.t).toUpperCase())}</span></div>`}<div class="jkbox"></div></div>`).join('')}</div>
  <div class="jkcap"><span>${L.length?L.length+' ALBUMS':'NO ALBUMS YET'}</span>${ed?'<button class="btn" data-jkadd>+ ALBUM</button>':''}</div>
  <div class="jkpl" id="jkpl"><div class="jkrow"><div class="jkhd2"><div class="jkttl" id="jkttl"></div><div class="jksub"><span id="jkar"></span><i>—</i><span id="jkal"></span></div></div><button class="jkly" type="button" data-jkp="l" id="jkly" aria-label="lyrics" title="Lyrics" hidden><svg viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h6"/></svg></button><div class="jkct jkmut"><button class="jkib" type="button" data-jkp="m" id="jkmu" aria-label="mute" title="Mute"></button></div><input type="range" class="jkr" id="jkvo" min="0" max="100" value="${JK.mute?0:JKV}" aria-label="volume"></div>
  <div class="jkpg"><span class="jktm" id="jktc">0:00</span><div class="jkbar" id="jkbar" role="slider" aria-label="position"><i id="jkfill"></i><b class="jkknob"></b></div><span class="jktm r" id="jktd">0:00</span></div>
@@ -2831,7 +2833,7 @@ function jkMiniFit(m){const im=document.querySelector('.side .im'),r=im&&im.getB
 addEventListener('resize',()=>{const m=document.getElementById('jkmini');if(m&&!m.hidden)jkMiniFit(m)});
 addEventListener('hashchange',()=>setTimeout(()=>{if(JK.live)jkMini()},0));
 /* mini player: shown on every other page while an album is loaded */
-const jkSpBg=a=>a.sp?`background-image:url('${esc(a.sp)}')`:'';
+const jkSpBg=a=>a.sp?`background-image:url('${esc(jkSpS(a.sp))}')`:'';
 function jkMini(){let m=document.getElementById('jkmini');const show=JK.live&&JK.al&&!document.getElementById('jkv');
  if(!show){if(m)m.hidden=true;return}
  if(!m){m=document.createElement('div');m.id='jkmini';m.className='jkmini';m.setAttribute('role','region');m.setAttribute('aria-label','music');document.body.appendChild(m)}
