@@ -3503,11 +3503,20 @@ function stkRender(src,T,bc,sc){const w=Math.max(1,Math.round(src.naturalWidth*s
  /* faint specks and tiny stray bits left by the cut would each get their own little ring: drop pixels under ~15% alpha and pieces smaller than a crumb */
  const lab=new Int32Array(N).fill(-1),sz=[],qq=new Int32Array(N);let tot=0;for(let i=0;i<N;i++){const v=D[i*4+3];D[i*4+3]=v<90?0:v>170?255:(v-90)*255/80|0;if(D[i*4+3]>=128)tot++}
  for(let i=0;i<N;i++){if(D[i*4+3]<128||lab[i]>=0)continue;const id=sz.length;let h0=0,t0=0;qq[t0++]=i;lab[i]=id;while(h0<t0){const j=qq[h0++],x0=j%w;for(const k of[x0>0?j-1:-1,x0<w-1?j+1:-1,j-w,j+w])if(k>=0&&k<N&&D[k*4+3]>=128&&lab[k]<0){lab[k]=id;qq[t0++]=k}}sz.push(t0)}
- let big=0;sz.forEach((v,j)=>{if(v>sz[big])big=j});const mn=Math.max(40,tot*.006);const ok=l=>l>=0&&(l===big||sz[l]>=mn);for(let i=0;i<N;i++){const l=lab[i];if(l>=0){if(!ok(l))D[i*4+3]=0}else if(D[i*4+3]){const x0=i%w;if(!((x0>0&&ok(lab[i-1]))||(x0<w-1&&ok(lab[i+1]))||(i>=w&&ok(lab[i-w]))||(i<N-w&&ok(lab[i+w]))))D[i*4+3]=0}}ax.putImageData(d,0,0);
+ let big=0;sz.forEach((v,j)=>{if(v>sz[big])big=j});const mn=Math.max(40,tot*.006);const ok=l=>l>=0&&(l===big||sz[l]>=mn);for(let i=0;i<N;i++){const l=lab[i];if(l>=0){if(!ok(l))D[i*4+3]=0}else if(D[i*4+3]){const x0=i%w;if(!((x0>0&&ok(lab[i-1]))||(x0<w-1&&ok(lab[i+1]))||(i>=w&&ok(lab[i-w]))||(i<N-w&&ok(lab[i+w]))))D[i*4+3]=0}}
+ /* tiny nubs along the edge (a short hair tip, a stray pixel bump) are shaved off so round parts get one clean curve; anything that sticks out further, like a real strand, stays */
+ {const m=new Uint8Array(N);for(let i=0;i<N;i++)m[i]=D[i*4+3]>=128?255:0;const ro=Math.max(1,Math.round(Math.max(w,h)/250)),dl=(q,r)=>{const t=new Uint8Array(N),o2=new Uint8Array(N);
+   for(let y=0;y<h;y++)for(let x0=0;x0<w;x0++){let v=0;for(let k=-r;k<=r;k++){const z=x0+k;if(z>=0&&z<w&&q[y*w+z]>v)v=q[y*w+z]}t[y*w+x0]=v}
+   for(let y=0;y<h;y++)for(let x0=0;x0<w;x0++){let v=0;for(let k=-r;k<=r;k++){const z=y+k;if(z>=0&&z<h&&t[z*w+x0]>v)v=t[z*w+x0]}o2[y*w+x0]=v}return o2};
+  const op=dl(ero(m,ro),ro),Lmin=Math.max(8,Math.round(Math.max(w,h)/25)),lb=new Int32Array(N).fill(-1),q2=new Int32Array(N),drop=[];
+  for(let i=0;i<N;i++){if(!m[i]||op[i]||lb[i]>=0)continue;let h0=0,t0=0,x1=1e9,x2=-1,y1=1e9,y2=-1;q2[t0++]=i;lb[i]=1;while(h0<t0){const j=q2[h0++],xx=j%w,yy=(j-xx)/w;if(xx<x1)x1=xx;if(xx>x2)x2=xx;if(yy<y1)y1=yy;if(yy>y2)y2=yy;for(const k of[xx>0?j-1:-1,xx<w-1?j+1:-1,j-w,j+w])if(k>=0&&k<N&&m[k]&&!op[k]&&lb[k]<0){lb[k]=1;q2[t0++]=k}}
+   if(Math.max(x2-x1,y2-y1)+1<Lmin)for(let k=0;k<t0;k++)drop.push(q2[k])}
+  for(const i of drop)D[i*4+3]=0}
+ ax.putImageData(d,0,0);
  /* the border is measured with true distances (a distance transform), so it is a smooth, evenly thick curve at any size:
     grow the shape by the border plus a small margin K, then shave K back off from the outside. That fills the gaps between hair strands
     without blunting the outline, the edge gets a one-pixel anti-aliased ramp, and nothing of the picture itself is cut */
- const K=T>0?1:0,BR=1,p=T+K+BR+3,W2=w+p*2,H2=h+p*2,M2=W2*H2,o=document.createElement('canvas');o.width=W2;o.height=H2;const x=o.getContext('2d');
+ const K=T>0?1:0,BR=2,p=T+K+BR+3,W2=w+p*2,H2=h+p*2,M2=W2*H2,o=document.createElement('canvas');o.width=W2;o.height=H2;const x=o.getContext('2d');
  if(T>0){const BIG=1e20,n0=Math.max(W2,H2),f1=new Float64Array(n0),d1=new Float64Array(n0),v1=new Int32Array(n0),z1=new Float64Array(n0+1);
   const dt1=len=>{let k=0;v1[0]=0;z1[0]=-BIG;z1[1]=BIG;for(let q=1;q<len;q++){let s=((f1[q]+q*q)-(f1[v1[k]]+v1[k]*v1[k]))/(2*q-2*v1[k]);while(s<=z1[k]){k--;s=((f1[q]+q*q)-(f1[v1[k]]+v1[k]*v1[k]))/(2*q-2*v1[k])}k++;v1[k]=q;z1[k]=s;z1[k+1]=BIG}
    k=0;for(let q=0;q<len;q++){while(z1[k+1]<q)k++;d1[q]=(q-v1[k])*(q-v1[k])+f1[v1[k]]}};
