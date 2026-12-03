@@ -1887,7 +1887,10 @@ function titleBlock(F,P){
  const part=(k,cls,ph)=>L||P[k]?T(F+'pair.'+k,cls,'div',ph):'';
  /* notation: each "5.Nc3 a6" pair stays on one line when it wraps */
  const mvs=L?part('mv','m','1.e4 …'):P.mv?`<div class="m">${esc(P.mv).split(/\s+(?=\d+\.)/).map(x=>`<span style="white-space:nowrap">${x}</span>`).join(' ')}</div>`:'';
- return part('code','l','CODE')+part('title','t','Title')+part('sub','s','Subtitle')+mvs}
+ /* the title always sits on two lines (Caro-Kann / Defence), split where the two lines come out closest in length, so every page's heading has the same shape */
+ const two=t=>{const w=String(t).trim().split(/\s+/);if(w.length<2)return esc(t);let k=1,bd=1e9;for(let j=1;j<w.length;j++){const d=Math.max(w.slice(0,j).join(' ').length,w.slice(j).join(' ').length);if(d<bd){bd=d;k=j}}return esc(w.slice(0,k).join(' '))+'<br>'+esc(w.slice(k).join(' '))};
+ const ttl=L?part('title','t','Title'):P.title?`<div class="t" data-p="${F}pair.title">${two(P.title)}</div>`:'';
+ return part('code','l','CODE')+ttl+part('sub','s','Subtitle')+mvs}
 function auSection(an,pg){
  const B=PB(pg),F=PF(pg);
  const gHide=!!(B.hide&&B.hide.guide);
