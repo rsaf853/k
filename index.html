@@ -2764,7 +2764,7 @@ function jkYT(cb){if(JK.ready)return cb();JK.q.push(cb);if(JK.loading)return;JK.
  if(window.YT&&YT.Player)return mk();
  const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(prev)try{prev()}catch(e){}mk()};
  const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{JK.loading=false;JK.msg='Could not reach YouTube.';jkPaint()};document.head.appendChild(sc)}
-function jkVolApply(){const y=JK.yt;if(!JK.ready||!y)return;try{y.setVolume(JKV);JK.mute||JKV==0?y.mute():y.unMute()}catch(e){}}
+function jkVolApply(){const y=JK.yt;if(!JK.ready||!y)return;try{y.setVolume(Math.round(JKV*.8));JK.mute||JKV==0?y.mute():y.unMute()}catch(e){}}
 function jkState(e){const S=e.data,y=JK.yt;
  if(S===1){JK.on=true;JK.msg='';if(jkPlMode()){try{JK.ids=y.getPlaylist()||JK.ids;JK.cur=Math.max(0,y.getPlaylistIndex());const d=y.getVideoData();if(d&&d.video_id&&d.title)JK.tt[d.video_id]=d.title}catch(x){}jkList2()}}
  else if(S===2)JK.on=false;
