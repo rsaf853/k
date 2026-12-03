@@ -1715,7 +1715,7 @@ html.ios input.jkr{display:none}
 try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  var h=location.hash;if(h&&h!=='#'&&h!=='#/')return;
  if(sessionStorage.getItem('e4intro'))return;sessionStorage.setItem('e4intro','1')}catch(e){}
-var NAV=['check','e4','e5','f4','exf4','!!'];try{var LM=JSON.parse(localStorage.getItem('e4lkm')||'{}'),SC=['home','post','log','memo','line','gallery'];NAV=NAV.filter(function(n,i){return LM[SC[i]]!=='private'})}catch(e){} /* menus hidden as private leave the intro too */
+var NAV=['check','e4','e5','f4','exf4','?!','!!'];try{var LM=JSON.parse(localStorage.getItem('e4lkm')||'{}'),SC=['home','post','log','memo','line','pair','gallery'];NAV=NAV.filter(function(n,i){return LM[SC[i]]!=='private'})}catch(e){} /* menus hidden as private leave the intro too */
 var css='#intro{position:fixed;inset:0;z-index:99999;cursor:pointer;pointer-events:auto}'
 +'#intro .ibg{position:absolute;inset:0;background:var(--bg)}'
 +'#intro .iw{position:absolute;inset:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:.42em;padding:0 16px;white-space:nowrap;font:800 clamp(22px,6.4vw,84px)/1.1 var(--sans);letter-spacing:-.045em;color:var(--fg)}'
