@@ -3672,9 +3672,13 @@ function stkRender(src,T,bc,sc){const w=Math.max(1,Math.round(src.naturalWidth*s
  const ero=(m,r)=>{if(r<1)return m;const t=new Uint8Array(N),o=new Uint8Array(N);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=255;for(let k=-r;k<=r;k++){const q=x+k;const z=q<0||q>=w?0:m[y*w+q];if(z<v)v=z}t[y*w+x]=v}
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=255;for(let k=-r;k<=r;k++){const q=y+k;const z=q<0||q>=h?0:t[q*w+x];if(z<v)v=z}o[y*w+x]=v}return o};
- const e1=ero(al,E),e0=ero(al,E-1);for(let i=0;i<N;i++)D[i*4+3]=Math.min(al[i],(e1[i]+e0[i])>>1);ax.putImageData(d,0,0);
+ const e1=ero(al,E),e0=ero(al,E-1);for(let i=0;i<N;i++)D[i*4+3]=Math.min(al[i],(e1[i]+e0[i])>>1);
+ /* faint specks and tiny stray bits left by the cut would each get their own little ring: drop pixels under ~15% alpha and pieces smaller than a crumb */
+ const lab=new Int32Array(N).fill(-1),sz=[],qq=new Int32Array(N);let tot=0;for(let i=0;i<N;i++){if(D[i*4+3]<40)D[i*4+3]=0;else tot++}
+ for(let i=0;i<N;i++){if(!D[i*4+3]||lab[i]>=0)continue;const id=sz.length;let h0=0,t0=0;qq[t0++]=i;lab[i]=id;while(h0<t0){const j=qq[h0++],x0=j%w;for(const k of[x0>0?j-1:-1,x0<w-1?j+1:-1,j-w,j+w])if(k>=0&&k<N&&D[k*4+3]&&lab[k]<0){lab[k]=id;qq[t0++]=k}}sz.push(t0)}
+ const mn=Math.max(25,tot*.003);for(let i=0;i<N;i++)if(lab[i]>=0&&sz[lab[i]]<mn)D[i*4+3]=0;ax.putImageData(d,0,0);
  const p=T+2,o=document.createElement('canvas');o.width=w+p*2;o.height=h+p*2;const x=o.getContext('2d');
- if(T>0){const sl=document.createElement('canvas');sl.width=w;sl.height=h;const sx=sl.getContext('2d');sx.drawImage(a,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle=bc;sx.fillRect(0,0,w,h);
+ if(T>0){const sl=document.createElement('canvas');sl.width=w;sl.height=h;const sx=sl.getContext('2d');const sd=ax.getImageData(0,0,w,h),SD=sd.data;for(let i=3;i<SD.length;i+=4){const v=SD[i];SD[i]=v>=150?255:v<70?0:(v-70)*255/80|0}sx.putImageData(sd,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle=bc;sx.fillRect(0,0,w,h);
   for(const rr of T>3?[T,T*.5]:[T]){const n=Math.max(12,Math.ceil(rr*Math.PI));for(let i=0;i<n;i++){const g=i/n*Math.PI*2;x.drawImage(sl,p+Math.cos(g)*rr,p+Math.sin(g)*rr)}}}
  x.drawImage(a,p,p);return{url:o.toDataURL('image/png'),f:p/w}}
 let STT=0;const stkSave=()=>{clearTimeout(STT);STT=setTimeout(()=>saveHome(),400)};
