@@ -1715,7 +1715,7 @@ html.ios input.jkr{display:none}
 try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  var h=location.hash;if(h&&h!=='#'&&h!=='#/')return;
  if(sessionStorage.getItem('e4intro'))return;sessionStorage.setItem('e4intro','1')}catch(e){}
-var NAV=['check','e4','e5','f4','exf4','?!'];try{var LM=JSON.parse(localStorage.getItem('e4lkm')||'{}'),SC=['home','post','log','memo','line','gallery'];NAV=NAV.filter(function(n,i){return LM[SC[i]]!=='private'})}catch(e){} /* menus hidden as private leave the intro too */
+var NAV=['check','e4','e5','f4','exf4','!!'];try{var LM=JSON.parse(localStorage.getItem('e4lkm')||'{}'),SC=['home','post','log','memo','line','gallery'];NAV=NAV.filter(function(n,i){return LM[SC[i]]!=='private'})}catch(e){} /* menus hidden as private leave the intro too */
 var css='#intro{position:fixed;inset:0;z-index:99999;cursor:pointer;pointer-events:auto}'
 +'#intro .ibg{position:absolute;inset:0;background:var(--bg)}'
 +'#intro .iw{position:absolute;inset:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:.42em;padding:0 16px;white-space:nowrap;font:800 clamp(22px,6.4vw,84px)/1.1 var(--sans);letter-spacing:-.045em;color:var(--fg)}'
@@ -1750,7 +1750,7 @@ setTimeout(function(){if(el.parentNode&&!done)gone()},8000);
 <div class="shell">
 <aside class="side"><div class="im" id="im"></div></aside>
 <div class="col">
-<header><nav><a href="#/" data-n="">check</a><a href="#/posts" data-n="posts">e4</a><a href="#/log" data-n="log">e5</a><a href="#/memo" data-n="memo">f4</a><a href="#/lines" data-n="lines">exf4</a><a href="#/gallery" data-n="gallery">?!</a><a href="#/pair" data-n="pair">!!</a></nav><script>if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');</script><script>document.querySelectorAll('nav a').forEach(function(a){a.dataset.t=a.textContent});try{var LM=JSON.parse(localStorage.getItem('e4lkm')||'{}'),SC={'':'home',posts:'post',log:'log',memo:'memo',lines:'line',gallery:'gallery'};document.querySelectorAll('nav a').forEach(function(a){if(LM[SC[a.dataset.n]]==='private')a.hidden=true})}catch(e){}</script><span class="hr"><span class="hcap"><span data-k="mate">mate</span><span data-k="puzzle">puzzle</span></span><span class="hpcs"><button class="hp" id="mateNav" data-k="mate" aria-label="Mate" title="Mate">#</button><button class="hp" id="puzzleNav" data-k="puzzle" aria-label="Puzzle" title="Puzzle"><svg class="bolt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.8 1.2L3.6 8.8h3.9l-1 5.8 5.9-7.7H8.6z"/></svg></button></span><button class="ib" id="theme" aria-label="Toggle theme"></button></span></header>
+<header><nav><a href="#/" data-n="">check</a><a href="#/posts" data-n="posts">e4</a><a href="#/log" data-n="log">e5</a><a href="#/memo" data-n="memo">f4</a><a href="#/lines" data-n="lines">exf4</a><a href="#/pair" data-n="pair">?!</a><a href="#/gallery" data-n="gallery">!!</a></nav><script>if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');</script><script>document.querySelectorAll('nav a').forEach(function(a){a.dataset.t=a.textContent});try{var LM=JSON.parse(localStorage.getItem('e4lkm')||'{}'),SC={'':'home',posts:'post',log:'log',memo:'memo',lines:'line',gallery:'gallery'};document.querySelectorAll('nav a').forEach(function(a){if(LM[SC[a.dataset.n]]==='private')a.hidden=true})}catch(e){}</script><span class="hr"><span class="hcap"><span data-k="mate">mate</span><span data-k="puzzle">puzzle</span></span><span class="hpcs"><button class="hp" id="mateNav" data-k="mate" aria-label="Mate" title="Mate">#</button><button class="hp" id="puzzleNav" data-k="puzzle" aria-label="Puzzle" title="Puzzle"><svg class="bolt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.8 1.2L3.6 8.8h3.9l-1 5.8 5.9-7.7H8.6z"/></svg></button></span><button class="ib" id="theme" aria-label="Toggle theme"></button></span></header>
 <main id="app"></main>
 <footer><button id="lkset" class="lkset" type="button" aria-label="Settings" title="Settings" hidden><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><path d="M14 4v6M6 14v6"/></svg></button><button id="mode" class="mode" type="button" hidden>checkmate</button><button id="adm" aria-label="Admin" title="Admin"><i></i></button></footer>
 </div></div>
@@ -2397,7 +2397,7 @@ function imgAdjustPhone(){const dk=ADJTM==='dark'&&!!HOME.imgD,T=dk?'D':'L',url=
    Passwords a visitor got right stay in this tab (sessionStorage) and go with every read. */
 let LOCK={},LKP={},LKOK={};
 try{LKP=JSON.parse(sessionStorage.getItem('e4lk')||'{}')||{}}catch(e){LKP={}}
-const LKS=[['site','SITE','the whole site'],['home','check','home'],['post','e4','archive'],['log','e5','log'],['memo','f4','memo'],['line','exf4','txt'],['gallery','?!','img']];
+const LKS=[['site','SITE','the whole site'],['home','check','home'],['post','e4','archive'],['log','e5','log'],['memo','f4','memo'],['line','exf4','txt'],['gallery','!!','img']];
 const lkMode=k=>LOCK[k]||'open';
 const lkSave=()=>{try{sessionStorage.setItem('e4lk',JSON.stringify(LKP))}catch(e){}};
 async function lkLoad(){LOCK={};LKOK={};const r=await sb.rpc('lock_info');if(r.error||!Array.isArray(r.data)){lkNav();return}r.data.forEach(x=>LOCK[x.scope]=x.mode);try{localStorage.setItem('e4lkm',JSON.stringify(LOCK))}catch(e){}lkNav();
@@ -3171,7 +3171,7 @@ function pageBreak(eb,mk){const sel=getSelection();let r=sel&&sel.rangeCount?sel
  const nr=document.createRange();nr.setStart(nx,0);nr.collapse(true);sel.removeAllRanges();sel.addRange(nr);eb.dispatchEvent(new Event('input',{bubbles:true}))}
 
 /* ---------- related entries ("variations"): chosen in the editor, stored in meta.rel, shown both ways ---------- */
-const KCODE={post:'E4',log:'E5',memo:'F4',line:'EXF4',gallery:'?!'},KNAME={post:'POST',log:'LOG',memo:'MEMO',line:'TXT',gallery:'IMG'};
+const KCODE={post:'E4',log:'E5',memo:'F4',line:'EXF4',gallery:'!!'},KNAME={post:'POST',log:'LOG',memo:'MEMO',line:'TXT',gallery:'IMG'};
 const relName=r=>{const g=G(r);return g.title||(g.kind==='gallery'?(g.body||'Image'):plain(g.body||'').slice(0,34))||('#'+g.id)};
 const relOf=it=>{const own=Array.isArray(it.meta&&it.meta.rel)?it.meta.rel:[],back=ITEMS.filter(x=>x.id!==it.id&&Array.isArray(x.meta&&x.meta.rel)&&x.meta.rel.includes(it.id)).map(x=>x.id);return[...new Set([...own,...back])].map(id=>ITEMS.find(x=>x.id===id)).filter(Boolean)};
 const relBlock=it=>{const L=relOf(it);if(!L.length)return'';return`<div class="rel"><div class="rl"><span>Variations</span><span>${L.length}</span></div><div class="rpg">${L.map((r,j)=>`<a class="rit ${j?'var':'main'}" data-rel="${r.id}" href="${r.kind==='post'?'#/post/'+r.id:r.kind==='log'?'#/log/'+r.id:'#/'}"><span class="mn">${j?'(1…'+j:'1.'}</span>${esc(relName(r))}<span class="rsrc">${KNAME[r.kind]}${j?')':''}</span></a>`).join('')}</div></div>`};
