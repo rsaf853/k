@@ -2298,6 +2298,9 @@ function sanMove(S,m){const s=m.replace(/[+#!?]/g,'').replace(/0-0/g,'O-O'),w=S.
  if(cand.length!==1)return null;const[i,nb]=cand[0];let ep=-1;
  if(P==='P'){if(Math.abs((t>>3)-(i>>3))===2)ep=(i+t)/2;if(pm[6])nb[t]=w?pm[6][1]:pm[6][1].toLowerCase();else if((t>>3)===(w?0:7))nb[t]=w?'Q':'q'}
  return{b:nb,w:!w,ep}}
+function repGame(txt){const tk=txt.replace(/\{[^}]*\}/g,' ').replace(/\d+\.(\.\.)?/g,' ').split(/\s+/).filter(t=>t&&!/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t));
+ let S={b:('rnbqkbnrpppppppp'+'.'.repeat(32)+'PPPPPPPPRNBQKBNR').split(''),w:true,ep:-1};const P=[S],M=[];
+ for(const t of tk){const n=sanMove(S,t);if(!n)break;S=n;P.push(S);M.push(t)}return{P,M}}
 /* banners */
 const BNFEN='r7/p4p1p/2k1bQ2/2p5/5p2/8/PPP3PP/3R3K',BNP=[];
 BNFEN.split('/').forEach((r,y)=>{let x=0;for(const ch of r){if(/[1-8]/.test(ch))x+=+ch;else{BNP.push({c:ch,y,x,sq:'abcdefgh'[x]+(8-y)});x++}}});
