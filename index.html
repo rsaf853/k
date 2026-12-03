@@ -2745,7 +2745,7 @@ const jkOwn=()=>{const L=lvData();if(!Array.isArray(L.juke))L.juke=JSON.parse(JS
 const ytId=u=>{const m=/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/.exec(u||'');return m?m[1]:/^[\w-]{11}$/.test(String(u||'').trim())?String(u).trim():''};
 const ytList=u=>{const m=/[?&]list=([\w-]+)/.exec(u||'');return m?m[1]:''};
 /* Amy Winehouse's thin striped spine lettering breaks up when shrunk, so it uses a pre-shrunk copy */
-const jkSpS=sp=>/^jk\/amy-spine\.jpg/.test(sp||'')?'jk/amy-spine-s.jpg?v=1':sp;
+const jkSpS=sp=>/^jk\/amy-spine\.jpg/.test(sp||'')?'jk/amy-spine-s.jpg?v=2':sp;
 let JKV=20;try{const v=localStorage.getItem('e4vol');if(v!==null)JKV=+v}catch(e){}
 const JK={ai:-1,al:null,cur:0,on:false,mute:false,yt:null,ready:false,loading:false,q:[],busy:0,tick:null,tt:{},t:0,d:0,msg:''};
 try{JK.lyOn=localStorage.getItem('e4ly')!=='0'}catch(e){JK.lyOn=true}
