@@ -2826,11 +2826,13 @@ function jkPaint(){const v=$('#jkv');if(!v)return jkMini();v.classList.toggle('p
 const jkItem=i=>document.querySelector(`#jkrack .jksp[data-jk="${i}"]`);
 /* mini player: shown on every other page while an album is loaded; the disc keeps turning with the music */
 /* on wide screens the mini player sits on the sidebar photo: same left and bottom edge, and open it spans the photo's width */
+/* the track list ends on a whole row, never a half-cut title */
+function jkMlsFit(m){const l=m.querySelector('.jkmbd .jkmls');if(!l)return;l.style.maxHeight='';const li=l.querySelector('li'),rh=li&&li.offsetHeight,h=l.getBoundingClientRect().height;if(rh&&h>0)l.style.maxHeight=Math.floor(h/rh+.01)*rh+'px'}
 function jkMiniFit(m){const im=document.querySelector('.side .im'),r=im&&im.getBoundingClientRect(),ok=r&&innerWidth>720&&r.width>=160&&r.height>=200&&!document.body.classList.contains('fp');
  if(!ok){m.style.left=m.style.bottom=m.style.height='';m.style.removeProperty('--jmw');return}
  const nb=m.querySelectorAll('.jkmnb').length;m.style.left=Math.round(r.left)+'px';m.style.bottom=Math.round(innerHeight-r.bottom)+'px';
  m.style.height=Math.round(Math.min(264,r.height))+'px';m.style.setProperty('--jmw',Math.max(200,Math.round(r.width-21-nb*7))+'px')}
-addEventListener('resize',()=>{const m=document.getElementById('jkmini');if(m&&!m.hidden)jkMiniFit(m)});
+addEventListener('resize',()=>{const m=document.getElementById('jkmini');if(m&&!m.hidden){jkMiniFit(m);jkMlsFit(m)}});
 addEventListener('hashchange',()=>setTimeout(()=>{if(JK.live)jkMini()},0));
 /* mini player: shown on every other page while an album is loaded */
 const jkSpBg=a=>a.sp?`background-image:url('${esc(jkSpS(a.sp))}')`:'';
@@ -2856,7 +2858,7 @@ function jkMini(){let m=document.getElementById('jkmini');const show=JK.live&&JK
   m.innerHTML=`<button type="button" class="jkmsv" data-jkm="o" aria-label="open or close the player" title="${esc(a.a+' — '+a.t)}" style="${jkSpBg(a)}">${a.sp?'':`<span>${esc(String(a.t||'').toUpperCase())}</span>`}</button>
   <span class="jkmnx">${L.map((x,i)=>i===JK.ai?'':`<button type="button" class="jkmnb" data-jkma="${i}" aria-label="${esc(x.a+' — '+x.t)}" title="${esc(x.a+' — '+x.t)}" style="${jkSpBg(x)}"></button>`).join('')}</span>
   <div class="jkmbd">${parts()}${tl()}</div>`}
- m.hidden=false;m.classList.toggle('open',!!JK.mo);jkMiniFit(m);
+ m.hidden=false;m.classList.toggle('open',!!JK.mo);jkMiniFit(m);jkMlsFit(m);
  $('#jkmt').textContent=tr?tr.t:a.t;$('#jkma').textContent=a.a+' · '+a.t;$('#jkmp').innerHTML=JK.on?JKI.pause:JKI.play;$('#jkmcd').classList.toggle('go',JK.on);const c2=$('#jkmcd2');if(c2)c2.classList.toggle('go',JK.on);
  const vv=JK.mute?0:JKV;$('#jkmvo').style.setProperty('--v',vv+'%');$('#jkmmu').innerHTML=vv==0?JKI.off:vv<50?JKI.low:JKI.vol;
  m.querySelectorAll('#jkmls li').forEach((li,k)=>li.classList.toggle('cur',k===JK.cur));
