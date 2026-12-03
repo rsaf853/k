@@ -2696,7 +2696,7 @@ function layout2(){const a=$('#ar');if(!a){document.body.classList.remove('pgd')
  const b=$('#bk2'),p=$('#pg2'),two=matchMedia('(min-width:900px) and (orientation:landscape)').matches;
  a.classList.toggle('paged',two);document.body.classList.toggle('pgd',two);
  if(!two){p.style.width=p.style.height=p.style.columnCount=p.style.columnGap=p.style.transform=b.style.height='';return}
- const h=Math.round(Math.max(560,innerHeight-(b.getBoundingClientRect().top+scrollY)-44-$('footer').offsetHeight,Math.min(1100,(pgW(b)-GAP)/2*1.5)));
+ const h=Math.max(240,innerHeight-(b.getBoundingClientRect().top+scrollY)-44-16-$('footer').offsetHeight);
  b.style.height=h+'px';p.style.columnCount=2;p.style.columnGap=GAP+'px';p.style.width=pgW(b)+'px';p.style.height=h+'px';
  p2N=pgPages(b,p);go2(p2I)}
 function pgW(b){const w=Math.floor(b.getBoundingClientRect().width);return w-(w%2)}
