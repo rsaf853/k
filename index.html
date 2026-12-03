@@ -754,7 +754,7 @@ input.jkr:hover::-moz-range-thumb,input.jkr:active::-moz-range-thumb,input.jkr:f
 .jkyt{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 /* mini player on other pages: the album's spine stands in the corner; tap it and the player opens from it like a case lid, the other albums standing as thin spines beside it */
 .jkmini{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:34;height:min(300px,62vh);display:flex;align-items:stretch;animation:jkin .3s both}
-.jkmini[hidden]{display:none}
+.jkmini[hidden]{display:none}.jkmini{zoom:.88}.jkmsv{transition:border-color .2s}.jkmini:not(.open):not(:hover) .jkmsv{border-color:color-mix(in srgb,var(--fg) 70%,transparent)}
 .jkmsv{position:relative;z-index:3;flex:none;width:24px;height:100%;box-sizing:border-box;padding:0;border:1px solid var(--fg);background:var(--soft) center/140% 112% no-repeat;cursor:pointer;color:var(--fg)}
 .jkmsv span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font:800 9px var(--sans);letter-spacing:.2em;white-space:nowrap;overflow:hidden}
 .jkmnx{position:relative;z-index:3;display:flex;height:100%}
