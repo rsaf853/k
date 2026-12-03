@@ -2947,7 +2947,7 @@ function lvHome(){lvStop();lvData();LVZ=lvGame();const intro=false;LVS.cur=intro
  const TB=(t,pc,nm,on)=>`<button${on?' class="on"':''} data-lt="${t}" aria-label="${nm}"><svg class="lvti" viewBox="0 0 40 40" aria-hidden="true"><use href="#bn${pc}"/></svg><span class="lvtx">${nm}</span></button>`;
  app.innerHTML=`<section class="lv"><div class="lvg"><div class="lvt"><div class="lvt1">${em()?'<button class="btn" id="lvedit">EDIT</button>':''}</div><h3>${esc(tt)}</h3>${ts?`<p>${esc(ts)}</p>`:''}</div>
  <div class="lvlft"><div class="lvbar lvbk" id="lvpb"></div><div id="lvbd"></div><div class="lvbar lvwh" id="lvpw"></div><div class="lvctr"><button class="bt" data-lv="s" aria-label="start">${IC.s}</button><button class="bt" data-lv="-" aria-label="back">${IC.b}</button><button class="bt" data-lv="p" id="lvplay" aria-label="play">${IC.p}</button><button class="bt" data-lv="+" aria-label="next">${IC.n}</button><div class="lvpr" id="lvpr"><s><i></i></s></div><span class="lvpg" id="lvpg"></span></div></div>
- <div class="lvrgt"><div class="lvtabs">${TB('moves','P','Moves')}${TB('juke','N','Jukebox',1)}${TB('chat','R','Kibitz')}</div>
+ <div class="lvrgt"><div class="lvtabs">${TB('moves','P','Moves')}${TB('chat','R','Kibitz')}${TB('juke','N','Jukebox',1)}</div>
  <div class="lvpn on" data-lp="juke"><div id="lvjk"></div></div><div class="lvpn" data-lp="moves"><div class="lvmv" id="lvmv"></div><div class="lvpv" id="lvpv"></div></div><div class="lvpn" data-lp="chat"><div class="lvch" id="lvch"></div><div id="lvcf"></div></div></div></div></section>`;
  lvPaint();lvChat();lvCForm();lvJuke();jkAuto();if(intro)lvIntro()}
 function lvIntro(){const n=LVZ.seq.length,dt=Math.max(LVI.min,Math.min(LVI.max,Math.round(LVI.total/n))),tok=LVS.tok;
