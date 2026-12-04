@@ -1040,7 +1040,7 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
 .rpr button b{border:1px solid currentColor;text-align:center;font-size:9px;line-height:16px}.rpr button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rpr button small{color:var(--mut);font-size:10.5px}
 .rpr button:hover{background:var(--fg);color:var(--bg)}.rpr button:hover small{color:inherit;opacity:.7}
 /* ---------- LOG accordion ---------- */
-.lga{display:flex;height:clamp(560px,calc(100vh - 150px),960px);height:clamp(560px,calc(100svh - 150px),960px);margin-top:14px;border:2px solid var(--fg);overflow-x:auto;overflow-y:hidden;--sp:50px}
+.lga{display:flex;height:clamp(560px,calc(100vh - 150px),960px);height:clamp(560px,calc(100svh - 150px),960px);margin-top:14px;border:2px solid var(--fg);overflow-x:auto;overflow-y:hidden;--sp:40px}
 .lgp{flex:0 0 var(--sp);display:flex;border-right:1px solid var(--fg);overflow:hidden;position:relative;transition:flex .5s cubic-bezier(.3,.8,.2,1)}
 .lgp:last-child{border-right:0}
 .lgs{flex:0 0 var(--sp);width:var(--sp);writing-mode:vertical-rl;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;cursor:pointer;color:var(--fg);background:var(--bg);text-align:left;transition:background .15s,color .15s}
@@ -1489,7 +1489,7 @@ html.mlock,html.mlock body{overflow:hidden}
 .sbleaf.one.go{transform:rotateY(-160deg)}
 .sbleaf.one .sbfc::after{background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0) 45%)}
 /* dialogue (archive and log) */
-.dl{display:grid;grid-template-columns:minmax(2.6em,max-content) minmax(0,1fr);column-gap:.3em;row-gap:.15em;margin:.9em 0;text-indent:0}
+.dl{display:grid;grid-template-columns:var(--dlw,minmax(2.6em,max-content)) minmax(0,1fr);column-gap:.3em;row-gap:.15em;margin:.9em 0;text-indent:0}
 /* speeches written as separate paragraphs sit closer together than ordinary paragraphs */
 .dl:has(+.dl){margin-bottom:0}.dl+.dl{margin-top:.4em}
 .dl .ln{display:contents}
@@ -2758,10 +2758,15 @@ function spDarkMake(src){SPD[src]=null;const im=new Image();im.crossOrigin='anon
   for(let y=0;y<h;y++){const row=y<t||y>=bt;for(let i=0;i<w;i++){if(!row&&i>=l&&i<r)continue;const k=(y*w+i)*4,q=1-(d[k]+d[k+1]+d[k+2])/765,v=Math.min(255,255*(.55+q*.6));d[k]=d[k+1]=d[k+2]=v;d[k+3]=Math.min(255,255*(.18+q*.9))}}
   x.putImageData(D,0,0);c.toBlob(b=>{SPD[src]=b?URL.createObjectURL(b):'';jkSpSweep()},'image/png')}catch(e){SPD[src]=''}};
  im.onerror=()=>{SPD[src]=''};im.src=src}
+/* dialogue blocks in one text share one name column, so every speech starts at the same indent whatever the name length */
+function dlAlign(){const seen=new Set();document.querySelectorAll('.dl').forEach(d=>{const p=d.parentElement;if(!p||seen.has(p))return;seen.add(p);
+ let w=0;p.querySelectorAll(':scope>.dl .n').forEach(n=>{const a=n.firstElementChild,b=n.lastElementChild;if(a&&b)w=Math.max(w,b.getBoundingClientRect().right-a.getBoundingClientRect().left)});
+ const v=w&&w<p.clientWidth*.42?Math.ceil(w)+'px':'';if(p.style.getPropertyValue('--dlw')!==v)v?p.style.setProperty('--dlw',v):p.style.removeProperty('--dlw')})}
+addEventListener('resize',()=>dlAlign());
 function jkSpSweep(){const dk=isDark(),pick=o=>{if(!dk||!o)return o;const v=SPD[o];if(v===undefined){spDarkMake(o);return o}return v||o};
  document.querySelectorAll('.jkspi img').forEach(e=>{const o=e.dataset.sp0||(e.dataset.sp0=e.getAttribute('src'));const n=pick(o);if(e.getAttribute('src')!==n)e.setAttribute('src',n)});
  document.querySelectorAll('.jkhg,.jkmsv,.jkmnb,.jkmab button').forEach(e=>{let o=e.dataset.sp0;if(o===undefined){const m=/url\(["']?([^"')]+)["']?\)/.exec(e.style.backgroundImage||'');o=e.dataset.sp0=m?m[1]:''}if(!o)return;const n=pick(o);if(!e.style.backgroundImage.includes(n))e.style.backgroundImage=`url("${n}")`})}
-{let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;jkSpSweep()})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-theme']});
+{let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;jkSpSweep();dlAlign()})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-theme']});
  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>jkSpSweep())}
 let JKV=20;try{const v=localStorage.getItem('e4vol');if(v!==null)JKV=+v}catch(e){}
 const JK={ai:-1,al:null,cur:0,on:false,mute:false,yt:null,ready:false,loading:false,q:[],busy:0,tick:null,tt:{},t:0,d:0,msg:''};
