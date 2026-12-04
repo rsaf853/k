@@ -1223,6 +1223,7 @@ html.mlock,html.mlock body{overflow:hidden}
 .lgl .nb{width:auto;height:auto;display:block;box-shadow:none;background:none;font:800 17px/1 var(--sans);letter-spacing:-.05em;color:var(--line);text-align:left}
 .lgl button.on .nb{font-size:0;width:11px;height:11px;background:var(--fg);margin-top:3px}
 .lgl .tt small{display:none}
+.lgl .tt{flex-direction:column;align-items:stretch}.lgl .lgtg{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:-2px;font:500 11px/1.3 var(--sans);letter-spacing:-.01em;color:color-mix(in srgb,var(--mut) 60%,var(--bg));min-width:0}.lgl .lgtg span{overflow-wrap:anywhere}
 .lgl .tt .lt{align-items:baseline;font:600 13px/1.35 var(--sans);letter-spacing:-.03em}
 .lgl button.on .tt .lt{font-weight:800}
 .lgl .tt .ltx{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
@@ -3278,7 +3279,8 @@ const LG_MN=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','
 const lgMk=i=>{const x=new Date(i.created_at);return x.getFullYear()*12+x.getMonth()};
 const lgMl=k=>LG_MN[k%12];
 function lgGroups(L){const m=new Map();L.forEach(it=>{const k=lgMk(it);if(!m.has(k))m.set(k,[]);m.get(k).push(it)});return[...m]}
-function lgList(arr,cur){const ord=logOrd();return arr.map(it=>{const i=G(it),n=ord.findIndex(x=>x.id===i.id)+1;return`<button type="button" class="${i.id===cur?'on':''}" data-le="${i.id}"><span class="nb">${n}</span><span class="tt"><b class="lt">${vb(i)}<span class="ltx">${rti(i)}${esc(i.title||'untitled')}</span></b><small>${date(i.created_at)}</small></span></button>`}).join('')}
+function lgTg(i){const t=(i.tags||[]).filter(t=>!spkTag(t)&&!isRt(t));return t.length?`<span class="lgtg">${t.map(x=>`<span>#${esc(x)}</span>`).join('')}</span>`:''}
+function lgList(arr,cur){const ord=logOrd();return arr.map(it=>{const i=G(it),n=ord.findIndex(x=>x.id===i.id)+1;return`<button type="button" class="${i.id===cur?'on':''}" data-le="${i.id}"><span class="nb">${n}</span><span class="tt"><b class="lt">${vb(i)}<span class="ltx">${rti(i)}${esc(i.title||'untitled')}</span></b><small>${date(i.created_at)}</small>${lgTg(i)}</span></button>`}).join('')}
 /* LOG: accordion by month. Spines are months; the open month shows its entries on the left and the reading page on the right (phones: vertical accordion of months). */
 function lgNw(arr){const o=logOrd(),m=Math.max(1,...arr.map(it=>o.findIndex(x=>x.id===G(it).id)+1));return 11+9*(String(m).length-1)}
 function lgaHtml(L,cur){return L.length?lgGroups(L).map(([k,arr])=>{const on=arr.some(it=>it.id===cur),it0=arr.find(it=>it.id===cur);return`<section class="lgp${on?' on':''}" data-lg="${k}" data-first="${arr[0].id}"><button class="lgs" type="button" aria-expanded="${on}"><span class="lgg"><b class="lgt">${lgMl(k)} ${Math.floor(k/12)}</b></span><span class="lgn">${arr.length}</span><small class="lgd">${arr.length} ${arr.length===1?'entry':'entries'}</small></button><div class="lgb"><div class="lgl" style="--nw:${lgNw(arr)}px">${lgList(arr,cur)}</div><div class="lgr">${on?essayBody(it0,true):''}</div></div></section>`}).join(''):'<p class="empty">no entries</p>'}
