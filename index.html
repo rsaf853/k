@@ -2355,7 +2355,13 @@ function kingCard(q){const key=kKey(q),k=banData().kings[key]||{},e=parseInt(Str
  return`<div class="kch ${key}"><span>${key==='w'?'WHITE':'BLACK'}</span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#bnK"/></svg></div><div class="kcb"><div class="kcp">${k.src?`<img src="${esc(k.th||k.src)}"${k.th?'':` data-sm="${esc(k.src)}" data-smpx="58"`} alt="">`:'<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#bnK"/></svg>'}</div><div class="kct"><div class="kcr1"><span class="kcn">${esc(k.name||'—')}</span><span class="kcg">${esc(k.title||'—')}</span></div><div class="kcr2"><span class="kcl">FIDE Rating:</span><span class="kcv">${esc(k.elo||'—')}</span></div>${e?`<div class="kcbar"><i style="width:${pc.toFixed(1)}%"></i></div>`:''}</div></div>`}
 function banData(){if(!HOME.ban){const L=(HOME.blocks.find(b=>b.t==='banners')||{}).items||[],s={};L.filter(x=>x&&x.src).slice(0,BNB.length).forEach((x,i)=>{s[BNB[i].sq]={src:x.src,href:x.href||'',name:x.name||''}});HOME.ban={mine:{},slots:s}}if(!HOME.ban.slots)HOME.ban.slots={};if(!HOME.ban.mine)HOME.ban.mine={};if(!HOME.ban.kings)HOME.ban.kings={w:{},k:{}};return HOME.ban}
 const banSorted=fl=>{const ix=new Map((banData().order||[]).map((q,i)=>[q,i]));return fl.slice().sort((a,b)=>(ix.has(a.sq)?ix.get(a.sq):1e3+BNP.indexOf(a))-(ix.has(b.sq)?ix.get(b.sq):1e3+BNP.indexOf(b)))};
-const banDom=h=>{try{return new URL(h).hostname.replace(/^www\./,'')}catch(e){return''}},banName=x=>(x.name||'').trim()||banDom(x.href||'');
+/* punycode (xn--…) labels back to their own letters, so 한국어.me shows as itself */
+const puny=l=>{if(!/^xn--/i.test(l))return l;try{const s=l.slice(4).toLowerCase(),b=s.lastIndexOf('-'),o=b>0?[...s.slice(0,b)].map(c=>c.charCodeAt(0)):[];let n=128,i=0,bias=72,p=b>0?b+1:0;
+ const dg=c=>c-48<10?c-22:c-65<26?c-65:c-97<26?c-97:36,adapt=(d,nm,f)=>{let k=0;d=f?Math.floor(d/700):d>>1;d+=Math.floor(d/nm);for(;d>455;k+=36)d=Math.floor(d/35);return k+Math.floor(36*d/(d+38))};
+ while(p<s.length){const oi=i;for(let w=1,k=36;;k+=36){const d=dg(s.charCodeAt(p++));if(d>=36||p>s.length+1)return l;i+=d*w;const t=k<=bias?1:k>=bias+26?26:k-bias;if(d<t)break;w*=36-t}
+  bias=adapt(i-oi,o.length+1,oi===0);n+=Math.floor(i/(o.length+1));i%=o.length+1;o.splice(i++,0,n)}
+ return String.fromCodePoint(...o)}catch(e){return l}};
+const banDom=h=>{try{return new URL(h).hostname.replace(/^www\./,'').split('.').map(puny).join('.')}catch(e){return''}},banName=x=>(x.name||'').trim()||banDom(x.href||'');
 function banMine(){const m=banData().mine;return{title:m.title||document.title||location.hostname,src:m.src||'',url:m.url||location.origin+location.pathname}}
 const BNVAL={p:1,n:3,b:3,r:5,q:9},BNEVAL=null; /* BNEVAL = optional engine eval per ply in centipawns (white +), length = plies+1 */
 function evCalc(fl,ply){const T=bnPlies().length;
