@@ -1271,10 +1271,21 @@ html.mlock,html.mlock body{overflow:hidden}
 #mov .mwr{color:var(--fg)}
 @media(max-width:720px){.mdk .msh{-webkit-backdrop-filter:blur(1px) grayscale(1);backdrop-filter:blur(1px) grayscale(1)}}
 /* ---------- MEMO: recent desk + month piles (hidden until the button is pressed) ---------- */
-.mpw{margin:28px 0 8px;scroll-margin-top:70px}
-.mptg{display:flex;align-items:center;gap:8px;width:100%;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--fg);font:700 11px var(--sans);letter-spacing:.12em;cursor:var(--curp);text-align:left}
-.mptg b{font-weight:800}.mptg i{display:grid;margin-left:auto}.mptg svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.3}
-.mptg:hover b{text-decoration:underline;text-underline-offset:3px}
+.mpbar{display:flex;align-items:center;gap:10px;min-height:34px;margin:0 0 12px}
+.mpti{display:flex;align-items:baseline;gap:8px;padding:0;border:0;background:none;color:var(--fg);font:inherit;cursor:var(--curp);animation:mpTi .35s cubic-bezier(.3,.8,.2,1)}@keyframes mpTi{from{opacity:0;transform:translateY(-6px)}}
+.mptg{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border:1px solid var(--fg);background:none;color:var(--fg);font:700 10px var(--sans);letter-spacing:.14em;cursor:var(--curp);transition:background .15s,color .15s}
+.mptg b{font-weight:800}.mptg:hover{background:var(--fg);color:var(--bg)}.mptg.on{background:var(--fg);color:var(--bg)}.mptg.on:hover{background:none;color:var(--fg)}
+.mptg svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.6}
+.mptg .fi{position:relative;width:16px;height:12px}.mptg .fi i{position:absolute;width:11px;height:8px;border:1.3px solid currentColor}.mptg .fi i:first-child{left:5px;top:0}.mptg .fi i+i{left:0;top:4px;background:var(--bg)}.mptg:hover .fi i+i{background:var(--fg)}
+/* folder window with the month piles */
+.mpf{position:fixed;inset:0;z-index:900;display:flex;align-items:flex-start;justify-content:center;padding:max(90px,12vh) 16px 30px;background:color-mix(in srgb,var(--bg) 65%,transparent);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);overflow:auto;animation:mpfIn .25s ease}
+@keyframes mpfIn{from{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}}
+.mpf.out{animation:mpfOut .26s ease forwards}.mpf.out .mpfb{animation:mpfbOut .26s ease forwards}@keyframes mpfOut{to{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}}@keyframes mpfbOut{to{opacity:0;transform:scale(1.03)}}
+.mpfb{position:relative;width:min(860px,100%);margin-top:27px;border:1px solid var(--fg);background:var(--bg);color:var(--fg);padding:16px 18px 22px;box-shadow:10px 10px 0 var(--fg);animation:mpfbIn .32s cubic-bezier(.3,.8,.2,1);transform-origin:100% 0}
+@keyframes mpfbIn{from{opacity:0;transform:translateY(-10px) scale(.96)}}
+.mpfb .ftab{position:absolute;left:-1px;top:-27px;height:27px;padding:0 14px;border:1px solid var(--fg);border-bottom:0;background:var(--bg);display:flex;align-items:center;gap:8px;font:700 10px var(--sans);letter-spacing:.14em}.mpfb .ftab b{font-weight:800}
+.mpfb .mpg{padding:8px 4px 0}.mpfb .mpb,.mpfb .mpt{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+.mpl.cur .mpt{border:1.5px solid var(--fg)}.mpl.pick .mpt{transform:translateY(-8px) scale(1.06);border-color:var(--fg);transition:transform .22s}.mpl.pick .mpb{opacity:0;transition:opacity .2s}
 .mpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:34px 22px;padding:18px 6px 20px}
 .mpl{position:relative;display:block;height:150px;padding:0;border:0;background:none;cursor:var(--curp);color:var(--fg);text-align:left;font:inherit}
 .mpb,.mpt{position:absolute;inset:8px 10px 10px 6px;border:1px solid color-mix(in srgb,var(--fg) 28%,transparent);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(1.5px) grayscale(1);backdrop-filter:blur(1.5px) grayscale(1)}
@@ -1285,8 +1296,7 @@ html.mlock,html.mlock body{overflow:hidden}
 .mpt b{font:800 28px/1 var(--sans);letter-spacing:-.05em}
 .mpt em{font-style:normal;font-size:11.5px;line-height:1.4;margin-top:6px;color:color-mix(in srgb,var(--fg) 70%,transparent);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .mpn{margin-top:auto;font:700 9.5px var(--sans);letter-spacing:.1em}
-.mpbar{display:flex;align-items:baseline;gap:8px;margin:4px 0 12px}.mpbar b{font:800 26px/1 var(--sans);letter-spacing:-.05em}.mpbar small{font:700 10px var(--sans);letter-spacing:.12em;color:var(--mut)}.mpbar span{font:600 11px var(--sans);color:var(--mut)}
-.mpbk{margin-left:auto;padding:4px 0;border:0;background:none;color:var(--mut);font:600 11.5px var(--sans);cursor:var(--curp)}.mpbk:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.mpti b{font:800 26px/1 var(--sans);letter-spacing:-.05em}.mpti small{font:700 10px var(--sans);letter-spacing:.12em;color:var(--mut)}.mpti span{font:600 11px var(--sans);color:var(--mut)}
 @media(max-width:720px){.mpg{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.mpl{height:136px}.mpb,.mpt{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}}
 @media(max-width:720px){.mdk .msh:not(.dragging){transform:rotate(calc(var(--r,0deg)*.6))}}
 /* ---------- daily puzzle log (owner only, under the title) ---------- */
@@ -3266,13 +3276,11 @@ function list(k){const kind=KIND[k],L=ITEMS.filter(i=>i.kind===kind&&(!TAG||(i.t
   h=`<div class="ggr gm${admin?' gsort':''}">${cs.join('')}</div>`}
  if(kind==='memo'){const NUM=new Map(ITEMS.filter(i=>i.kind==='memo').sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)).map((x,j)=>[x.id,j+1])),
   mk=it=>{const i=G(it),lk=locked(i);return`<div class="msh${lk?' lk'+lkc(i):''}" data-ms="${i.id}" style="--r:${((((Math.sin(i.id*12.9898)*43758.5453)%1+1)%1)-.5)*14}deg"><div class="mshi">${eb(i)}<span class="mno">#${NUM.get(i.id)||''} ${date(i.created_at)}</span>${i.title?`<b class="mst">${esc(i.title)}</b>`:lk?'<b class="mst" style="color:var(--mut)">untitled</b>':''}${lk?`<div class="mql lkb">${ulf(i.id)}</div>`:`<div class="mt md">${mdm(i.body)}</div>`}${tags(i)||vb(i)?`<div class="msf">${vb(i)}${tags(i)}</div>`:''}</div></div>`},mon=i=>{const x=new Date(i.created_at);return x.getFullYear()+'-'+x.getMonth()},filt=!!(Q||TAG),N=8;
-  let show=L,rest=[],bar='';
-  if(!filt&&MMON){show=L.filter(i=>mon(i)===MMON);const[y,m]=MMON.split('-');bar=`<div class="mpbar"><b>${MONS[+m]}</b><small>${y}</small><span>${show.length}</span><button type="button" class="mpbk" data-mback>RECENT</button></div>`}
-  else if(!filt){show=L.slice(0,N);rest=L.slice(N)}
+  let show=L,bar='';const rest=filt?[]:L.slice(N);MPR=rest;
+  if(!filt&&MMON){show=L.filter(i=>mon(i)===MMON);const[y,m]=MMON.split('-');bar=`<div class="mpbar"><button type="button" class="mpti" data-mpiles aria-label="Other months"><b>${MONS[+m]}</b><small>${y}</small><span>${show.length}</span></button><button type="button" class="mptg on" data-mback><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5L3 5l3.5 3.5"/></svg>RECENT</button></div>`}
+  else if(!filt){show=L.slice(0,N);if(rest.length)bar=`<div class="mpbar"><button type="button" class="mptg" data-mpiles><span class="fi" aria-hidden="true"><i></i><i></i></span>EARLIER <b>${rest.length}</b></button></div>`}
   const cs=show.map(mk);
-  let piles='';if(rest.length){const G3=[];rest.forEach(i=>{const k=mon(i),g=G3[G3.length-1];if(g&&g.k===k)g.a.push(i);else G3.push({k,a:[i]})});
-   piles=`<div class="mpw"><button type="button" class="mptg${MPILES?' on':''}" data-mpiles aria-expanded="${MPILES}">EARLIER <b>${rest.length}</b> <i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9"/>${MPILES?'':'<path d="M6 1.5v9"/>'}</svg></i></button>${MPILES?`<div class="mpg">${G3.map(g=>{const[y,m]=g.k.split('-'),t=g.a.find(i=>!locked(G(i))&&(G(i).title||G(i).body)),tt=t?esc((G(t).title||plain(G(t).body||'')).slice(0,28)):'',dp=Math.min(3,Math.ceil(g.a.length/4));return`<button type="button" class="mpl" data-mmon="${g.k}" style="--d:${dp}">${dp>2?'<span class="mpb b3"></span>':''}${dp>1?'<span class="mpb b2"></span>':''}<span class="mpb b1"></span><span class="mpt"><small>${y}</small><b>${MONS[+m]}</b>${tt?`<em>${tt}</em>`:''}<span class="mpn">${g.a.length} MEMOS</span></span></button>`}).join('')}</div>`:''}</div>`}
-  h=show.length?bar+`<div class="mdk" id="mdk">${cs.join('')}</div>`+piles:'<p class="empty">no entries</p>';requestAnimationFrame(deskInit);document.fonts&&document.fonts.ready.then(()=>deskInit())}
+  h=show.length?bar+`<div class="mdk" id="mdk">${cs.join('')}</div>`:'<p class="empty">no entries</p>';requestAnimationFrame(deskInit);document.fonts&&document.fonts.ready.then(()=>deskInit())}
  if(kind==='line')h=L.length?lineSheet(L):'';
  return L.length?h:''}
 
@@ -3532,7 +3540,7 @@ function cropInit(i){const m=i.meta||{},CR={d:{x:m.fx??50,y:m.fy??50,h:m.hs||1},
  draw();return{get:()=>({fx:CR.d.x,fy:CR.d.y,hs:CR.d.h,mfx:CR.m.x,mfy:CR.m.y,mhs:CR.m.h})}}
 
 /* ---- memo desk: loose sheets, drag them around, click one to read it ---- */
-let MSV=null,MD=null,MDSUP=false,Z_=60;let MMON=null,MPILES=false;
+let MSV=null,MD=null,MDSUP=false,Z_=60;let MMON=null,MPILES=false,MPR=[],MPBUSY=false;
 /* a sheet whose text is longer than the sheet shows whole lines only and ends with an ellipsis */
 /* bottom edge of the last text line / image that fully fits inside the visible height (paragraph gaps make "n x line-height" wrong) */
 function deskCut(m){const top=m.getBoundingClientRect().top,lim=m.clientHeight;let best=0;const r=document.createRange(),w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT);
@@ -3650,6 +3658,24 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
 document.addEventListener('dblclick',e=>{const h=e.target.closest&&e.target.closest('#mdk .msh>.sth.mh');if(!h)return;e.preventDefault();e.stopPropagation();const s=h.parentElement,id=+s.dataset.ms;if(HOME.msz){delete HOME.msz[id];deskInit();if(admin){clearTimeout(MSV);MSV=setTimeout(()=>{try{saveHome()}catch(x){}},700)}}},true);
 /* saved memo positions: the recent desk uses HOME.mpos, each month stack keeps its own under HOME.mposMon[month] */
 function mpMap(mk,phone){if(phone){if(mk)HOME.mposM=HOME.mposM||{};return HOME.mposM||{}}if(!MMON){if(mk)HOME.mpos=HOME.mpos||{};return HOME.mpos||{}}if(mk){HOME.mposMon=HOME.mposMon||{};HOME.mposMon[MMON]=HOME.mposMon[MMON]||{}}return(HOME.mposMon||{})[MMON]||{}}
+/* month piles: a folder window opens over the page; picking a pile deals that month onto the desk */
+function mpPilesHtml(){const G3=[],mon=i=>{const x=new Date(i.created_at);return x.getFullYear()+'-'+x.getMonth()};MPR.forEach(i=>{const k=mon(i),g=G3[G3.length-1];if(g&&g.k===k)g.a.push(i);else G3.push({k,a:[i]})});
+ return G3.map(g=>{const[y,m]=g.k.split('-'),t=g.a.find(i=>!locked(G(i))&&(G(i).title||G(i).body)),tt=t?esc((G(t).title||plain(G(t).body||'')).slice(0,28)):'',dp=Math.min(3,Math.ceil(g.a.length/4));return`<button type="button" class="mpl${g.k===MMON?' cur':''}" data-mmon="${g.k}">${dp>2?'<span class="mpb b3"></span>':''}${dp>1?'<span class="mpb b2"></span>':''}<span class="mpb b1"></span><span class="mpt"><small>${y}</small><b>${MONS[+m]}</b>${tt?`<em>${tt}</em>`:''}<span class="mpn">${g.a.length} MEMOS</span></span></button>`}).join('')}
+function mpOpen(){if(!MPR.length)return;mpClose(true);const f=document.createElement('div');f.className='mpf';f.innerHTML=`<div class="mpfb" role="dialog" aria-modal="true"><span class="ftab">EARLIER <b>${MPR.length}</b></span><div class="mpg">${mpPilesHtml()}</div></div>`;document.body.appendChild(f)}
+function mpClose(now){document.querySelectorAll('.mpf').forEach(f=>{if(now||f.classList.contains('out'))return f.remove();f.classList.add('out');setTimeout(()=>f.remove(),270)})}
+const mpRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function mpPick(b){MPBUSY=true;b.classList.add('pick');const r=b.querySelector('.mpt').getBoundingClientRect();await new Promise(z=>setTimeout(z,200));mpClose();await mpGo(b.dataset.mmon,{x:r.left+r.width/2,y:r.top+r.height/2})}
+async function mpGo(mon,src){MPBUSY=true;try{const l=$('#lst');if(!l)return;const tg=$('.mpbar .mptg'),c0=tg&&tg.getBoundingClientRect(),to=c0&&{x:c0.left+c0.width/2,y:c0.top+c0.height/2},mo=!mpRM();
+ /* current memos fly into the button */
+ if(mo&&to){const cs=[...document.querySelectorAll('#mdk .msh')].filter(c=>{const r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
+  await Promise.all(cs.map((c,i)=>{const r=c.getBoundingClientRect(),tf=getComputedStyle(c).transform;return c.animate([{transform:tf},{transform:`translate(${to.x-r.left-r.width/2}px,${to.y-r.top-r.height/2}px) rotate(${(i%3-1)*5}deg) scale(.35)`,opacity:0}],{duration:360,delay:i*28,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}).finished.catch(()=>{})}))}
+ MMON=mon;l.innerHTML=list('memo');deskInit();
+ const d=$('#mdk');if(d){const top=d.getBoundingClientRect().top;if(top<0||top>innerHeight*.6)scrollTo({top:scrollY+top-90})}
+ /* new memos are dealt out from the pile (or from the button when going back) */
+ const nb=$('.mpbar .mptg'),c1=nb&&nb.getBoundingClientRect(),from=src||(c1&&{x:c1.left+c1.width/2,y:c1.top+c1.height/2});
+ if(mo&&from&&d){const cs=[...d.querySelectorAll('.msh')];
+  await Promise.all(cs.map((c,i)=>{const r=c.getBoundingClientRect(),tf=getComputedStyle(c).transform;return c.animate([{transform:`translate(${from.x-r.left-r.width/2}px,${from.y-r.top-r.height/2}px) rotate(${(i%3-1)*5}deg) scale(.55)`,opacity:0,offset:0},{opacity:1,offset:.15},{transform:tf,opacity:1}],{duration:520,delay:i*70,easing:'cubic-bezier(.34,1.4,.5,1)',fill:'backwards'}).finished.catch(()=>{})}))}
+ }finally{MPBUSY=false}}
 function deskInit(){const d=$('#mdk');if(!d)return;const W=d.clientWidth;if(!W)return;setTimeout(()=>stkPaint(d),0);const mob=W<560,cols=mob?2:W<900?3:4,gap=mob?8:6,sw=mob?Math.floor((W-gap)/2):Math.floor((W-12-(cols-1)*gap)/cols),sh=mob?240:290;d.classList.toggle('mob',mob);d.style.setProperty('--sw',sw+'px');d.style.setProperty('--sh',sh+'px');mszApply(d,W,mob);deskFit(d);
  const sheets=[...d.querySelectorAll('.msh')].filter(s=>!s.classList.contains('big')),colH=Array(cols).fill(mob?0:16);let bottom=0;
  sheets.forEach((s,k)=>{const id=+s.dataset.ms,pos=mob?null:mpMap()[id],h=s.offsetHeight;let x,y;
@@ -3683,7 +3709,7 @@ document.addEventListener('click',e=>{if(MDSUP){e.stopPropagation();e.preventDef
  const ov=t.closest('#mov');if(ov){if(t===ov)deskClose();else if(t.closest('[data-ed]'))deskClose();return}
  const s=t.closest('#mdk .msh');if(!s||t.closest('button,a,input,form,.lkb,.sth'))return;if(s.classList.contains('lk'))return;
  s.dataset.no=s.querySelector('.mno')?s.querySelector('.mno').textContent:'';deskOpen(s)},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')deskClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){deskClose();mpClose()}});addEventListener('hashchange',()=>mpClose(true));
 
 /* ---- gallery: drag to reorder (owner) ---- */
 const sortG=arr=>{const ix=new Map((HOME.gord||[]).map((id,i)=>[id,i]));return[...arr].sort((a,b)=>{const ia=ix.has(a.id)?ix.get(a.id):-1,ib=ix.has(b.id)?ix.get(b.id):-1;if(ia<0&&ib<0)return 0;if(ia<0)return-1;if(ib<0)return 1;return ia-ib})};
@@ -3705,9 +3731,11 @@ document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.clos
 addEventListener('resize',gLaySoon);
 new MutationObserver(()=>{if(document.querySelector('.ggr:not(.gon)'))gLaySoon()}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let x;
- if(x=t.closest('[data-mpiles]')){MPILES=!MPILES;const l=$('#lst');if(l){l.innerHTML=list('memo');if(MPILES){const w=$('.mpw');w&&w.scrollIntoView({behavior:'smooth',block:'start'})}}return}
- if(x=t.closest('[data-mmon]')){MMON=x.dataset.mmon;const l=$('#lst');if(l){l.innerHTML=list('memo');l.scrollIntoView({behavior:'smooth',block:'start'})}return}
- if(t.closest('[data-mback]')){MMON=null;const l=$('#lst');if(l){l.innerHTML=list('memo');scrollTo({top:0,behavior:'smooth'})}}});
+ if(MPBUSY)return;
+ if(t.closest('[data-mpiles]')){mpOpen();return}
+ if(x=t.closest('.mpf [data-mmon]')){mpPick(x);return}
+ if(t.closest('[data-mback]')){mpGo(null);return}
+ if(t.classList&&t.classList.contains('mpf'))mpClose()});
 let GD=null,GDSUP=false;
 
 /* ---------- photo albums (gallery item with meta.srcs): scrub on the tile, open as stack / desk / book ---------- */
