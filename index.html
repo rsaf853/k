@@ -1274,7 +1274,7 @@ html.mlock,html.mlock body{overflow:hidden}
 .mpbar{display:flex;align-items:center;gap:10px;min-height:34px;margin:0 0 12px}
 .mpti{display:flex;align-items:baseline;gap:8px;padding:0;border:0;background:none;color:var(--fg);font:inherit;cursor:var(--curp);animation:mpTi .35s cubic-bezier(.3,.8,.2,1)}@keyframes mpTi{from{opacity:0;transform:translateY(-6px)}}
 .mptg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border:1px solid var(--fg);background:none;color:var(--fg);font:700 9.5px var(--sans);letter-spacing:.05em;cursor:var(--curp);transition:background .15s,color .15s}
-.mptg b{font-weight:800;opacity:.4}.mptg:hover{background:var(--fg);color:var(--bg)}.mptg.on{background:var(--fg);color:var(--bg)}.mptg.on:hover{background:none;color:var(--fg)}
+.mptg b{font-weight:400;letter-spacing:-.03em}.mptg:hover{background:var(--fg);color:var(--bg)}.mptg.on{background:var(--fg);color:var(--bg)}.mptg.on:hover{background:none;color:var(--fg)}
 .mptg svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.6}
 .mptg .fi{position:relative;width:13px;height:10px}.mptg .fi i{position:absolute;width:9px;height:6.5px;border:1.2px solid currentColor}.mptg .fi i:first-child{left:4px;top:0}.mptg .fi i+i{left:0;top:3.5px;background:var(--bg)}.mptg:hover .fi i+i{background:var(--fg)}
 /* folder window with the month piles */
@@ -3557,7 +3557,7 @@ function deskTrim(m,h){const top=m.getBoundingClientRect().top,r=document.create
  for(let c=n;c&&c!==m;c=c.parentNode)while(c.nextSibling)c.parentNode.removeChild(c.nextSibling);
  n.nodeValue=base+'...';
  for(let i=0;i<80&&base&&bot(n.nodeValue.length)>h+.5;i++){base=base.replace(/\s*\S+$/,'').replace(/\s+$/,'');n.nodeValue=base+'...'}}
-function deskFit(d){d.querySelectorAll('.msh:not(.big)').forEach(s=>{const m=s.querySelector('.mt');if(!m)return;if(m._o!=null)m.innerHTML=m._o;else m._o=m.innerHTML;m.style.height='';m.style.flex='';s.classList.remove('cut');if(m.scrollHeight<=m.clientHeight+1)return;s.classList.add('cut');
+function deskFit(d){d.querySelectorAll('.msh:not(.big)').forEach(s=>{const m=s.querySelector('.mt');if(!m)return;if(s.getAnimations&&s.getAnimations().length)return;if(m._o!=null)m.innerHTML=m._o;else m._o=m.innerHTML;m.style.height='';m.style.flex='';s.classList.remove('cut');if(m.scrollHeight<=m.clientHeight+1)return;s.classList.add('cut');
  /* sheets are tilted: measure them flat (rotated boxes skew the line positions), then put the tilt back without animating */
  s.style.transition='none';s.style.transform='none';const h=deskCut(m);deskTrim(m,h);s.style.transform='';void s.offsetHeight;s.style.transition='';
  m.style.flex='none';m.style.height=h+'px'})}
@@ -3676,10 +3676,13 @@ async function mpGo(mon,src){MPBUSY=true;try{const l=$('#lst');if(!l)return;cons
  /* new memos are dealt out from the pile (or from the button when going back) */
  const nb=$('.mpbar .mptg'),c1=nb&&nb.getBoundingClientRect(),from=src||(c1&&{x:c1.left+c1.width/2,y:c1.top+c1.height/2});
  if(mo&&from&&d){const cs=[...d.querySelectorAll('.msh')];
-  await Promise.all(cs.map((c,i)=>{const r=c.getBoundingClientRect(),tf=getComputedStyle(c).transform;return c.animate([{transform:`translate(${from.x-r.left-r.width/2}px,${from.y-r.top-r.height/2}px) rotate(${(i%3-1)*5}deg) scale(.55)`,opacity:0,offset:0},{opacity:1,offset:.15},{transform:tf,opacity:1}],{duration:520,delay:i*70,easing:'cubic-bezier(.34,1.4,.5,1)',fill:'backwards'}).finished.catch(()=>{})}))}
+  await Promise.all(cs.map((c,i)=>{const r=c.getBoundingClientRect(),tf=getComputedStyle(c).transform;return c.animate([{transform:`translate(${from.x-r.left-r.width/2}px,${from.y-r.top-r.height/2}px) rotate(${(i%3-1)*5}deg) scale(.55)`,opacity:0,offset:0},{opacity:1,offset:.15},{transform:tf,opacity:1}],{duration:520,delay:i*70,easing:'cubic-bezier(.34,1.4,.5,1)',fill:'backwards'}).finished.catch(()=>{})}));deskInit()}
  }finally{MPBUSY=false}}
 /* stickers can sit below the last memo: grow the desk just enough to hold them */
 function deskStkH(d){let b=+d.dataset.mb||0;d.querySelectorAll('.mstk .stk').forEach(s=>{const r=s.getBoundingClientRect(),t=d.getBoundingClientRect();b=Math.max(b,r.bottom-t.top+12)});if(b)d.style.minHeight=Math.ceil(b)+'px'}
+let DFT=0;const deskRefit=()=>{clearTimeout(DFT);DFT=setTimeout(()=>{if($('#mdk')&&!MPBUSY&&!MD)deskInit()},80)};
+document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',deskRefit);
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.closest&&e.target.closest('#mdk'))deskRefit()},true);
 function deskInit(){const d=$('#mdk');if(!d)return;const W=d.clientWidth;if(!W)return;setTimeout(()=>{stkPaint(d);deskStkH(d)},0);const mob=W<560,cols=mob?2:W<900?3:4,gap=mob?8:6,sw=mob?Math.floor((W-gap)/2):Math.floor((W-12-(cols-1)*gap)/cols),sh=mob?240:290;d.classList.toggle('mob',mob);d.style.setProperty('--sw',sw+'px');d.style.setProperty('--sh',sh+'px');mszApply(d,W,mob);deskFit(d);
  const sheets=[...d.querySelectorAll('.msh')].filter(s=>!s.classList.contains('big')),colH=Array(cols).fill(mob?0:16);let bottom=0;
  sheets.forEach((s,k)=>{const id=+s.dataset.ms,pos=mob?null:mpMap()[id],h=s.offsetHeight;let x,y;
