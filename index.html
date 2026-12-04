@@ -293,6 +293,7 @@ input,select,textarea{padding:6px 9px}
 .bnp.a:not(.f)::after{content:'+';background:none;width:auto;height:auto;right:6%;bottom:2%;font:700 16px var(--sans)}
 .bnpop{position:absolute;z-index:3;width:min(230px,70%);box-sizing:border-box;background:var(--bg);border:1px solid var(--fg);padding:8px;pointer-events:none}
 .bnpop[hidden]{display:none}
+@keyframes bnIn{from{opacity:0;transform:translateX(var(--dx,0px)) translateY(var(--dy,0px))}}.bnpop{animation:bnIn .2s cubic-bezier(.2,.8,.2,1)}.bnpop.kcd{--dy:4px}
 .bnpop img{display:block;width:100%;height:auto;border:1px solid var(--line);margin-bottom:8px}
 .bnpop b{display:block;font:800 14px/1.3 var(--sans);letter-spacing:-.04em}.bnpop small{display:block;margin-top:2px;font:500 10px/1.2 var(--sans);color:var(--mut)}
 .bnk{display:flex;justify-content:space-between;align-items:center;min-height:36px;font:600 10px var(--sans);letter-spacing:.1em;color:var(--mut)}
@@ -2400,11 +2401,17 @@ function bannerPage(){FS=false;closeReader();document.body.classList.remove('pgd
    const up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);row.classList.remove('mv');banData().order=[...O.querySelectorAll('.bno-r')].map(r=>r.dataset.sq);saveHome();bannerPage()};
    g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)})}
  const bd=$('.bnbd'),tip=$('.bnpop'),hide=()=>{tip.hidden=true;BTIP=''};
- const place=el=>{const B=bd.getBoundingClientRect(),r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let l=r.left-B.left+r.width/2-w/2;l=Math.max(0,Math.min(l,B.width-w));let t=r.bottom-B.top+6;if(t+h>B.height)t=r.top-B.top-h-6;tip.style.left=l+'px';tip.style.top=Math.max(0,t)+'px'};
+ /* banner cards open beside their square (top edges aligned, flipping left/up at the board edge); king cards follow the mouse (beside the square on touch/keyboard) */
+ let BMX=null,BMY=null;
+ const place=el=>{const B=bd.getBoundingClientRect(),r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,W=B.width,H=B.height;let l,t;
+  if(isK(el.dataset.sq)&&BPT!=='touch'&&BMX!=null){l=BMX+14;t=BMY+16;if(l+w>W)l=BMX-w-14;if(t+h>H)t=BMY-h-12;tip.style.removeProperty('--dx')}
+  else{l=r.right-B.left+6;tip.style.setProperty('--dx','-6px');if(l+w>W){l=r.left-B.left-w-6;tip.style.setProperty('--dx','6px')}t=r.top-B.top;if(t+h>H)t=r.bottom-B.top-h}
+  l=Math.max(0,Math.min(l,W-w));tip.style.left=Math.round(l)+'px';tip.style.top=Math.round(Math.max(0,Math.min(t,H-h)))+'px'};
  const show=el=>{const q=el.dataset.sq;if(ed)return hide();
   if(isK(q)){if(!kingHas(q))return hide();BTIP=q;tip.className='bnpop kcd';tip.innerHTML=kingCard(q);tip.hidden=false;place(el);const im=tip.querySelector('img');if(im)im.onload=()=>place(el);return}
   const s=S[q];if(!s||!s.src)return hide();BTIP=q;tip.className='bnpop';const n=banName(s);tip.innerHTML=`<img src="${esc(s.src)}" alt=""><b>${esc(n)}</b><small>${esc(banDom(s.href||''))}</small>`;tip.hidden=false;place(el);tip.querySelector('img').onload=()=>place(el)};
  bd.addEventListener('pointerdown',e=>{BPT=e.pointerType});
+ bd.addEventListener('mousemove',e=>{const B=bd.getBoundingClientRect();BMX=e.clientX-B.left;BMY=e.clientY-B.top;if(BPT!=='touch'&&!tip.hidden&&isK(BTIP)){const b=e.target.closest('.bnp');if(b&&b.dataset.sq===BTIP)place(b)}});
  bd.addEventListener('mouseover',e=>{if(BPT==='touch')return;const b=e.target.closest('.bnp');b?show(b):hide()});
  bd.addEventListener('mouseleave',()=>{if(BPT!=='touch')hide()});
  bd.addEventListener('focusin',e=>{const b=e.target.closest('.bnp');b&&BPT!=='mouse'&&show(b)});bd.addEventListener('focusout',()=>{if(BPT!=='touch')hide()});
