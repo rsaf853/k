@@ -1040,7 +1040,7 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
 .rpr button b{border:1px solid currentColor;text-align:center;font-size:9px;line-height:16px}.rpr button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rpr button small{color:var(--mut);font-size:10.5px}
 .rpr button:hover{background:var(--fg);color:var(--bg)}.rpr button:hover small{color:inherit;opacity:.7}
 /* ---------- LOG accordion ---------- */
-.lga{display:flex;height:clamp(560px,calc(100vh - 150px),960px);height:clamp(560px,calc(100svh - 150px),960px);margin-top:14px;border:2px solid var(--fg);overflow-x:auto;overflow-y:hidden;--sp:40px}
+.lga{display:flex;height:clamp(560px,calc(100vh - 150px),960px);height:clamp(560px,calc(100svh - 150px),960px);margin-top:14px;border:2px solid var(--fg);overflow-x:auto;overflow-y:hidden;--sp:35px}
 .lgp{flex:0 0 var(--sp);display:flex;border-right:1px solid var(--fg);overflow:hidden;position:relative;transition:flex .5s cubic-bezier(.3,.8,.2,1)}
 .lgp:last-child{border-right:0}
 .lgs{flex:0 0 var(--sp);width:var(--sp);writing-mode:vertical-rl;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;cursor:pointer;color:var(--fg);background:var(--bg);text-align:left;transition:background .15s,color .15s}
@@ -1143,7 +1143,8 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
 .cfull .cx{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border:2px solid #fff;box-shadow:0 0 0 1.5px #000;pointer-events:none}
 .cpv{flex:none}.cbox{overflow:hidden;border:1px solid var(--fg);background:var(--soft)}.cbox img{display:block;width:100%;height:100%;object-fit:cover}.cpv small{display:block;margin-top:3px;color:var(--mut);font:600 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}
 /* log panel: margin notes (number, date, tags, reading time in a narrow left column) */
-.lgb .e3{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 22px}
+.lgb .e3{display:grid;grid-template-columns:50px minmax(0,1fr);gap:0 15px}
+@media(min-width:721px){.lgb .e3m{display:flex;flex-direction:column;align-items:flex-start}.lgb .e3m b{margin-bottom:10px}.lgb .e3m .e3d,.lgb .e3m .e3g{writing-mode:vertical-rl;line-height:1;letter-spacing:.14em;margin-left:2px}.lgb .e3m .e3d{font:700 10px/1 var(--sans);color:color-mix(in srgb,var(--mut) 60%,var(--bg))}.lgb .e3m .e3g:not(:empty){margin-top:10px}.lgb .e3g .tg{display:inline;margin:0 0 6px}.lgb .e3ed{margin-top:12px}.lgb .e3ed .btn{writing-mode:vertical-rl;padding:8px 2px;font-size:8.5px}}
 .lgb .e3m{border-top:0;padding-top:8px;font:700 9.5px/1.8 var(--sans);letter-spacing:.08em;color:var(--mut);text-transform:uppercase;min-width:0}
 .lgb .e3m b{display:block;color:var(--fg);font:900 30px/1 var(--sans);letter-spacing:-.06em;margin-bottom:6px}
 .lgb .e3m span{display:block}.lgb .e3g .tg{display:block;cursor:pointer;color:var(--mut)}.lgb .e3g .tg:hover{color:var(--fg)}
@@ -1214,7 +1215,7 @@ html.mlock,html.mlock body{overflow:hidden}
 .lgl .tt{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0}
 .lgl .tt .lt{display:flex;align-items:center;gap:6px;min-width:0;font:800 14px/1.25 var(--sans);letter-spacing:-.045em;color:var(--fg)}
 .lgl .tt .ltx{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lgl .tt small{font:500 10.5px/1.2 var(--sans);color:var(--mut);letter-spacing:-.02em}
+.lgl .tt small{font:500 10.5px/1.2 var(--sans);color:color-mix(in srgb,var(--mut) 60%,var(--bg));letter-spacing:-.02em}
 .lgl button:hover .ltx,.lgl button.on .ltx{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 @media(min-width:721px){.lgb{grid-template-columns:240px minmax(0,1fr)}}
 /* ---------- MEMO desk: pure #fff / #000 (dark sheets #070707), ORIGINAL design ---------- */
@@ -1540,7 +1541,7 @@ html.ios input.jkr{display:none}
 .tcp label{display:block;width:20px;height:20px;border:1px solid var(--line);background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);cursor:pointer;overflow:hidden}
 .tcp input{opacity:0;width:20px;height:20px;cursor:pointer}
 /* log body: the same tight rhythm as the archive (paragraphs .45em apart, a blank line is a .7em gap), without the indent */
-.e5b{line-height:1.7}.e5b p{margin:0 0 .45em}.e5b p:has(+:not(p)){margin-bottom:.9em}
+.e5b{line-height:1.65}.e5b p{margin:0 0 .45em}.e5b p:has(+:not(p)){margin-bottom:.9em}
 .e5b p.gap{height:.7em;margin:0;overflow:hidden;line-height:0;color:transparent}
 /* editor: unsaved draft offer */
 .edraft{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--soft);font:600 12px var(--sans)}
@@ -3260,7 +3261,7 @@ const logOrd=()=>ITEMS.filter(x=>x.kind==='log').sort((a,b)=>new Date(a.created_
 function essayBody(it,nonav){if(!it)return'';const i=G(it);if(locked(i))return`<div class="lkcen"><div class="lkin"><svg class="rkbig" viewBox="0 0 40 40" aria-hidden="true"><use href="#bnR"/></svg><div class="lkpm">LOG · ${date(i.created_at)}</div><div class="lkh1">${rti(i)}${esc(i.title||'untitled')}</div>${ulf(i.id)}</div></div>`;
  const ord=logOrd(),k=ord.findIndex(x=>x.id===i.id),n=k+1,pv=ord[k-1],nx=ord[k+1],g1=(i.tags||[]).filter(t=>!isRt(t))[0];
  const nk=(x,lab,cls,num)=>x?`<a class="e5nk ${cls}" href="#/log/${x.id}"><span class="e5n">${num}</span><span class="t"><small>${lab}</small><b>${esc(G(x).title||'untitled')}</b></span></a>`:'<span></span>';
- if(nonav){const mins=Math.max(1,Math.round(plain(i.body||'').length/700));return`<div class="e3"><div class="e3m"><b>${n}</b><span>${date(i.created_at)}</span><span class="e3g">${tags(i)||''}</span><span>${mins} min read</span>${eb(i)?`<div class="e3ed">${eb(i)}</div>`:''}</div><div class="e3x"><h1 class="e5t">${rti(i)}${esc(i.title||'untitled')}</h1>${i.meta?.sub?`<div class="e5s">${esc(i.meta.sub)}</div>`:''}<div class="md e5b">${mdr(i.body)}</div>${relBlock(it)}</div></div>`}
+ if(nonav){return`<div class="e3"><div class="e3m"><b>${n}</b><span class="e3d">${(d=>p2(d.getDate())+' '+MONS[d.getMonth()]+' '+d.getFullYear())(new Date(i.created_at))}</span><span class="e3g">${tags(i)||''}</span>${eb(i)?`<div class="e3ed">${eb(i)}</div>`:''}</div><div class="e3x"><h1 class="e5t">${rti(i)}${esc(i.title||'untitled')}</h1>${i.meta?.sub?`<div class="e5s">${esc(i.meta.sub)}</div>`:''}<div class="md e5b">${mdr(i.body)}</div>${relBlock(it)}</div></div>`}
  return`<div class="e5band"><span class="k">${n}</span><span class="m"><span>${date(i.created_at)}${g1?' · '+esc(g1).toUpperCase():''}</span></span></div><div class="e5box">${eb(i)?`<div class="e5ed">${eb(i)}</div>`:''}<h1 class="e5t">${rti(i)}${esc(i.title||'untitled')}</h1>${i.meta?.sub?`<div class="e5s">${esc(i.meta.sub)}</div>`:''}<div class="md e5b">${mdr(i.body)}</div>${relBlock(it)}</div>${nonav?'':`<div class="e5pn">${nk(pv,'PREV','p',n-1)}${nk(nx,'NEXT','n',n+1)}</div>`}`}
 /* LOG: accordion. Panels side by side with vertical titles; the open one is the reading page (phones: normal vertical accordion). */
 const LG_MN=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
