@@ -1074,7 +1074,7 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
  .lgb{display:none;min-width:0;opacity:1;visibility:visible;padding:4px 0 18px;overflow:visible}.lgp.on .lgb{display:block;animation:none}
 }
 /* ---------- MEMO desk ---------- */
-.mdk{position:relative;margin-top:6px;overflow:visible;min-height:560px}
+.mdk{position:relative;margin-top:6px;overflow:visible;min-height:120px}
 .msh{position:absolute;width:var(--sw,240px);height:auto;min-height:84px;max-height:var(--sh,290px);display:flex;flex-direction:column;background:var(--bg);border:2px solid var(--fg);box-shadow:5px 5px 0 var(--fg);transform:rotate(var(--r,0deg));cursor:var(--curp);touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:box-shadow .15s,transform .15s}
 .msh:hover{box-shadow:7px 7px 0 var(--fg)}
 .msh.dragging{cursor:var(--curp);box-shadow:10px 10px 0 var(--fg);transform:rotate(0);transition:none;touch-action:none}
@@ -1092,7 +1092,7 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
 .msh.big .mst{font-size:24px;margin-bottom:8px}
 .msh.big .mfull{max-height:none;overflow:visible}
 .msh.big .btn,.msh.big .eb{position:sticky;float:right;right:auto;left:auto;top:0;margin:0 0 6px 6px;z-index:4;line-height:16px}
-@media(max-width:720px){.msh .mt{font-size:12.5px}.mshi{padding:10px 11px}.mst{font-size:14.5px}.msh.big{width:calc(100% - 16px);left:8px!important;top:8px!important}.mdk{min-height:440px}}
+@media(max-width:720px){.msh .mt{font-size:12.5px}.mshi{padding:10px 11px}.mst{font-size:14.5px}.msh.big{width:calc(100% - 16px);left:8px!important;top:8px!important}.mdk{min-height:120px}}
 /* log accordion, round 2: no box inside the panel, tidy lock marker, tight vertical Korean */
 .lgg{display:flex;align-items:center;gap:7px;min-height:0;overflow:hidden;max-height:calc(100% - 36px)}
 .lgg .vb{flex:none;margin:0;writing-mode:horizontal-tb}
@@ -3678,14 +3678,16 @@ async function mpGo(mon,src){MPBUSY=true;try{const l=$('#lst');if(!l)return;cons
  if(mo&&from&&d){const cs=[...d.querySelectorAll('.msh')];
   await Promise.all(cs.map((c,i)=>{const r=c.getBoundingClientRect(),tf=getComputedStyle(c).transform;return c.animate([{transform:`translate(${from.x-r.left-r.width/2}px,${from.y-r.top-r.height/2}px) rotate(${(i%3-1)*5}deg) scale(.55)`,opacity:0,offset:0},{opacity:1,offset:.15},{transform:tf,opacity:1}],{duration:520,delay:i*70,easing:'cubic-bezier(.34,1.4,.5,1)',fill:'backwards'}).finished.catch(()=>{})}))}
  }finally{MPBUSY=false}}
-function deskInit(){const d=$('#mdk');if(!d)return;const W=d.clientWidth;if(!W)return;setTimeout(()=>stkPaint(d),0);const mob=W<560,cols=mob?2:W<900?3:4,gap=mob?8:6,sw=mob?Math.floor((W-gap)/2):Math.floor((W-12-(cols-1)*gap)/cols),sh=mob?240:290;d.classList.toggle('mob',mob);d.style.setProperty('--sw',sw+'px');d.style.setProperty('--sh',sh+'px');mszApply(d,W,mob);deskFit(d);
+/* stickers can sit below the last memo: grow the desk just enough to hold them */
+function deskStkH(d){let b=+d.dataset.mb||0;d.querySelectorAll('.mstk .stk').forEach(s=>{const r=s.getBoundingClientRect(),t=d.getBoundingClientRect();b=Math.max(b,r.bottom-t.top+12)});if(b)d.style.minHeight=Math.ceil(b)+'px'}
+function deskInit(){const d=$('#mdk');if(!d)return;const W=d.clientWidth;if(!W)return;setTimeout(()=>{stkPaint(d);deskStkH(d)},0);const mob=W<560,cols=mob?2:W<900?3:4,gap=mob?8:6,sw=mob?Math.floor((W-gap)/2):Math.floor((W-12-(cols-1)*gap)/cols),sh=mob?240:290;d.classList.toggle('mob',mob);d.style.setProperty('--sw',sw+'px');d.style.setProperty('--sh',sh+'px');mszApply(d,W,mob);deskFit(d);
  const sheets=[...d.querySelectorAll('.msh')].filter(s=>!s.classList.contains('big')),colH=Array(cols).fill(mob?0:16);let bottom=0;
  sheets.forEach((s,k)=>{const id=+s.dataset.ms,pos=mob?null:mpMap()[id],h=s.offsetHeight;let x,y;
   /* phones: two straight columns stacked like the gallery, no tilt, no overlap */
   if(mob){let c=0;colH.forEach((v,k)=>{if(v<colH[c]-1)c=k});x=c*(sw+gap);y=colH[c];colH[c]+=h+gap}
   else if(pos){x=pos[0]/100*W;y=pos[1]}else{let c=0;colH.forEach((v,k)=>{if(v<colH[c]-1)c=k});x=mob?4+c*(sw+gap)+((id*37)%10)-5:6+c*(sw+gap)+((id*37)%26)-13;y=colH[c]+(mob?((id*23)%8)-4:((id*23)%14)-7);colH[c]+=mob?h-16+((id*11)%8):h-26+((id*11)%12)}
   if(!s.style.zIndex)s.style.zIndex=k+1;s.style.left=Math.max(0,Math.min(W-s.offsetWidth,x))+'px';s.style.top=Math.max(0,y)+'px';bottom=Math.max(bottom,Math.max(0,y)+h)});
- d.style.minHeight=Math.max(bottom+36,mob?300:360)+'px'}
+ d.style.minHeight=Math.max(bottom+24,120)+'px';d.dataset.mb=Math.max(bottom+24,120)}
 function deskOpen(s){const id=+s.dataset.ms,it=ITEMS.find(i=>i.id===id);if(!it)return;const i=G(it),inv=s.classList.contains('inv');deskClose();
  const ov=document.createElement('div');ov.id='mov';ov.className='mov'+(inv?' inv':'');
  ov.innerHTML=`<div class="mwr" role="dialog" aria-modal="true"><button class="mcls" data-mclose type="button" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button><div class="msheet"><span class="mno">${esc(s.dataset.no||'')}</span>${i.title?`<b class="mst">${esc(i.title)}</b>`:''}<div class="mfull md">${mdm(i.body)}</div><div class="mfoot"><p class="st">${vb(i)}${tags(i)} ${date(i.created_at,1)}</p>${eb(i)}</div>${relBlock(it)}</div></div>`;
