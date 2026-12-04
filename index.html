@@ -2466,7 +2466,7 @@ marked.use({renderer:{paragraph(t){if(HB_ED)return false;const v=typeof t==='str
 /* dialogue lines: "Name|line" or "Name(w)|"line"" — quotes dropped, name in a column beside the line; (w)/(b) puts a white/black square by the name and sticks for that name until changed in the same text */
 let DLS={};
 /* closing quotes must never start a line (Chrome's keep-all lets them): glue “ ” ‘ ’ to the word beside them with an invisible word joiner (not in the editor, so it never gets saved) */
-const glueQ=t=>String(t).replace(/([^\s\u2060])([”’])/g,'$1\u2060$2').replace(/([“‘])([^\s\u2060])/g,'$1\u2060$2');
+const glueQ=t=>String(t).replace(/([^\s\u2060])([”’])/g,'$1\u2060$2').replace(/([“‘])([^\s\u2060])/g,'$1\u2060$2').replace(/([.,!?;:…—–\-])"(?=\s|$)/gm,'$1\u2060"');
 /* footnotes: write [^1] in the text and a line "[^1]: the note" anywhere; the notes are gathered, numbered in order of use, at the end */
 let FN={defs:{},order:[]};const FNP='fn'+Math.random().toString(36).slice(2,6);let FNK=0;
 marked.use({hooks:{postprocess(html){if(HB_ED||!FN.order.length)return html;const F=FN,id=F.id,lis=F.order.map((k,n)=>`<li id="${id}-n${n+1}"><span>${F.defs[k]!=null?marked.parseInline(F.defs[k]):''}</span> <a class="fnb" href="#${id}-r${n+1}" aria-label="back to the text">↩</a></li>`).join('');return html+`<section class="fns"><ol>${lis}</ol></section>`}},
