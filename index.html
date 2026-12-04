@@ -2514,23 +2514,23 @@ marked.use({extensions:[
 {name:'it',level:'inline',start(x){return x.indexOf('*')},tokenizer(x){const m=/^\*(?=[^\s*])([\s\S]*?[^\s*])\*(?!\*)/.exec(x);if(m)return{type:'it',raw:m[0],text:m[1],tokens:this.lexer.inlineTokens(m[1])}},renderer(t){return`<em>${this.parser.parseInline(t.tokens)}</em>`}}
 ]});
 const FF={sans:{n:'sans-serif',tf:'"Pretendard Variable",Pretendard,sans-serif',tk:'"Pretendard Variable",Pretendard,sans-serif'},serif:{n:'serif',tf:'"STIX Two Text","Yeolrin Myeongjo","Noto Serif KR",serif',tk:'"Yeolrin Myeongjo","Noto Serif KR",serif'},mono:{n:'monospace',tf:'Orbit,"Pretendard Variable",sans-serif',tk:'Orbit,"Pretendard Variable",sans-serif'}};
-const ffo=()=>FF[RS.ff]||FF.sans;
+const TWOP=()=>matchMedia('(min-width:900px) and (orientation:landscape)').matches,ffD=c=>c==='rd'||(c==='ar'&&TWOP())?'serif':'sans',ffo=c=>FF[RS.ff]||FF[ffD(c)];
 const SZ=[13,14,15,16,17,18,20,22,24],GAP=48;
-let RS={th:'auto',ff:'sans',sz:2,l:1.8,c:-.03,m:28};try{Object.assign(RS,JSON.parse(localStorage.getItem('rs5')||'{}'))}catch(e){}
+let RS={th:'auto',ff:'',sz:2,l:1.8,c:-.03,m:28};try{Object.assign(RS,JSON.parse(localStorage.getItem('rs6')||'{}'))}catch(e){}
 let pI=0,pN=1;
 const sg=(k,o)=>`<div class="sg">${o.map(x=>`<button data-r="${k}" data-v="${x[0]}" class="${String(RS[k])===String(x[0])?'on':''}">${x[1]}</button>`).join('')}</div>`;
 const LN=[1.4,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2,2.4],TR=[-.06,-.05,-.04,-.03,-.02,-.01,0,.01,.02,.04],MG=[16,22,28,36,44,56,72,96,120],STEPS={l:LN,c:TR,m:MG};
 const idx=(a,v)=>{let b=0;a.forEach((x,i)=>{if(Math.abs(x-v)<Math.abs(a[b]-v))b=i});return b};
 const TFL={sans:'Sans',serif:'Serif',mono:'Mono'},tfmt={sz:()=>SZ[RS.sz]+'px',l:()=>(+RS.l).toFixed(1),c:()=>(RS.c>0?'+':RS.c<0?'−':'')+Math.abs(RS.c).toFixed(2),m:()=>RS.m+'px'};
 const tyr=(lab,val,a,b)=>`<div class="tyr"><span>${lab}</span><b>${val}</b><button ${a} aria-label="${lab} −">−</button><button ${b} aria-label="${lab} +">+</button></div>`;
-function sheet(full){return`<div><div class="tyf">${Object.keys(FF).map(k=>`<button data-r="ff" data-v="${k}" class="${(RS.ff||'serif')===k?'on':''}" style="font-family:${FF[k].tf.replace(/"/g,'&quot;')}">${TFL[k]||k}</button>`).join('')}</div>${full?`<div class="tyr"><span>THEME</span>${sg('th',[['auto','Auto'],['paper','Light'],['gray','Gray'],['ink','Dark']])}</div>`:''}${tyr('SIZE',tfmt.sz(),'data-sz="-1"','data-sz="1"')}${tyr('LINE',tfmt.l(),'data-st="l" data-d="-1"','data-st="l" data-d="1"')}${tyr('TRACK',tfmt.c(),'data-st="c" data-d="-1"','data-st="c" data-d="1"')}${tyr('MARGIN',tfmt.m(),'data-st="m" data-d="-1"','data-st="m" data-d="1"')}</div>`}
+function sheet(full){return`<div><div class="tyf">${Object.keys(FF).map(k=>`<button data-r="ff" data-v="${k}" class="${(RS.ff||ffD(full?'rd':'ar'))===k?'on':''}" style="font-family:${FF[k].tf.replace(/"/g,'&quot;')}">${TFL[k]||k}</button>`).join('')}</div>${full?`<div class="tyr"><span>THEME</span>${sg('th',[['auto','Auto'],['paper','Light'],['gray','Gray'],['ink','Dark']])}</div>`:''}${tyr('SIZE',tfmt.sz(),'data-sz="-1"','data-sz="1"')}${tyr('LINE',tfmt.l(),'data-st="l" data-d="-1"','data-st="l" data-d="1"')}${tyr('TRACK',tfmt.c(),'data-st="c" data-d="-1"','data-st="c" data-d="1"')}${tyr('MARGIN',tfmt.m(),'data-st="m" data-d="-1"','data-st="m" data-d="1"')}</div>`}
 function rsClick(b){if(b.dataset.sz)RS.sz=Math.max(0,Math.min(SZ.length-1,RS.sz+ +b.dataset.sz));
  if(b.dataset.st){const a=STEPS[b.dataset.st];RS[b.dataset.st]=a[Math.max(0,Math.min(a.length-1,idx(a,RS[b.dataset.st])+ +b.dataset.d))]}
  if(b.dataset.r){const v=b.dataset.v;RS[b.dataset.r]=isNaN(+v)?v:+v}}
-function applyRS(){const r=$('#rd'),a=$('#ar'),fn=el=>{el.style.setProperty('--tf',ffo().tf);el.style.setProperty('--tk',ffo().tk);el.style.setProperty('--ts',SZ[RS.sz]+'px');el.style.setProperty('--tlh',RS.l);el.style.setProperty('--tc',RS.c+'em');el.style.setProperty('--tm',RS.m+'px')};
- if(!a&&r.hidden)return;if(a){fn(a);layout2()}
- if(!r.hidden){r.dataset.rt=RS.th==='auto'?(isDark()?'ink':'paper'):RS.th;fn(r)}
- try{localStorage.setItem('rs5',JSON.stringify(RS))}catch(e){}
+function applyRS(){const r=$('#rd'),a=$('#ar'),fn=(el,c)=>{el.style.setProperty('--tf',ffo(c).tf);el.style.setProperty('--tk',ffo(c).tk);el.style.setProperty('--ts',SZ[RS.sz]+'px');el.style.setProperty('--tlh',RS.l);el.style.setProperty('--tc',RS.c+'em');el.style.setProperty('--tm',RS.m+'px')};
+ if(!a&&r.hidden)return;if(a){fn(a,'ar');layout2()}
+ if(!r.hidden){r.dataset.rt=RS.th==='auto'?(isDark()?'ink':'paper'):RS.th;fn(r,'rd')}
+ try{localStorage.setItem('rs6',JSON.stringify(RS))}catch(e){}
  if(!r.hidden)layout()}
 /* wrap Hangul runs so Korean/English fonts can differ */
 const HAN=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANG=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]+/g;
@@ -2557,6 +2557,7 @@ function article(it){const i=G(it);closeReader();p2I=0;
  bk.addEventListener('mouseleave',()=>{$('#zl').classList.remove('on');$('#zr').classList.remove('on')})}
 /* desktop: two pages side by side inside the page; small screens: normal scrolling */
 function layout2(){const a=$('#ar');if(!a){document.body.classList.remove('pgd');return}
+ a.style.setProperty('--tf',ffo('ar').tf);a.style.setProperty('--tk',ffo('ar').tk);
  const b=$('#bk2'),p=$('#pg2'),two=matchMedia('(min-width:900px) and (orientation:landscape)').matches;
  a.classList.toggle('paged',two);document.body.classList.toggle('pgd',two);
  if(!two){p.style.width=p.style.height=p.style.columnCount=p.style.columnGap=p.style.transform=b.style.height='';return}
@@ -3171,7 +3172,7 @@ function editor(it,kind){kind=(it&&it.kind)||kind||'post';const i=it||{visibilit
  let pvLock=0;const pvSync=(from)=>{const L=$('#escr .esl'),P=$('#escr .epv');if(!L||!P||!pvOn())return;const a=from==='pv'?P:L,b=from==='pv'?L:P,ma=a.scrollHeight-a.clientHeight,mb=b.scrollHeight-b.clientHeight;if(mb<=0)return;pvLock=Date.now();b.scrollTop=ma>0?a.scrollTop/ma*mb:0};
  setTimeout(()=>{const L=$('#escr .esl'),P=$('#escr .epv');if(L)L.addEventListener('scroll',()=>{if(Date.now()-pvLock<60&&pvLock)return;pvSync('ed')},{passive:true});if(P)P.addEventListener('scroll',()=>{if(Date.now()-pvLock<60&&pvLock)return;pvSync('pv')},{passive:true})},0);
  const pvOn=()=>$('#escr').classList.contains('pvon'),pvKick=()=>{if(!pvOn())return;clearTimeout(pvT);pvT=setTimeout(pvRender,250)};
- const pvFF=()=>{const w=$('#epff');if(!w)return;w.innerHTML=Object.keys(FF).map(k=>`<button type="button" data-pvff="${k}" class="${(RS.ff||'serif')===k?'on':''}" style="font-family:${FF[k].tf.replace(/"/g,'&quot;')}">${TFL[k]||k}</button>`).join('');w.onclick=e=>{const b=e.target.closest('[data-pvff]');if(!b)return;RS.ff=b.dataset.pvff;try{localStorage.setItem('rs5',JSON.stringify(RS))}catch(x){}pvFF();pvVars($('.epar'))}};
+ const pvFF=()=>{const w=$('#epff');if(!w)return;w.innerHTML=Object.keys(FF).map(k=>`<button type="button" data-pvff="${k}" class="${(RS.ff||'sans')===k?'on':''}" style="font-family:${FF[k].tf.replace(/"/g,'&quot;')}">${TFL[k]||k}</button>`).join('');w.onclick=e=>{const b=e.target.closest('[data-pvff]');if(!b)return;RS.ff=b.dataset.pvff;try{localStorage.setItem('rs6',JSON.stringify(RS))}catch(x){}pvFF();pvVars($('.epar'))}};
  const pvSet=on=>{$('#escr').classList.toggle('pvon',on);$('#epvb').classList.toggle('on',on);try{localStorage.setItem('edpv',on?'1':'0')}catch(e){}if(on){pvFF();pvVars($('.epar'));pvRender()}};
  $('#epvb').onclick=()=>pvSet(!pvOn());[eb,em,$('#eti'),$('#esu')].forEach(x=>x.addEventListener('input',pvKick));
  /* draft: everything written is kept in this browser every couple of seconds and offered back next time the editor opens; cleared once the post is saved */
