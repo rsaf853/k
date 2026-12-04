@@ -1948,7 +1948,7 @@ function auSection(an,pg){
  const dgc=live()?`<button type="button" class="xb dgb ctl" data-a="diag" title="Change diagram">◇ ${esc(DIAG[dk].n)} · ${DKEYS.indexOf(dk)+1}/${DKEYS.length}</button>`:'';
  const slug=live()?`<div class="slg ctl"><span class="k">ADDRESS</span>#/${T(F+'slug','','span','slug')}</div><div class="slg ctl"><span class="k">SIDE IMAGE</span><label class="xb" style="cursor:pointer">${B.side&&B.side!=='none'?'CHANGE':'UPLOAD'}<input type="file" accept="image/*" hidden data-up="${F}side"></label>${B.side&&B.side!=='none'?' <button type="button" class="xb" data-a="sideRm">×</button>':''}</div>`:'';
  /* the opening header (diagram, ECO, title) sits in the left column, where the profile shows on the profile page */
- AUH=`<div class="auh"><div class="dg" role="img" aria-label="${esc(DIAG[dk].n)} diagram">${diagSVG(dk,ini(c0,'K'),ini(c1,'R'))}</div><div class="pt">${dgc}${titleBlock(F,B.pair)}${slug}</div></div>`;
+ AUH=`<div class="auh"><div class="dg" role="img" aria-label="${esc(DIAG[dk].n)} diagram">${diagSVG(dk,ini(B.chars[0].ini||c0,'K'),ini(B.chars[1].ini||c1,'R'))}</div><div class="pt">${dgc}${titleBlock(F,B.pair)}${slug}${live()?`<div class="slg ctl"><span class="k">DIAGRAM LETTERS</span>${T(F+'chars.0.ini','','span',ini(c0,'K'))}<span>/</span>${T(F+'chars.1.ini','','span',ini(c1,'R'))}</div>`:''}</div></div>`;
  return blocksHtml(pg,1,an)}
 let AUH='';
 function foot(an){return''}
