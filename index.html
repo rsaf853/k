@@ -1217,6 +1217,16 @@ html.mlock,html.mlock body{overflow:hidden}
 .lgl .tt .ltx{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lgl .tt small{font:500 10.5px/1.2 var(--sans);color:color-mix(in srgb,var(--mut) 60%,var(--bg));letter-spacing:-.02em}
 .lgl button:hover .ltx,.lgl button.on .ltx{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+/* log list: big light number on the left, the open entry's number becomes a black square and its title is bold + underlined; no date; titles up to two lines */
+@media(min-width:721px){.lgl{padding:10px 18px 0 22px}}
+.lgl button{grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:11px 0}
+.lgl .nb{width:auto;height:auto;display:block;box-shadow:none;background:none;font:800 17px/1 var(--sans);letter-spacing:-.05em;color:var(--line);text-align:left}
+.lgl button.on .nb{font-size:0;width:11px;height:11px;background:var(--fg);margin-top:3px}
+.lgl .tt small{display:none}
+.lgl .tt .lt{align-items:baseline;font:600 13px/1.35 var(--sans);letter-spacing:-.03em}
+.lgl button.on .tt .lt{font-weight:800}
+.lgl .tt .ltx{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.lgl button:hover .ltx,.lgl button.on .ltx{text-decoration-thickness:1.5px}
 @media(min-width:721px){.lgb{grid-template-columns:240px minmax(0,1fr)}}
 /* ---------- MEMO desk: pure #fff / #000 (dark sheets #070707), ORIGINAL design ---------- */
 .mdk,#mov{--bg:#fff;--fg:#000;--mut:#000;--line:#000;--soft:#fff;--hl:transparent;--hl2:transparent}
