@@ -1283,7 +1283,7 @@ html.mlock,html.mlock body{overflow:hidden}
 .mpf.out{animation:mpfOut .26s ease forwards}.mpf.out .mpfb{animation:mpfbOut .26s ease forwards}@keyframes mpfOut{to{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}}@keyframes mpfbOut{to{opacity:0;transform:scale(1.03)}}
 .mpfb{position:relative;width:min(860px,100%);margin-top:27px;border:1px solid var(--fg);background:var(--bg);color:var(--fg);padding:16px 18px 22px;box-shadow:10px 10px 0 var(--fg);animation:mpfbIn .32s cubic-bezier(.3,.8,.2,1);transform-origin:100% 0}
 @keyframes mpfbIn{from{opacity:0;transform:translateY(-10px) scale(.96)}}
-.mpfb .ftab{position:absolute;left:-1px;top:-27px;height:27px;padding:0 14px;border:1px solid var(--fg);border-bottom:0;background:var(--bg);display:flex;align-items:center;gap:8px;font:700 10px var(--sans);letter-spacing:.14em}.mpfb .ftab b{font-weight:800}
+.mpfb .ftabs{position:absolute;left:-1px;top:-27px;display:flex;align-items:flex-end;gap:4px}.mpfb .ftab{height:27px;padding:0 14px;border:1px solid var(--fg);border-bottom:0;background:var(--bg);color:var(--fg);display:flex;align-items:center;gap:8px;font:700 10px var(--sans);letter-spacing:.14em}.mpfb .ftab.rec{height:23px;background:var(--fg);color:var(--bg);cursor:var(--curp);transition:height .15s}.mpfb .ftab.rec:hover{height:27px}.mpfb .ftab b{font-weight:800}
 .mpfb .mpg{padding:8px 4px 0}.mpfb .mpb,.mpfb .mpt{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
 .mpl.cur .mpt{border:1.5px solid var(--fg)}.mpl.pick .mpt{transform:translateY(-8px) scale(1.06);border-color:var(--fg);transition:transform .22s}.mpl.pick .mpb{opacity:0;transition:opacity .2s}
 .mpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:34px 22px;padding:18px 6px 20px}
@@ -3661,8 +3661,10 @@ function mpMap(mk,phone){if(phone){if(mk)HOME.mposM=HOME.mposM||{};return HOME.m
 /* month piles: a folder window opens over the page; picking a pile deals that month onto the desk */
 function mpPilesHtml(){const G3=[],mon=i=>{const x=new Date(i.created_at);return x.getFullYear()+'-'+x.getMonth()};MPR.forEach(i=>{const k=mon(i),g=G3[G3.length-1];if(g&&g.k===k)g.a.push(i);else G3.push({k,a:[i]})});
  return G3.map(g=>{const[y,m]=g.k.split('-'),t=g.a.find(i=>!locked(G(i))&&(G(i).title||G(i).body)),tt=t?esc((G(t).title||plain(G(t).body||'')).slice(0,28)):'',dp=Math.min(3,Math.ceil(g.a.length/4));return`<button type="button" class="mpl${g.k===MMON?' cur':''}" data-mmon="${g.k}">${dp>2?'<span class="mpb b3"></span>':''}${dp>1?'<span class="mpb b2"></span>':''}<span class="mpb b1"></span><span class="mpt"><small>${y}</small><b>${MONS[+m]}</b>${tt?`<em>${tt}</em>`:''}<span class="mpn">${g.a.length} MEMOS</span></span></button>`}).join('')}
-function mpOpen(){if(!MPR.length)return;mpClose(true);const f=document.createElement('div');f.className='mpf';f.innerHTML=`<div class="mpfb" role="dialog" aria-modal="true"><span class="ftab">EARLIER <b>${MPR.length}</b></span><div class="mpg">${mpPilesHtml()}</div></div>`;document.body.appendChild(f)}
-function mpClose(now){document.querySelectorAll('.mpf').forEach(f=>{if(now||f.classList.contains('out'))return f.remove();f.classList.add('out');setTimeout(()=>f.remove(),270)})}
+/* the page button reads RECENT while the folder is open or a month is shown, EARLIER otherwise */
+function mpBtn(open){const b=document.querySelector('.mpbar .mptg[data-mpiles]');if(!b)return;b.classList.toggle('on',open);b.innerHTML=open?'<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5L3 5l3.5 3.5"/></svg>RECENT':`<span class="fi" aria-hidden="true"><i></i><i></i></span>EARLIER <b>${MPR.length}</b>`}
+function mpOpen(){if(!MPR.length)return;mpClose(true);const f=document.createElement('div');f.className='mpf';f.innerHTML=`<div class="mpfb" role="dialog" aria-modal="true"><div class="ftabs"><span class="ftab">EARLIER <b>${MPR.length}</b></span><button type="button" class="ftab rec" data-mrec>RECENT</button></div><div class="mpg">${mpPilesHtml()}</div></div>`;document.body.appendChild(f);mpBtn(true)}
+function mpClose(now){mpBtn(false);document.querySelectorAll('.mpf').forEach(f=>{if(now||f.classList.contains('out'))return f.remove();f.classList.add('out');setTimeout(()=>f.remove(),270)})}
 const mpRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 async function mpPick(b){MPBUSY=true;b.classList.add('pick');const r=b.querySelector('.mpt').getBoundingClientRect();await new Promise(z=>setTimeout(z,200));mpClose();await mpGo(b.dataset.mmon,{x:r.left+r.width/2,y:r.top+r.height/2})}
 async function mpGo(mon,src){MPBUSY=true;try{const l=$('#lst');if(!l)return;const tg=$('.mpbar .mptg'),c0=tg&&tg.getBoundingClientRect(),to=c0&&{x:c0.left+c0.width/2,y:c0.top+c0.height/2},mo=!mpRM();
@@ -3735,6 +3737,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let 
  if(t.closest('[data-mpiles]')){mpOpen();return}
  if(x=t.closest('.mpf [data-mmon]')){mpPick(x);return}
  if(t.closest('[data-mback]')){mpGo(null);return}
+ if(t.closest('[data-mrec]')){mpClose();if(MMON)mpGo(null);return}
  if(t.classList&&t.classList.contains('mpf'))mpClose()});
 let GD=null,GDSUP=false;
 
