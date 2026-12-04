@@ -1040,7 +1040,7 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
 .rpr button b{border:1px solid currentColor;text-align:center;font-size:9px;line-height:16px}.rpr button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rpr button small{color:var(--mut);font-size:10.5px}
 .rpr button:hover{background:var(--fg);color:var(--bg)}.rpr button:hover small{color:inherit;opacity:.7}
 /* ---------- LOG accordion ---------- */
-.lga{display:flex;height:clamp(560px,calc(100vh - 150px),960px);height:clamp(560px,calc(100svh - 150px),960px);margin-top:14px;border:2px solid var(--fg);overflow-x:auto;overflow-y:hidden;--sp:35px}
+.lga{display:flex;height:clamp(560px,calc(100vh - 150px),960px);height:clamp(560px,calc(100svh - 150px),960px);margin-top:14px;border:2px solid var(--fg);overflow-x:auto;overflow-y:hidden;--sp:40px}
 .lgp{flex:0 0 var(--sp);display:flex;border-right:1px solid var(--fg);overflow:hidden;position:relative;transition:flex .5s cubic-bezier(.3,.8,.2,1)}
 .lgp:last-child{border-right:0}
 .lgs{flex:0 0 var(--sp);width:var(--sp);writing-mode:vertical-rl;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;cursor:pointer;color:var(--fg);background:var(--bg);text-align:left;transition:background .15s,color .15s}
@@ -3281,7 +3281,7 @@ function lgGroups(L){const m=new Map();L.forEach(it=>{const k=lgMk(it);if(!m.has
 function lgList(arr,cur){const ord=logOrd();return arr.map(it=>{const i=G(it),n=ord.findIndex(x=>x.id===i.id)+1;return`<button type="button" class="${i.id===cur?'on':''}" data-le="${i.id}"><span class="nb">${n}</span><span class="tt"><b class="lt">${vb(i)}<span class="ltx">${rti(i)}${esc(i.title||'untitled')}</span></b><small>${date(i.created_at)}</small></span></button>`}).join('')}
 /* LOG: accordion by month. Spines are months; the open month shows its entries on the left and the reading page on the right (phones: vertical accordion of months). */
 function lgaHtml(L,cur){return L.length?lgGroups(L).map(([k,arr])=>{const on=arr.some(it=>it.id===cur),it0=arr.find(it=>it.id===cur);return`<section class="lgp${on?' on':''}" data-lg="${k}" data-first="${arr[0].id}"><button class="lgs" type="button" aria-expanded="${on}"><span class="lgg"><b class="lgt">${lgMl(k)} ${Math.floor(k/12)}</b></span><span class="lgn">${arr.length}</span><small class="lgd">${arr.length} ${arr.length===1?'entry':'entries'}</small></button><div class="lgb"><div class="lgl">${lgList(arr,cur)}</div><div class="lgr">${on?essayBody(it0,true):''}</div></div></section>`}).join(''):'<p class="empty">no entries</p>'}
-function lgSize(){const w=$('#lga');if(!w)return;const n=w.children.length||1,W=w.clientWidth;w.style.setProperty('--sp',Math.max(34,Math.min(50,(W-560)/n))+'px')}
+function lgSize(){const w=$('#lga');if(!w)return;const n=w.children.length||1,W=w.clientWidth;w.style.setProperty('--sp',Math.max(34,Math.min(40,(W-560)/n))+'px')}
 function lgReveal(p){const w=$('#lga');if(!w||!p)return;const wr=w.getBoundingClientRect(),pr=p.getBoundingClientRect(),l=pr.left-wr.left+w.scrollLeft,r=l+pr.width;
  if(l<w.scrollLeft)w.scrollTo({left:l,behavior:'smooth'});else if(r>w.scrollLeft+w.clientWidth)w.scrollTo({left:r-w.clientWidth,behavior:'smooth'})}
 function lgShow(p,id){const r=p.querySelector('.lgr');p.querySelectorAll('.lgl button').forEach(b=>b.classList.toggle('on',b.dataset.le==id));
