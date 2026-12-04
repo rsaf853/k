@@ -293,7 +293,7 @@ input,select,textarea{padding:6px 9px}
 .bnp.a:not(.f)::after{content:'+';background:none;width:auto;height:auto;right:6%;bottom:2%;font:700 16px var(--sans)}
 .bnpop{position:absolute;z-index:3;width:min(230px,70%);box-sizing:border-box;background:var(--bg);border:1px solid var(--fg);padding:8px;pointer-events:none}
 .bnpop[hidden]{display:none}
-@keyframes bnIn{from{opacity:0;transform:translateX(var(--dx,0px)) translateY(var(--dy,0px))}}.bnpop{animation:bnIn .2s cubic-bezier(.2,.8,.2,1)}.bnpop.kcd{--dy:4px}
+@keyframes bnIn{from{opacity:0;transform:translateX(var(--dx,0px)) translateY(var(--dy,0px))}}.bnpop{animation:bnIn .2s cubic-bezier(.2,.8,.2,1)}
 .bnpop img{display:block;width:100%;height:auto;border:1px solid var(--line);margin-bottom:8px}
 .bnpop b{display:block;font:800 14px/1.3 var(--sans);letter-spacing:-.04em}.bnpop small{display:block;margin-top:2px;font:500 10px/1.2 var(--sans);color:var(--mut)}
 .bnk{display:flex;justify-content:space-between;align-items:center;min-height:36px;font:600 10px var(--sans);letter-spacing:.1em;color:var(--mut)}
@@ -2405,7 +2405,10 @@ function bannerPage(){FS=false;closeReader();document.body.classList.remove('pgd
  let BMX=null,BMY=null;
  const place=el=>{const B=bd.getBoundingClientRect(),r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,W=B.width,H=B.height;let l,t;
   if(isK(el.dataset.sq)&&BPT!=='touch'&&BMX!=null){l=BMX+14;t=BMY+16;if(l+w>W)l=BMX-w-14;if(t+h>H)t=BMY-h-12;tip.style.removeProperty('--dx')}
+  else if(r.top-B.top<r.height/2||B.bottom-r.bottom<r.height/2){const top=r.top-B.top<r.height/2;/* top and bottom rows: open inward (below / above the square), left edges aligned */
+   l=r.left-B.left;if(l+w>W)l=r.right-B.left-w;t=top?r.bottom-B.top+6:r.top-B.top-h-6;tip.style.removeProperty('--dx');tip.style.setProperty('--dy',top?'-6px':'6px')}
   else{l=r.right-B.left+6;tip.style.setProperty('--dx','-6px');if(l+w>W){l=r.left-B.left-w-6;tip.style.setProperty('--dx','6px')}t=r.top-B.top;if(t+h>H)t=r.bottom-B.top-h}
+  if(!(r.top-B.top<r.height/2||B.bottom-r.bottom<r.height/2))tip.style.removeProperty('--dy');
   l=Math.max(0,Math.min(l,W-w));tip.style.left=Math.round(l)+'px';tip.style.top=Math.round(Math.max(0,Math.min(t,H-h)))+'px'};
  const show=el=>{const q=el.dataset.sq;if(ed)return hide();
   if(isK(q)){if(!kingHas(q))return hide();BTIP=q;tip.className='bnpop kcd';tip.innerHTML=kingCard(q);tip.hidden=false;place(el);const im=tip.querySelector('img');if(im)im.onload=()=>place(el);return}
