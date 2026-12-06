@@ -176,6 +176,8 @@ h1{font-size:24px;font-weight:900;margin:0;letter-spacing:-.055em}.sub{color:var
 .br{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--sans);color:var(--tmu);padding-top:4px}
 .bk{position:absolute;top:calc(58px + env(safe-area-inset-top,0px));bottom:calc(60px + env(safe-area-inset-bottom,0px));left:calc(max(0px,50% - 380px) + var(--tm));right:calc(max(0px,50% - 380px) + var(--tm));overflow:hidden}#rd.two .bk{left:calc(max(0px,50% - 560px) + var(--tm));right:calc(max(0px,50% - 560px) + var(--tm))}
 .pg{font-family:var(--tf);font-size:var(--ts);line-height:var(--tlh);letter-spacing:var(--tc);word-break:keep-all;transition:transform .25s}.pg .ko{font-family:var(--tk)}
+/* archive: text inside double quotes ("…", “…”) is weight 500 */
+.pg .dq{font-weight:500}.pg strong .dq,.pg b .dq{font-weight:inherit}
 .pg h1{font:900 1.5em/1.25 var(--sans);letter-spacing:-.055em;margin:0 0 1em}.pg h1.h1s{margin-bottom:.3em}.pg h2,.pg h3{font:700 1.15em/1.4 var(--sans);letter-spacing:-.03em;margin:1.4em 0 .4em}.pg .sb{font:400 .85em var(--sans);color:var(--tmu);margin:0 0 1.9em;letter-spacing:-.03em}
 .pg p{margin:0 0 .9em}.pg .page-break{display:block;height:1px;margin:0;padding:0;border:0;visibility:hidden;break-before:column}.pg img{max-width:100%;max-height:70%;break-inside:avoid}.pg blockquote{margin:1em 0;padding:.8em 1.2em;background:var(--hl);color:var(--tfg)}.pg blockquote>:last-child{margin-bottom:0}.pg blockquote+blockquote{margin-top:-1em;padding-top:.05em}.pg pre,.pg code{font-family:var(--sans);font-size:.9em}.pg pre{padding:10px;overflow:auto;break-inside:avoid;background:var(--tln)}.hb{display:block;margin:1em 0;max-width:100%;overflow-x:auto}.hb img,.hb video,.hb iframe{max-width:100%}.hb iframe{border:0}
 .eb2 pre[data-html]{position:relative;margin:.8em 0;padding:22px 12px 10px;background:var(--soft);border:1px dashed var(--mut);font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-all;color:var(--fg)}.eb2 pre[data-html]::before{content:"HTML";position:absolute;left:8px;top:4px;font:700 9px var(--sans);letter-spacing:.08em;color:var(--mut)}
@@ -2420,7 +2422,20 @@ function applyRS(){const r=$('#rd'),a=$('#ar'),fn=(el,c)=>{el.style.setProperty(
  if(!r.hidden)layout()}
 /* wrap Hangul runs so Korean/English fonts can differ */
 const HAN=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANG=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]+/g;
-function wrapKo(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let n;
+/* text inside double quotes ("…" “…” ＂…＂) gets <span class="dq"> (weight 500 in CSS); state is kept across inline tags and reset at each block */
+function wrapDq(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let n;
+ while(n=w.nextNode())if(!n.parentElement.closest('h1,h2,h3,h4,.sb,pre,code,script,style'))L.push(n);
+ let open=false,blk=null;
+ L.forEach(n=>{const b=n.parentElement.closest('p,li,blockquote,.t,td,div')||root;if(b!==blk){open=false;blk=b}
+  const s=n.nodeValue;if(!open&&!/["“＂]/.test(s))return;
+  const f=document.createDocumentFragment();let buf='',inQ=open,did=false;
+  const flush=()=>{if(!buf)return;if(inQ){const sp=document.createElement('span');sp.className='dq';sp.textContent=buf;f.append(sp);did=true}else f.append(buf);buf=''};
+  for(const ch of s){
+   if(ch==='"'||ch==='＂'||ch==='“'){if(!inQ){flush();inQ=true;buf=ch}else if(ch==='“')buf+=ch;else{buf+=ch;flush();inQ=false}}
+   else if(ch==='”'){buf+=ch;if(inQ){flush();inQ=false}}
+   else buf+=ch}
+  flush();open=inQ;if(did)n.replaceWith(f)})}
+function wrapKo(root){wrapDq(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let n;
  while(n=w.nextNode())if(HAN.test(n.nodeValue)&&!n.parentElement.closest('h1,h2,h3,h4,.sb,pre,code'))L.push(n);
  L.forEach(n=>{const s=n.nodeValue,f=document.createDocumentFragment();let last=0,m;HANG.lastIndex=0;
   while(m=HANG.exec(s)){if(m.index>last)f.append(s.slice(last,m.index));const sp=document.createElement('span');sp.className='ko';sp.textContent=m[0];f.append(sp);last=m.index+m[0].length}
