@@ -1497,15 +1497,16 @@ setTimeout(function(){if(el.parentNode&&!done)gone()},9000);
 #eb .tl{display:block!important;position:relative;margin:14px 0;padding:18px 0 0 14px;border-left:2px solid var(--fg)}
 #eb .tl::before{content:attr(data-tl);position:absolute;left:14px;top:0;font:700 9px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .lsg{display:inline-flex;flex:none;vertical-align:middle}
-.lsg button{font:700 11.5px/1 var(--sans);border:1px solid var(--line);margin-left:-1px;padding:0;width:26px;height:26px;display:grid;place-items:center;color:var(--mut);background:none;border-radius:0;cursor:var(--curp);transition:background .15s,color .15s,border-color .15s}
+.lsg button{font:700 10.5px/1 var(--sans);border:1px solid var(--fg);margin-left:-1px;padding:0;width:22px;height:22px;display:grid;place-items:center;color:var(--fg);background:none;border-radius:0;cursor:var(--curp);transition:background .15s,color .15s,border-color .15s}
 .lsg button:first-child{margin-left:0}
-.lsg button:hover{color:var(--fg);border-color:var(--fg);position:relative}
+.lsg button:hover{position:relative}
 .lsg button.on{background:var(--fg);color:var(--bg);border-color:var(--fg);position:relative}
 #rd .br .lsg{justify-self:start}
 @media(max-width:720px){.top{flex-wrap:wrap}.top .acts{margin-left:auto;justify-content:flex-end}}
 .e5tr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .e5tr .e5t{flex:1;min-width:0}
-.e5tr .lsg{margin-top:4px}
+.e5tr .lsg{margin-top:5px}
+.e5tr .e5t{margin-bottom:0}.e5tr{margin-bottom:8px}.e5t{margin-bottom:8px}
 .e5ed~.e5tr{padding-right:72px}
 .lgb .e5ed~.e5tr{padding-right:0}
 </style>
@@ -2405,21 +2406,21 @@ marked.use({hooks:{preprocess(md){DLS={};FN={defs:{},order:[],id:FNP+(++FNK)};re
 /* ---------- EN / KO: :::ko ... ::: blocks ---------- */
 var LANG='en';try{LANG=localStorage.getItem('e4lang')==='ko'?'ko':'en'}catch(e){}document.documentElement.dataset.lang=LANG;
 function hasKo(b){return /^:::ko[ \t]*$/m.test(String(b||''))}
-function langBtn(i){return i&&hasKo(i.body)?`<span class="lsg" role="group" aria-label="Language"><button type="button" data-lang="en" class="${LANG==='en'?'on':''}" aria-label="English">E</button><button type="button" data-lang="ko" class="${LANG==='ko'?'on':''}" aria-label="한국어">한</button></span>`:''}
+function langBtn(i){return i&&hasKo(i.body)?`<span class="lsg" role="group" aria-label="Language"><button type="button" data-lang="en" class="${LANG==='en'?'on':''}" aria-label="English">A</button><button type="button" data-lang="ko" class="${LANG==='ko'?'on':''}" aria-label="한국어">한</button></span>`:''}
 function e5h(i){const h=`<h1 class="e5t">${rti(i)}${esc(i.title||'untitled')}</h1>`;return hasKo(i.body)?`<div class="e5tr">${h}${langBtn(i)}</div>`:h}
 function setLang(l){LANG=l==='ko'?'ko':'en';document.documentElement.dataset.lang=LANG;try{localStorage.setItem('e4lang',LANG)}catch(e){}
  document.querySelectorAll('.lsg [data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
  requestAnimationFrame(()=>{if($('#ar'))layout2();const r=$('#rd');if(r&&!r.hidden)layout()})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lsg [data-lang]');if(!b)return;e.preventDefault();e.stopPropagation();setLang(b.dataset.lang)},true);
 /* an unwrapped paragraph right before a :::ko block is its English original: it hides when KO is on */
-function tlPair(md){const L=String(md).split('\n'),o=[];let fence=false,blk=false,pb=null,inb=false;
+function tlPair(md){const L=String(md).split('\n'),o=[];let fence=false,blk=false,bs=[],cur=null,inb=false;
  for(const ln of L){
   if(blk){o.push(ln);if(/^:::[ \t]*$/.test(ln))blk=false;continue}
-  if(/^ {0,3}(```|~~~)/.test(ln)){fence=!fence;pb=null;inb=false;o.push(ln);continue}
+  if(/^ {0,3}(```|~~~)/.test(ln)){fence=!fence;cur=null;inb=false;o.push(ln);continue}
   if(fence){o.push(ln);continue}
-  if(/^:::(ko|en)[ \t]*$/.test(ln)){if(ln.charAt(3)==='k'&&pb){o.splice(pb.e+1,0,':::');o.splice(pb.s,0,':::en')}pb=null;inb=false;blk=true;o.push(ln);continue}
-  if(ln.trim()===''){inb=false;o.push(ln);continue}
-  if(!inb){inb=true;pb=/^\s{0,3}(#|---|\*\*\*|<|!\[)/.test(ln)?null:{s:o.length,e:o.length}}else if(pb)pb.e=o.length;
+  if(/^:::(ko|en)[ \t]*$/.test(ln)){if(ln.charAt(3)==='k')for(let j=bs.length-1;j>=0;j--){o.splice(bs[j].e+1,0,':::');o.splice(bs[j].s,0,':::en')}bs=[];cur=null;inb=false;blk=true;o.push(ln);continue}
+  if(ln.trim()===''){inb=false;cur=null;o.push(ln);continue}
+  if(!inb){inb=true;cur=/^\s{0,3}(#|---|\*\*\*|<|!\[)/.test(ln)?null:{s:o.length,e:o.length};if(cur)bs.push(cur)}else if(cur)cur.e=o.length;
   o.push(ln)}
  return o.join('\n')}
 marked.use({extensions:[{name:'tlang',level:'block',start(x){const m=/(^|\n):::(ko|en)[ \t]*\n/.exec(x);return m?m.index+(m[1]?1:0):undefined},
@@ -3034,7 +3035,7 @@ function editor(it,kind){kind=(it&&it.kind)||kind||'post';const i=it||{visibilit
  $('#ed').hidden=false;document.body.classList.add('eo');
  $('#ed').innerHTML=`<div class="win"><div class="wh"><button class="bt gh" id="ecan">← BACK</button><b class="nm">${kind==='post'?'ARCHIVE':'LOG'} · ${nw?'NEW':'EDIT'}</b><span class="sv" id="sv"></span><span class="sp"></span><div class="vsg" id="evs">${[['public','Public'],['private','Private'],['locked','Locked']].map(([k,t])=>`<button data-v="${k}" class="${(i.visibility||'public')===k?'on':''}">${t}</button>`).join('')}</div><select id="ev" hidden>${[['public','Public'],['private','Private'],['locked','Locked']].map(([k,t])=>`<option value="${k}"${i.visibility===k?' selected':''}>${t}</option>`).join('')}</select><button class="bt" id="edb">DETAILS</button><button class="bt pri" id="esave">SAVE</button></div>
  <div class="tb" id="etb"><span id="tbb" style="display:contents"><button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="underline"><u>U</u></button><button data-c="strikeThrough"><s>S</s></button><button data-c="highlight" data-hm="h" title="Highlight selected text"><mark>H</mark></button><button data-c="tcolor" title="Text colour"><span class="tca">A</span></button><s></s><button data-c="formatBlock:h2" data-hm="hd" title="Heading">H2</button><button data-c="sub" data-hm="sb" title="Sub text">SUB</button><button data-c="formatBlock:blockquote" data-hm="q" title="Quote">“</button><s></s><button data-menu="b" data-hm="b" title="Bullets">•</button><button data-menu="n" data-hm="n" title="Numbered list">1.</button><button data-menu="d" data-hm="d" title="Divider">—</button><s></s><button data-c="link">LINK</button><button data-c="img">IMG</button><button data-c="htmlblock" title="Insert an HTML block (shown as rendered HTML in the post)">HTML</button><button data-c="chess" title="Insert a chess game or diagram">CHESS</button><button data-c="pagebreak" title="Insert page break">PAGE ↵</button><button data-c="fn" title="Footnote: adds a number here and its note at the end">FN</button><button data-c="tl" title="Korean translation block (:::ko). Click inside one to remove it">KO</button><s></s><button class="ud" data-c="undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="ud" data-c="redo" title="Redo"><svg class="flip" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button></span><button class="pvb" id="epvb" title="Show the post as it will look">PREVIEW</button></div>
- <div class="escr" id="escr"><div class="esl"><div class="ecol"><input class="tt" id="eti" placeholder="Title" value="${esc(i.title||'')}"><input class="stt" id="esu" placeholder="Subtitle" value="${esc(i.meta?.sub||'')}"><div class="eb2" id="eb" contenteditable="true"></div><div class="srcw" id="srcw"><pre class="srch" id="emh" aria-hidden="true"></pre><textarea class="src" id="em" spellcheck="false"></textarea></div><div class="pvw" id="evw"></div></div></div><div class="epv" id="epv"><div class="epvi"><div class="eplab"><span>PREVIEW</span><span style="display:flex;gap:10px;align-items:center"><span class="lsg" id="eplg" hidden><button type="button" data-lang="en" class="${LANG==='en'?'on':''}">E</button><button type="button" data-lang="ko" class="${LANG==='ko'?'on':''}">한</button></span><span class="epff" id="epff"></span></span></div><div class="ar epar"><div class="pg" id="epvc"></div></div></div></div></div>
+ <div class="escr" id="escr"><div class="esl"><div class="ecol"><input class="tt" id="eti" placeholder="Title" value="${esc(i.title||'')}"><input class="stt" id="esu" placeholder="Subtitle" value="${esc(i.meta?.sub||'')}"><div class="eb2" id="eb" contenteditable="true"></div><div class="srcw" id="srcw"><pre class="srch" id="emh" aria-hidden="true"></pre><textarea class="src" id="em" spellcheck="false"></textarea></div><div class="pvw" id="evw"></div></div></div><div class="epv" id="epv"><div class="epvi"><div class="eplab"><span>PREVIEW</span><span style="display:flex;gap:10px;align-items:center"><span class="lsg" id="eplg" hidden><button type="button" data-lang="en" class="${LANG==='en'?'on':''}">A</button><button type="button" data-lang="ko" class="${LANG==='ko'?'on':''}">한</button></span><span class="epff" id="epff"></span></span></div><div class="ar epar"><div class="pg" id="epvc"></div></div></div></div></div>
  <div class="tpk" id="tpk"></div><div class="stb"><span id="ec"></span><input id="et" placeholder="#tags" value="${esc((i.tags||[]).map(t=>'#'+t).join(' '))}"><span class="est" id="est"></span><div class="md" id="emd">${hasH?'':'<button data-m="ed">EDIT</button>'}<button data-m="md">MD</button></div></div>
  <aside class="edr" id="edr" hidden><div class="relw"><label>Related (also shown on the other entry)</label><div id="erel"></div></div><div id="epwr" style="${i.visibility==='locked'?'':'display:none'}"><label>Password (Locked)</label><input id="epw" type="password" placeholder="password" autocomplete="new-password"></div>${nw?'':'<button class="bt" id="edel">DELETE POST</button>'}</aside>
  <input type="file" id="ef" accept="image/*" multiple hidden><div class="epm" id="epm" hidden></div></div>`;
