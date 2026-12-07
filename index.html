@@ -1007,7 +1007,7 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
 .top .acts .sh.fx{position:absolute;top:calc(100% + 8px);right:0;left:auto;bottom:auto;width:min(260px,calc(100vw - 32px));max-height:calc(100vh - 140px);z-index:45;box-shadow:none}
 #rd .br{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 #rd .br #pi{grid-column:2;text-align:center}
-#rd .br #aab{grid-column:3;justify-self:end}
+#rd .br .rgt{grid-column:3;justify-self:end;display:flex;align-items:center;gap:4px}
 /* header image: light picture by default, a separate dark picture when one is set */
 #im{--hi:var(--himgL,none);--ix:var(--ixL,50%);--iy:var(--iyL,50%);--iz:var(--izL,1)}
 :root[data-theme="dark"] #im{--hi:var(--himgD,var(--himgL,none));--ix:var(--ixD,var(--ixL,50%));--iy:var(--iyD,var(--iyL,50%));--iz:var(--izD,var(--izL,1))}
@@ -1501,7 +1501,12 @@ setTimeout(function(){if(el.parentNode&&!done)gone()},9000);
 .lsg button:first-child{margin-left:0}
 .lsg button:hover{position:relative}
 .lsg button.on{background:var(--fg);color:var(--bg);border-color:var(--fg);position:relative}
-#rd .br .lsg{justify-self:start}
+#rd .lsg{gap:0}
+#rd .lsg button{border:0;margin:0;width:auto;height:30px;min-width:24px;padding:0 6px;background:none;color:var(--mut);font:600 12px var(--sans)}
+#rd .lsg button.on{background:none;color:var(--fg);font-weight:800}
+#rd .lsg button+button::before{content:"/";margin-right:6px;color:var(--mut);font-weight:400}
+.top .acts .lsg{display:flex}
+.top .acts .lsg button{font:600 11.5px/1.5 var(--sans);padding:2px 0;width:23.25px;height:auto;min-width:0}
 @media(max-width:720px){.top{flex-wrap:wrap}.top .acts{margin-left:auto;justify-content:flex-end}}
 .e5tr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .e5tr .e5t{flex:1;min-width:0}
@@ -2484,11 +2489,11 @@ function wrapKo(root){wrapDq(root);const w=document.createTreeWalker(root,NodeFi
 function layout(){const b=$('#bk'),p=$('#pg'),r=$('#rd');if(!b||r.hidden)return;const two=matchMedia('(min-width:900px) and (orientation:landscape)').matches;r.classList.toggle('two',two);p.style.columnCount=two?2:1;p.style.columnGap=GAP+'px';p.style.width=pgW(b)+'px';p.style.height=b.clientHeight+'px';pN=pgPages(b,p);go(pI)}
 function go(i){pI=Math.max(0,Math.min(pN-1,i));const p=$('#pg');if(!p)return;p.style.transform=`translateX(${-pI*(pgW($('#bk'))+GAP)}px)`;$('#pi').textContent=`${pI+1} / ${pN}`}
 function reader(it){const i=G(it),r=$('#rd');pI=0;r.hidden=false;document.body.classList.add('ro');r.classList.add('ui');
- r.innerHTML=`<div class="tp"><button class="ib" data-xfs aria-label="Back">←</button><b>${esc(i.title||'')}</b><span style="min-width:28px;text-align:right">${admin?`<button class="bt" data-ed="${i.id}">EDIT</button>`:''}</span></div><div class="bk" id="bk"><div class="pg" id="pg"><h1${i.meta?.sub?' class="h1s"':''}>${rti(i)}${esc(i.title||'')}</h1>${i.meta?.sub?`<p class="sb">${esc(i.meta.sub)}</p>`:''}${marked.parse(i.body||'')}</div></div><div class="bm"><div class="br"><span class="lgw">${langBtn(i)}</span><span id="pi"></span><button class="ib" id="aab" aria-label="Typography">Aa</button></div></div><div class="sh" id="sh">${sheet(true)}</div>`;
+ r.innerHTML=`<div class="tp"><button class="ib" data-xfs aria-label="Back">←</button><b>${esc(i.title||'')}</b><span style="min-width:28px;text-align:right">${admin?`<button class="bt" data-ed="${i.id}">EDIT</button>`:''}</span></div><div class="bk" id="bk"><div class="pg" id="pg"><h1${i.meta?.sub?' class="h1s"':''}>${rti(i)}${esc(i.title||'')}</h1>${i.meta?.sub?`<p class="sb">${esc(i.meta.sub)}</p>`:''}${marked.parse(i.body||'')}</div></div><div class="bm"><div class="br"><span id="pi"></span><span class="rgt">${langBtn(i)}<button class="ib" id="aab" aria-label="Typography">Aa</button></span></div></div><div class="sh" id="sh">${sheet(true)}</div>`;
  wrapKo($('#pg'));cxHydrate($('#pg'));applyRS();document.fonts.ready.then(layout);r.querySelectorAll('img').forEach(m=>m.onload=layout)}
 let p2I=0,p2N=1;
 function article(it){const i=G(it);closeReader();p2I=0;
- app.innerHTML=`<div class="top"><span class="sub" style="margin:0">${date(i.created_at)}</span><span class="acts">${langBtn(i)}<button class="btn" id="aa2" aria-label="Typography">Aa</button><button class="btn" id="fsb">FULL</button>${eb(i)}<div class="sh fx" id="sh2">${sheet(false)}</div></span></div><article class="ar" id="ar"><div class="bk2" id="bk2"><div class="zn l" id="zl">‹</div><div class="zn r" id="zr">›</div><div class="pg" id="pg2"><h1${i.meta?.sub?' class="h1s"':''}>${rti(i)}${esc(i.title||'')}</h1>${i.meta?.sub?`<p class="sb">${esc(i.meta.sub)}</p>`:''}${marked.parse(i.body||'')}</div></div><div class="br2"><button class="pn" data-pp="-1" aria-label="Previous page">‹</button><span id="pi2"></span><button class="pn" data-pp="1" aria-label="Next page">›</button></div></article>${relBlock(it)}`;
+ app.innerHTML=`<div class="top"><span class="sub" style="margin:0">${date(i.created_at)}</span><span class="acts"><button class="btn" id="aa2" aria-label="Typography">Aa</button><button class="btn" id="fsb">FULL</button>${eb(i)}${langBtn(i)}<div class="sh fx" id="sh2">${sheet(false)}</div></span></div><article class="ar" id="ar"><div class="bk2" id="bk2"><div class="zn l" id="zl">‹</div><div class="zn r" id="zr">›</div><div class="pg" id="pg2"><h1${i.meta?.sub?' class="h1s"':''}>${rti(i)}${esc(i.title||'')}</h1>${i.meta?.sub?`<p class="sb">${esc(i.meta.sub)}</p>`:''}${marked.parse(i.body||'')}</div></div><div class="br2"><button class="pn" data-pp="-1" aria-label="Previous page">‹</button><span id="pi2"></span><button class="pn" data-pp="1" aria-label="Next page">›</button></div></article>${relBlock(it)}`;
  wrapKo($('#pg2'));cxHydrate($('#pg2'));applyRS();layout2();document.fonts&&document.fonts.ready.then(()=>$('#ar')&&layout2());$('#ar').querySelectorAll('img').forEach(m=>m.onload=layout2);const bk=$('#bk2'),zone=e=>{const r=bk.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;return x<.18?-1:x>.82?1:0};
  let md0=null;const noSel=()=>{const s=getSelection();s&&s.rangeCount&&s.removeAllRanges()};
  bk.addEventListener('mousedown',e=>{md0=[e.clientX,e.clientY];if(!$('#ar.paged')||e.target.closest('a,button,img,.cx,.cxc'))return;if(zone(e)){e.preventDefault();noSel()}});
