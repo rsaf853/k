@@ -1502,7 +1502,7 @@ setTimeout(function(){if(el.parentNode&&!done)gone()},9000);
 .lsg button:hover{position:relative}
 .lsg button.on{background:var(--fg);color:var(--bg);border-color:var(--fg);position:relative}
 #rd .lsg{gap:0}
-#rd .lsg button{border:0;margin:0;width:auto;height:30px;min-width:24px;padding:0 6px;background:none;color:var(--mut);font:600 12px var(--sans)}
+#rd .lsg button{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border:0;margin:0;width:auto;height:30px;min-width:24px;padding:0 6px;background:none;color:var(--mut);font:600 12px var(--sans)}
 #rd .lsg button.on{background:none;color:var(--fg);font-weight:800}
 #rd .lsg button+button::before{content:"/";margin-right:6px;color:var(--mut);font-weight:400}
 .top .acts .lsg{display:flex}
@@ -1511,7 +1511,7 @@ setTimeout(function(){if(el.parentNode&&!done)gone()},9000);
 .e5tr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .e5tr .e5t{flex:1;min-width:0}
 .e5tr .lsg{margin-top:5px}
-.e5tr .e5t{margin-bottom:0}.e5tr{margin-bottom:8px}.e5t{margin-bottom:8px}
+.e5tr .e5t,.e5tr .e5t:has(+.e5b){margin-bottom:0}.e5tr{margin-bottom:8px}.e5tr:has(+.e5b){margin-bottom:20px}.e5t{margin-bottom:8px}
 .e5ed~.e5tr{padding-right:72px}
 .lgb .e5ed~.e5tr{padding-right:0}
 </style>
