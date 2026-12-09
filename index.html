@@ -2668,6 +2668,27 @@ const LV_PGN=`[Event "Eton College Chess Club Autumn Fixture"]
 
 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 h5 9. Qd2 Nbd7 10. O-O-O Rc8 11. Kb1 Be7 12. Nd5 Nxd5 13. exd5 Bf5 14. Bd3 Bxd3 15. Qxd3 Bg5 16. Bf2 O-O 17. h4 Bh6 18. g4 hxg4 19. fxg4 e4 20. Qxe4 Re8 21. Qg2 Re2 22. Nd4 Rd2 23. Rxd2 Bxd2 24. g5 Ne5 25. Rd1 Ba5 26. Nf5 Qc7 27. Bd4 Nc4 28. b3 Na3+ 29. Kb2 Nb5 30. Bxg7 Bc3+ 31. Kb1 Bxg7 32. Rd3 Nc3+ 33. Kc1 Nxa2+ 34. Kd1 Nb4 35. Rd2 Bc3 36. Re2 Nxd5 37. Qf3 Qc5 38. Nh6+ Kh8 39. Nxf7+ Kg7 40. Rf2 Ne3+ 41. Kc1 Qa3+ 42. Kb1 Qa1# 0-1`;
 const LVK={post:'ARCHIVE',log:'LOG',memo:'MEMO',line:'TXT',gallery:'IMG'};
+/* ---------- Lichess: last game between two accounts (HOME.live.li={w,b}); followed live if in progress ---------- */
+const LVLI={pgn:'',live:false,id:'',pl:null,seq:0,tm:null};
+const lvPgn=()=>LVLI.pgn||lvData().pgn;
+const lvLen=()=>LVLI.pgn&&LVZ?LVZ.G.M.length:(LVZ?LVZ.seq.length:0);
+const lvPl=s=>lvData().players[s]||{};
+function lvHead(){const o=LVZ.o,vp=String(o.h.Variation||'').split(/\s*,\s*/).filter(Boolean),op=[o.h.Opening,vp[0]].filter(Boolean).join(' ');let tt=o.h.Event||o.h.Site||op||'Game',ts=o.h.Site&&o.h.Site!==tt?o.h.Site:'';
+ if(LVLI.pgn){const R=o.h.Result&&o.h.Result!=='*'?o.h.Result:'';ts=(LVLI.live?'\u25CF LIVE':'Last game'+(R?' \u00B7 '+R:''))+' \u00B7 lichess.org/'+LVLI.id}
+ return{tt,ts}}
+const lvLiVs=(j,w,b)=>{try{const i=[j.players.white,j.players.black].map(p=>String(((p||{}).user||{}).id||((p||{}).user||{}).name||'').toLowerCase());return i.includes(w.toLowerCase())&&i.includes(b.toLowerCase())}catch(e){return false}};
+function lvLiApply(){if(!$('.lv'))return;const was=LVZ?lvLen():0,end=!LVZ||LVS.cur>=was;LVZ=lvGame();if(end)LVS.cur=lvLen();LVS.cur=Math.min(LVS.cur,lvLen());LVS.sel=Math.max(1,LVS.cur);const H=lvHead(),a=$('#lvh3'),b=$('#lvsub');if(a)a.textContent=H.tt;if(b)b.textContent=H.ts;lvPaint()}
+async function lvLiLoad(){const li=lvData().li||{},w=String(li.w||'').trim(),b=String(li.b||'').trim(),my=++LVLI.seq;
+ if(!LVLI.tm)LVLI.tm=setInterval(()=>{if($('.lv'))lvLiLoad()},10000);
+ if(!w||!b){if(LVLI.pgn){LVLI.pgn='';LVLI.pl=null;LVLI.live=false;lvLiApply()}return}
+ let g=null;const enc=encodeURIComponent;
+ try{const r=await fetch(`https://lichess.org/api/user/${enc(w)}/current-game?pgnInJson=true&clocks=false&evals=false&opening=false`,{headers:{Accept:'application/json'}});if(r.ok){const j=await r.json();if(j&&j.pgn&&lvLiVs(j,w,b))g=j}}catch(e){}
+ if(!g)try{const r=await fetch(`https://lichess.org/api/games/user/${enc(w)}?vs=${enc(b)}&max=1&pgnInJson=true&clocks=false&evals=false&opening=false`,{headers:{Accept:'application/x-ndjson'}});if(r.ok){const t=(await r.text()).trim().split('\n')[0];if(t){const j=JSON.parse(t);if(j&&j.pgn)g=j}}}catch(e){}
+ if(my!==LVLI.seq||!g)return;
+ const pl=c=>{const p=(g.players||{})[c]||{},u=p.user||{};return{name:u.name||'Anonymous',elo:p.rating?String(p.rating):'',title:u.title||''}};
+ const live=g.status==='started'||g.status==='created',np={w:pl('white'),b:pl('black')};
+ if(g.pgn===LVLI.pgn&&live===LVLI.live)return;
+ LVLI.pgn=g.pgn;LVLI.live=live;LVLI.id=g.id;LVLI.pl=np;lvLiApply()}
 const LVS={cur:0,sel:0,tm:null};let LVZ=null;let LV_INTRO=true; /* first arrival on the home page replays the game once */
 const LVI={total:17000,min:450,max:1400,wait:150}; /* intro speed: aim for ~17 s overall, one move takes between 0.45 s and 1.4 s; starts `wait` ms after the entrance screen is gone */
 const lvDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
@@ -2677,7 +2698,7 @@ function lvData(){if(!HOME.live)HOME.live={};const L=HOME.live,K=(banData().king
 const lvKeys=s=>{const p=lvData().players[s]||{};return[p.name,p.en,...String(p.tags||'').split(',')].map(x=>String(x||'').replace(/^#/,'').trim().toLowerCase()).filter(Boolean)};
 const lvSideOfTag=i=>{const T=(i.tags||[]).map(t=>String(t).replace(/^#/,'').toLowerCase()),w=lvKeys('w'),b=lvKeys('b'),hw=T.some(t=>w.includes(t)),hb=T.some(t=>b.includes(t));return hw&&!hb?'w':hb&&!hw?'b':null};
 const lvSideOfPrefix=line=>{const m=/^\s*([^:：]{1,24})\s*[:：]\s*(.+)$/.exec(line);if(!m)return null;const k=m[1].trim().toLowerCase();return lvKeys('w').includes(k)?['w',m[2]]:lvKeys('b').includes(k)?['b',m[2]]:null};
-function lvGame(){const L=lvData(),o=cxSpec(L.pgn),Gm=cxPlay(o),n=Math.max(1,Gm.M.length);
+function lvGame(){const L=lvData(),o=cxSpec(lvPgn()),Gm=cxPlay(o),n=Math.max(1,Gm.M.length);
  const pend=ITEMS.filter(i=>i.kind==='post'||i.kind==='log'||(i.kind==='memo'&&lvSideOfTag(i))).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)).map(i=>({i,s:lvSideOfTag(i)})),seq=[];
  while(pend.length){const want=seq.length%2?'b':'w';let k=pend.findIndex(x=>!x.s||x.s===want);if(k<0)k=0;seq.push(pend.splice(k,1)[0].i)}
  const game=Math.max(1,Math.ceil(seq.length/n)),chunk=seq.slice((game-1)*n,game*n);return{o,G:Gm,n,seq:chunk,game,base:(game-1)*n}}
@@ -2710,23 +2731,23 @@ async function mkThumb(x,side=240){let u=null;try{u=x instanceof Blob?URL.create
  while(Math.min(w,h)/2>=side*1.5){const n=document.createElement('canvas');n.width=Math.round(w/2);n.height=Math.round(h/2);const nx=n.getContext('2d');nx.imageSmoothingQuality='high';nx.drawImage(c,0,0,n.width,n.height);c=n;w=n.width;h=n.height}
  const r=side/Math.min(w,h),f=document.createElement('canvas');f.width=Math.round(w*r);f.height=Math.round(h*r);const fx=f.getContext('2d');fx.imageSmoothingQuality='high';fx.drawImage(c,0,0,f.width,f.height);
  const b=await new Promise(ok=>f.toBlob(ok,'image/jpeg',.92));return b?await upload(new File([b],'thumb.jpg',{type:'image/jpeg'})):''}catch(e){return ''}finally{if(x instanceof Blob&&u)URL.revokeObjectURL(u)}}
-const lvBar=s=>{const L=lvData(),p=L.players[s]||{},ns=['r4','r1','g1'].includes(L.ns)?L.ns:'r4',sp=(c,v)=>v?`<span class="${c}">${esc(v)}</span>`:'',n=sp('n',p.name||(s==='w'?'White':'Black')),e=sp('e',p.elo),t=sp('t',p.title);
+const lvBar=s=>{const L=lvData(),p=lvPl(s),ns=['r4','r1','g1'].includes(L.ns)?L.ns:'r4',sp=(c,v)=>v?`<span class="${c}">${esc(v)}</span>`:'',n=sp('n',p.name||(s==='w'?'White':'Black')),e=sp('e',p.elo),t=sp('t',p.title);
  const nm=ns==='g1'?t+n+e:ns==='r1'?n:n+e,mt=ns==='r1'?e+t:ns==='r4'?t:'';return`<div class="lvnm ns-${ns}">${nm}</div>${mt?`<div class="lvmt ns-${ns}">${mt}</div>`:''}<div class="lvclk" data-side="${s}"></div>`};
 const lvLines=g=>String(g.body||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(l=>{const pf=lvSideOfPrefix(l);return plain(pf?pf[1]:l)});
 const lvTitle=i=>{const g=G(i);if(i.kind==='line'&&!locked(g)){const t=lvLines(g)[0]||'';return esc(t.length>40?t.slice(0,40)+'…':t)}return`${vb(i)}${esc(itName(g,40)||LVK[i.kind])}`};
-function lvMoves(){const Z=LVZ,c=j=>j>Z.seq.length?'<span></span>':`<div class="lvm${j===LVS.sel?' on':''}${j>LVS.cur?' fut':''}" data-j="${j}"><span class="san">${esc(Z.G.M[j-1]||'')}</span><b>${lvTitle(Z.seq[j-1])}</b></div>`;let h='';
+function lvMoves(){const Z=LVZ,N=lvLen(),c=j=>j>N?'<span></span>':`<div class="lvm${j===LVS.sel?' on':''}${j>LVS.cur?' fut':''}" data-j="${j}"><span class="san">${esc(Z.G.M[j-1]||'')}</span><b>${Z.seq[j-1]?lvTitle(Z.seq[j-1]):''}</b></div>`;let h='';
  const P=lvData().players,hn=s=>esc(String((P[s]||{}).en||(P[s]||{}).name||(s==='w'?'WHITE':'BLACK')).toUpperCase());
  h=`<div class="lvmh"><span>#</span><span>${hn('w')}</span><span>${hn('b')}</span></div>`;
- for(let k=1;k<=Z.seq.length;k+=2)h+=`<div class="lvr2"><span class="n">${(k+1)/2}.</span>${c(k)}${c(k+1)}</div>`;
- const m=$('#lvmv');m.innerHTML=Z.seq.length?h:'<p class="empty">No moves yet.</p>';const on=m.querySelector('.lvm.on');if(on)m.scrollTop=Math.max(0,on.offsetTop-m.clientHeight/2)}
+ for(let k=1;k<=N;k+=2)h+=`<div class="lvr2"><span class="n">${(k+1)/2}.</span>${c(k)}${c(k+1)}</div>`;
+ const m=$('#lvmv');m.innerHTML=N?h:'<p class="empty">No moves yet.</p>';const on=m.querySelector('.lvm.on');if(on)m.scrollTop=Math.max(0,on.offsetTop-m.clientHeight/2)}
 function lvPv(){const Z=LVZ,j=LVS.sel,el=$('#lvpv');if(!el)return;if(!j||!Z.seq[j-1]){el.innerHTML='';return}const i=Z.seq[j-1],g=G(i),lk=locked(g),pl=lvData().players[j%2?'w':'b']||{};
  const tx=lk?'LOCKED':i.kind==='gallery'?(g.body||''):i.kind==='line'?lvLines(g).join(' / ').slice(0,220):plain(g.body||'').slice(0,220);
  const open=i.kind==='post'?`href="#/post/${i.id}"`:i.kind==='log'?`href="#/log/${i.id}"`:i.kind==='line'?'href="#/lines"':i.kind==='memo'?`href="javascript:void 0" data-mv="${i.id}"`:`href="javascript:void 0" data-gi="${i.id}"`;
  el.innerHTML=`<div class="hd"><span>No. ${Z.base+j} · ${lvLbl(j)}${esc(Z.G.M[j-1]||'')} · ${date(i.created_at)}</span><span class="ck"></span></div><h4>${lvTitle(i)}</h4>${tx?`<p>${esc(tx)}</p>`:''}<div class="ft"><span>${LVK[i.kind]}</span><a ${open}>OPEN →</a></div>`}
 function lvPaint(){const Z=LVZ;$('#lvbd').innerHTML=`<div class="cx lvbx">${cxBoard(Z.G.P[Math.min(LVS.cur,Z.G.P.length-1)].b,{coords:true,last:cxLast(Z.G,Math.min(LVS.cur,Z.G.M.length))})}</div>`;
  $('#lvpb').innerHTML=lvBar('b');$('#lvpw').innerHTML=lvBar('w');{const lit=LVS.cur>0?(LVS.cur%2?'w':'b'):'';$('#lvpb').classList.toggle('turn',lit==='b');$('#lvpw').classList.toggle('turn',lit==='w')}
- $('#lvpr i').style.width=(Z.seq.length?LVS.cur/Z.seq.length*100:0)+'%';$('#lvpg').textContent=`${LVS.cur} / ${Z.seq.length}`;lvMoves();lvPv();lvClock()}
-function lvGo(n){LVS.cur=Math.max(0,Math.min(LVZ.seq.length,n));LVS.sel=Math.max(1,LVS.cur);lvPaint()}
+ $('#lvpr i').style.width=(lvLen()?LVS.cur/lvLen()*100:0)+'%';$('#lvpg').textContent=`${LVS.cur} / ${lvLen()}`;lvMoves();lvPv();lvClock()}
+function lvGo(n){LVS.cur=Math.max(0,Math.min(lvLen(),n));LVS.sel=Math.max(1,LVS.cur);lvPaint()}
 function lvStop(){clearInterval(LVS.tm);LVS.tm=null;LVS.tok=(LVS.tok||0)+1;const b=$('#lvplay');if(b){b.innerHTML=IC.p;b.classList.remove('on')}}
 /* HOME chat: written by hand here (HOME.live.chat), not linked to the txt page. One line = one bubble. */
 function lvChat(){const L=lvData(),C=L.chat||(L.chat=[]),P=L.players,ed=em(),gr=[];
@@ -2980,19 +3001,19 @@ document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#
 document.addEventListener('keydown',e=>{const x=e.target.closest&&e.target.closest('#jkv [data-jk]');if(x&&(e.key==='Enter'||e.key===' ')){e.preventDefault();jkPick(+x.dataset.jk)}});
 document.addEventListener('input',e=>{if(e.target.id!=='jkvo'&&e.target.id!=='jkmvo')return;JKV=+e.target.value;JK.mute=false;try{localStorage.setItem('e4vol',JKV)}catch(z){}jkVolApply();jkPaint()});
 function lvEdit(){const L=lvData(),P=L.players,f=(s,lab)=>{const p=P[s]||{};return`<h3 style="margin-top:14px">${lab}</h3><label>Name</label><input name="${s}name" value="${esc(p.name||'')}"><label>Short name (English)</label><input name="${s}en" value="${esc(p.en||'')}"><label>Title · Rating</label><div style="display:flex;gap:6px"><input name="${s}title" placeholder="GM" value="${esc(p.title||'')}"><input name="${s}elo" placeholder="2700" value="${esc(p.elo||'')}"></div><label>Photo URL</label><input name="${s}src" value="${esc(p.src||'')}"><label>or upload</label><input type="file" name="${s}file" accept="image/*"><label>Tags (comma separated)</label><input name="${s}tags" value="${esc(p.tags||'')}">`};
- openM(`<h3>HOME · PLAYERS</h3><form id="f">${f('w','WHITE')}${f('b','BLACK')}<div style="margin-top:12px"><button type="button" class="btn" id="lvswap">⇄ Swap White / Black</button></div><label>Name row style</label><select name="ns">${['r4','r1','g1'].map(v=>`<option value="${v}"${(L.ns||'r4')===v?' selected':''}>${{r4:'R4 · Name 2577 ······ GM [clock]',r1:'R1 · Name ······ 2577 GM [clock]',g1:'G1 · GM Name 2577 ······ [clock]'}[v]}</option>`).join('')}</select><label>Clock side</label><select name="ck"><option value="r"${L.ck!=='l'?' selected':''}>Name left · Clock right</option><option value="l"${L.ck==='l'?' selected':''}>Clock left · Name right</option></select><label>PGN</label><textarea name="pgn" style="min-height:120px;font-size:12px">${esc(L.pgn||'')}</textarea><p id="st" class="st"></p><div class="acts"><button type="button" class="btn" data-x>CANCEL</button><button class="btn pri">SAVE</button></div></form>`);
+ openM(`<h3>HOME · PLAYERS</h3><form id="f">${f('w','WHITE')}${f('b','BLACK')}<div style="margin-top:12px"><button type="button" class="btn" id="lvswap">⇄ Swap White / Black</button></div><label>Name row style</label><select name="ns">${['r4','r1','g1'].map(v=>`<option value="${v}"${(L.ns||'r4')===v?' selected':''}>${{r4:'R4 · Name 2577 ······ GM [clock]',r1:'R1 · Name ······ 2577 GM [clock]',g1:'G1 · GM Name 2577 ······ [clock]'}[v]}</option>`).join('')}</select><label>Clock side</label><select name="ck"><option value="r"${L.ck!=='l'?' selected':''}>Name left · Clock right</option><option value="l"${L.ck==='l'?' selected':''}>Clock left · Name right</option></select><h3 style="margin-top:14px">LICHESS</h3><p class="st" style="margin:0 0 6px">두 계정의 마지막 대국을 보여주고, 지금 두고 있으면 실시간으로 따라가요. 비워 두면 아래 PGN을 써요.</p><label>Lichess 계정 1 (화이트 쪽 플레이어)</label><input name="liw" autocomplete="off" value="${esc((L.li||{}).w||'')}"><label>Lichess 계정 2 (블랙 쪽 플레이어)</label><input name="lib" autocomplete="off" value="${esc((L.li||{}).b||'')}"><label>PGN (리체스 대국이 없을 때)</label><textarea name="pgn" style="min-height:120px;font-size:12px">${esc(L.pgn||'')}</textarea><p id="st" class="st"></p><div class="acts"><button type="button" class="btn" data-x>CANCEL</button><button class="btn pri">SAVE</button></div></form>`);
  $('#lvswap').onclick=()=>{const F=$('#f');['name','en','title','elo','src','tags'].forEach(k=>{const a=F.elements['w'+k],b=F.elements['b'+k],t=a.value;a.value=b.value;b.value=t})};
  $('#f').onsubmit=async e=>{e.preventDefault();const F=e.target,np={};msg('Saving…');try{for(const s of['w','b']){let src=F.elements[s+'src'].value.trim();const fl=F.elements[s+'file'].files[0],old=P[s]||{};if(fl)src=await upload(fl);const th=!src?'':fl?await mkThumb(fl):src!==old.src||!old.th?await mkThumb(src):old.th;np[s]={th,name:F.elements[s+'name'].value.trim(),en:F.elements[s+'en'].value.trim(),title:F.elements[s+'title'].value.trim(),elo:F.elements[s+'elo'].value.trim(),src,tags:F.elements[s+'tags'].value.trim()}}}catch(x){return msg('Upload failed: '+x.message)}
   const pg=F.elements.pgn.value.trim(),G2=cxPlay(cxSpec(pg||LV_PGN));if(G2.bad)return msg('Could not read the PGN: '+G2.bad+' (after '+G2.M.length+' plies)');
-  L.players=np;L.ns=F.elements.ns.value;L.ck=F.elements.ck.value;L.pgn=pg||LV_PGN;await saveHome();closeM();home()}}
-function lvHome(){lvStop();lvData();LVZ=lvGame();const intro=false;LVS.cur=intro?0:LVZ.seq.length;LVS.sel=Math.max(1,LVS.cur);const o=LVZ.o,done=LVZ.seq.length>=LVZ.n,vp=String(o.h.Variation||'').split(/\s*,\s*/).filter(Boolean),op=[o.h.Opening,vp[0]].filter(Boolean).join(' '),full=op?op+(vp.length>1?', '+vp.slice(1).join(', '):''):'',tt=o.h.Event||o.h.Site||op||'Game',ts=o.h.Site&&o.h.Site!==tt?o.h.Site:'';
+  L.players=np;L.li={w:F.elements.liw.value.trim().replace(/^@/,''),b:F.elements.lib.value.trim().replace(/^@/,'')};LVLI.pgn='';LVLI.pl=null;LVLI.live=false;LVLI.id='';L.ns=F.elements.ns.value;L.ck=F.elements.ck.value;L.pgn=pg||LV_PGN;await saveHome();closeM();home()}}
+function lvHome(){lvStop();lvData();LVZ=lvGame();const intro=false;LVS.cur=intro?0:lvLen();LVS.sel=Math.max(1,LVS.cur);const o=LVZ.o,done=lvLen()>=LVZ.n,vp=String(o.h.Variation||'').split(/\s*,\s*/).filter(Boolean),op=[o.h.Opening,vp[0]].filter(Boolean).join(' '),full=op?op+(vp.length>1?', '+vp.slice(1).join(', '):''):'',HD=lvHead(),tt=HD.tt,ts=HD.ts;
  const TB=(t,pc,nm,on)=>`<button${on?' class="on"':''} data-lt="${t}" aria-label="${nm}"><svg class="lvti" viewBox="0 0 40 40" aria-hidden="true"><use href="#bn${pc}"/></svg><span class="lvtx">${nm}</span></button>`;
- app.innerHTML=`<section class="lv"><div class="lvg"><div class="lvt"><div class="lvt1">${em()?'<button class="btn" id="lvedit">EDIT</button>':''}</div><h3>${esc(tt)}</h3>${ts?`<p>${esc(ts)}</p>`:''}</div>
+ app.innerHTML=`<section class="lv"><div class="lvg"><div class="lvt"><div class="lvt1">${em()?'<button class="btn" id="lvedit">EDIT</button>':''}</div><h3 id="lvh3">${esc(tt)}</h3><p id="lvsub">${esc(ts)}</p></div>
  <div class="lvlft"><div class="lvbar lvbk${lvData().ck==='l'?' ckl':''}" id="lvpb"></div><div id="lvbd"></div><div class="lvbar lvwh${lvData().ck==='l'?' ckl':''}" id="lvpw"></div><div class="lvctr"><button class="bt" data-lv="s" aria-label="start">${IC.s}</button><button class="bt" data-lv="-" aria-label="back">${IC.b}</button><button class="bt" data-lv="p" id="lvplay" aria-label="play">${IC.p}</button><button class="bt" data-lv="+" aria-label="next">${IC.n}</button><div class="lvpr" id="lvpr"><s><i></i></s></div><span class="lvpg" id="lvpg"></span></div></div>
- <div class="lvrgt"><div class="lvtabs">${TB('moves','P','Moves')}${TB('chat','R','Kibitz')}${TB('juke','N','Jukebox',1)}</div>
+ <div class="lvrgt">
  <div class="lvpn on" data-lp="juke"><div id="lvjk"></div></div><div class="lvpn" data-lp="moves"><div class="lvmv" id="lvmv"></div><div class="lvpv" id="lvpv"></div></div><div class="lvpn" data-lp="chat"><div class="lvch" id="lvch"></div><div id="lvcf"></div></div></div></div></section>`;
- lvPaint();lvChat();lvCForm();lvJuke();jkAuto();if(intro)lvIntro()}
-function lvIntro(){const n=LVZ.seq.length,dt=Math.max(LVI.min,Math.min(LVI.max,Math.round(LVI.total/n))),tok=LVS.tok;
+ lvPaint();lvChat();lvCForm();lvJuke();jkAuto();if(intro)lvIntro();lvLiLoad()}
+function lvIntro(){const n=lvLen(),dt=Math.max(LVI.min,Math.min(LVI.max,Math.round(LVI.total/n))),tok=LVS.tok;
  const start=()=>{if(tok!==LVS.tok||LVS.tm||!$('.lv'))return;const b=$('#lvplay');if(b){b.innerHTML=IC.pa;b.classList.add('on')}
   LVS.tm=setInterval(()=>{if(!$('.lv')||LVS.cur>=n)return lvStop();lvGo(LVS.cur+1)},dt)};
  /* wait for the entrance screen (#intro) to finish and leave, then give the start position a moment before the first move */
@@ -3000,10 +3021,10 @@ function lvIntro(){const n=LVZ.seq.length,dt=Math.max(LVI.min,Math.min(LVI.max,M
  wait()}
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.lv'))return;const t=e.target;let x;
  
- if(x=t.closest('[data-lv]')){const a=x.dataset.lv;if(a==='s'){lvStop();lvGo(0)}if(a==='-'){lvStop();lvGo(LVS.cur-1)}if(a==='+'){lvStop();lvGo(LVS.cur+1)}if(a==='p'){if(LVS.tm)return lvStop();if(LVS.cur>=LVZ.seq.length)lvGo(0);x.innerHTML=IC.pa;x.classList.add('on');LVS.tm=setInterval(()=>{if(!$('.lv')||LVS.cur>=LVZ.seq.length)return lvStop();lvGo(LVS.cur+1)},1100)}return}
- if(x=t.closest('.lvpr')){lvStop();const r=x.getBoundingClientRect();return lvGo(Math.round((e.clientX-r.left)/r.width*LVZ.seq.length))}
+ if(x=t.closest('[data-lv]')){const a=x.dataset.lv;if(a==='s'){lvStop();lvGo(0)}if(a==='-'){lvStop();lvGo(LVS.cur-1)}if(a==='+'){lvStop();lvGo(LVS.cur+1)}if(a==='p'){if(LVS.tm)return lvStop();if(LVS.cur>=lvLen())lvGo(0);x.innerHTML=IC.pa;x.classList.add('on');LVS.tm=setInterval(()=>{if(!$('.lv')||LVS.cur>=lvLen())return lvStop();lvGo(LVS.cur+1)},1100)}return}
+ if(x=t.closest('.lvpr')){lvStop();const r=x.getBoundingClientRect();return lvGo(Math.round((e.clientX-r.left)/r.width*lvLen()))}
  if(x=t.closest('.lvm[data-j]')){lvStop();lvGo(+x.dataset.j);return}
- if(x=t.closest('[data-lt]')){document.querySelectorAll('.lvtabs button').forEach(b=>b.classList.toggle('on',b===x));document.querySelectorAll('.lvpn').forEach(p=>p.classList.toggle('on',p.dataset.lp===x.dataset.lt));if(x.dataset.lt==='chat'){const c=$('#lvch');c.scrollTop=c.scrollHeight}if(x.dataset.lt==='juke')jkTab();if(x.dataset.lt==='moves'&&LV_INTRO){LV_INTRO=false;if(LVZ.seq.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches){lvStop();lvGo(0);lvIntro()}}return}
+ if(x=t.closest('[data-lt]')){document.querySelectorAll('.lvtabs button').forEach(b=>b.classList.toggle('on',b===x));document.querySelectorAll('.lvpn').forEach(p=>p.classList.toggle('on',p.dataset.lp===x.dataset.lt));if(x.dataset.lt==='chat'){const c=$('#lvch');c.scrollTop=c.scrollHeight}if(x.dataset.lt==='juke')jkTab();if(x.dataset.lt==='moves'&&LV_INTRO){LV_INTRO=false;if(lvLen()>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches){lvStop();lvGo(0);lvIntro()}}return}
  if(x=t.closest('[data-lvcdel]')){const L=lvData();(L.chat||[]).splice(+x.dataset.lvcdel,1);saveHome();lvChat();return}
  if(x=t.closest('[data-lvcedit]')){const L=lvData(),m=(L.chat||[])[+x.dataset.lvcedit];if(!m)return;const v=prompt('Edit',m.t);if(v===null)return;if(v.trim())m.t=v.trim();else L.chat.splice(+x.dataset.lvcedit,1);saveHome();lvChat();return}
  if(t.closest('#lvedit'))return lvEdit();
