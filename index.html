@@ -509,7 +509,7 @@ mark.hv13{background:none;color:inherit;border:1px solid var(--vf,var(--fg));pad
 .cbd .co{position:absolute;font:700 8px/1 var(--sans);color:var(--cm)}.cbd .co.r{left:2px;top:2px}.cbd .co.f{right:2px;bottom:2px}
 .cbd .ar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cbd .bnpc{width:85%;height:85%;fill:var(--pf);stroke:var(--ps);stroke-width:1.4;stroke-linejoin:round;pointer-events:none;position:relative}
-.cbd .rb{position:absolute;z-index:4;top:3%;right:3%;width:40%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg);box-shadow:0 0 0 1.5px var(--bg);pointer-events:none}.cbd .rb.dr{background:var(--bg);color:var(--fg);box-shadow:0 0 0 1.5px var(--fg)}.cbd .rb svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cbd .rb{position:absolute;z-index:4;top:8%;right:8%;width:36%;aspect-ratio:1;display:grid;place-items:center;background:var(--bg);color:var(--fg);border:1px solid var(--fg);pointer-events:none}.cbd .rb svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10}
 .cbd .bnpc.w{--pf:var(--cw);--ps:var(--cwl);--pe:#111}.cbd .bnpc.k{--pf:var(--ck);--ps:var(--ckl);--pe:var(--cw)}
 .cx .cap,.cxpop .cap{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font:600 10px var(--sans);color:var(--cm);letter-spacing:.04em;text-transform:uppercase}
 .cx .bt,.cxpop .bt{font:700 11px/1 var(--sans);letter-spacing:.06em;border:1px solid var(--cl);padding:0 10px;min-width:30px;height:28px;color:var(--cf);background:none;cursor:var(--curp)}
@@ -2771,7 +2771,7 @@ function lvPv(){const Z=LVZ,j=LVS.sel,el=$('#lvpv');if(!el)return;if(!j||!Z.seq[
  const tx=lk?'LOCKED':i.kind==='gallery'?(g.body||''):i.kind==='line'?lvLines(g).join(' / ').slice(0,220):plain(g.body||'').slice(0,220);
  const open=i.kind==='post'?`href="#/post/${i.id}"`:i.kind==='log'?`href="#/log/${i.id}"`:i.kind==='line'?'href="#/lines"':i.kind==='memo'?`href="javascript:void 0" data-mv="${i.id}"`:`href="javascript:void 0" data-gi="${i.id}"`;
  el.innerHTML=`<div class="hd"><span>No. ${Z.base+j} · ${lvLbl(j)}${esc(Z.G.M[j-1]||'')} · ${date(i.created_at)}</span><span class="ck"></span></div><h4>${lvTitle(i)}</h4>${tx?`<p>${esc(tx)}</p>`:''}<div class="ft"><span>${LVK[i.kind]}</span><a ${open}>OPEN →</a></div>`}
-const LVBI={mate:'<path d="M6 2.5L5 13.5M11 2.5L10 13.5M3 6h11M2.5 10h11"/>',draw:'<path d="M3.5 6h9M3.5 10h9"/>',time:'<circle cx="8" cy="8" r="5.6"/><path d="M8 4.8V8l2.2 1.4"/>',resign:'<path d="M4.5 14V2.5M4.5 3h7.5l-2 3 2 3H4.5"/>'};
+const LVBI={mate:'<path d="M6 2.5L5 13.5M11 2.5L10 13.5M3 6h11M2.5 10h11"/>',draw:'<path d="M3 6h10M3 10h10"/>',time:'<path d="M4 2.5h8M4 13.5h8M5 2.5v2.2L8 8l-3 3.3v2.2M11 2.5v2.2L8 8l3 3.3v2.2"/>',resign:'<path d="M4.5 14V2.5M4.5 3h7.5l-2 3 2 3H4.5"/>'};
 /* result badges (like Lichess): only on the last position of a finished game; loser's king, or both kings for a draw */
 function lvBdg(){const Z=LVZ,N=lvLen();if(!Z||!N||LVS.cur<N)return null;let kind='',win='';
  if(LVLI.pgn){if(LVLI.live)return null;kind=LVLI.st;win=LVLI.win}
