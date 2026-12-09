@@ -310,6 +310,7 @@ input,select,textarea{padding:6px 9px}
 .bncp.ok span:last-child{background:var(--fg);color:var(--bg)}
 .bncp .bnsub{grid-column:1;grid-row:3;margin-top:1px;font:500 11px/1.35 var(--sans);color:var(--mut);opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bncp.hs span:last-child{grid-row:1/span 3}
+.bncp.nl span:first-child{display:none}.bncp.nl .bnsub{grid-row:2}.bncp.nl.hs span:last-child{grid-row:1/span 2}
 .bnl{margin-top:28px}
 .bnr{display:grid;grid-template-columns:26px 26px minmax(0,1fr);padding:6px 0;border-top:1px solid var(--line);font:500 12px var(--sans);text-decoration:none;color:var(--fg)}
 .bnr i{font-style:normal;color:var(--mut)}.bnr b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2294,7 +2295,7 @@ function bnPos(){if(BNPS)return BNPS;let st=puzParseFen('rnbqkbnr/pppppppp/8/8/8
 function bannerPage(){FS=false;closeReader();document.body.classList.remove('pgd');
  const D=banData(),S=D.slots,ed=admin&&EM,m=banMine(),fl=BNB.filter(p=>S[p.sq]&&S[p.sq].src),touch=matchMedia('(hover:none)').matches;
  const cell=p=>{const kg=isK(p.sq),s=kg?null:S[p.sq],f=s&&s.src;return`<button type="button" class="bnp ${p.c===p.c.toUpperCase()?'w':'k'}${p.y===7?' rb':''}${kg?' kg':''}${kg&&kingHas(p.sq)?' kp':''}${f?' f':''}${ed&&BSEL===p.sq?' a':''}" style="grid-area:${p.y+1}/${p.x+1}" data-sq="${p.sq}" aria-label="${p.sq}${f?' · '+esc(banName(s)):''}">${'<svg class="bnpc" viewBox="0 0 40 40" aria-hidden="true"><use href="#bn'+p.c.toUpperCase()+'"/></svg>'}</button>`};
- const cp=(k,v,sub)=>`<button type="button" class="bncp${sub?' hs':''}" data-cp="${esc(v)}"><span>${k}</span><span>${esc(v)||'—'}</span>${sub?`<span class="bnsub">${esc(sub)}</span>`:''}<span>COPY</span></button>`;
+ const cp=(k,v,sub)=>`<button type="button" class="bncp${sub?' hs':''}${k==='TITLE'?' nl':''}" data-cp="${esc(v)}"><span>${k}</span><span>${esc(v)||'—'}</span>${sub?`<span class="bnsub">${esc(sub)}</span>`:''}<span>COPY</span></button>`;
  const mineM=`<div class="bnmb"><div class="bmx" id="bnmb">${m.src?`<img class="bmimg" src="${esc(m.src)}" alt="${esc(m.title)}" draggable="false">`:'<div class="ph">NO BANNER</div>'}<button type="button" class="bmh" aria-expanded="false"><span>@e4e5</span><i class="bmc"></i></button><div class="bmd"><div class="bmi"><div class="bmb">${cp('TITLE',m.title,m.sub)}${cp('IMAGE',m.src)}${cp('LINK',m.url)}</div></div></div></div></div>`;
  const mine=`<div class="bnmy">${ed?'<div class="bnk" style="justify-content:flex-end"><button type="button" class="btn" id="bme">EDIT</button></div>':''}${m.src?`<img src="${esc(m.src)}" alt="${esc(m.title)}">`:'<div class="ph" style="margin-bottom:8px">NO BANNER</div>'}${cp('TITLE',m.title,m.sub)}${cp('IMAGE',m.src)}${cp('LINK',m.url)}</div>`;
  let rest='';
