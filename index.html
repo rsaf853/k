@@ -1395,6 +1395,14 @@ html.mlock,html.mlock body{overflow:hidden}
 .dl .n i{display:block;flex:none;width:.52em;height:.52em;border:1px solid currentColor;background:#fff}
 .dl .n i.b{background:#111}
 .dl .t{min-width:0}
+/* spoken lines ("..." paragraphs and name | line blocks) sit close together, whichever form follows */
+.dl:has(+.dl),.dl:has(+p.qd){margin-bottom:0}.dl+.dl,.dl+p.qd{margin-top:.25em}
+:is(.pg,.e5b) p.qd:has(+p.qd),:is(.pg,.e5b) p.qd:has(+.dl){margin-bottom:.25em}
+:is(.pg,.e5b) p.qd+.dl{margin-top:.25em}
+#lga .e5b p.qd:has(+p.qd),#lga .e5b p.qd:has(+.dl){margin-bottom:.25em}
+:is(.pg,.e5b) p:not(.qd):not(.gap):has(+p.qd),:is(.pg,.e5b) p.qd:has(+p:not(.qd):not(.gap)),:is(.pg,.e5b) p:not(.qd):not(.gap):has(+.dl){margin-bottom:.85em}
+#lga .e5b p:not(.qd):not(.gap):has(+p.qd),#lga .e5b p.qd:has(+p:not(.qd):not(.gap)),#lga .e5b p:not(.qd):not(.gap):has(+.dl){margin-bottom:.85em}
+.dl{margin-top:.85em;margin-bottom:.85em}
 /* a blank line (an empty paragraph) is a small scene gap, and the paragraph after it starts flush */
 .pg p.gap{height:.7em;margin:0;overflow:hidden;line-height:0;color:transparent}
 .pg p.gap+p{text-indent:0}
@@ -2381,7 +2389,7 @@ function hbClean(src){const t=document.createElement('template');t.innerHTML=src
  t.content.querySelectorAll('style').forEach(st=>{st.textContent=hbScope(st.textContent,id)});
  const d=document.createElement('div');d.appendChild(t.content);return`<div class="hb ${id}">${d.innerHTML}</div>`}
 const mdE=s=>{HB_ED=true;try{return marked.parse(s||'')}finally{HB_ED=false}};
-marked.use({renderer:{paragraph(t){if(HB_ED)return false;const v=typeof t==='string'?t:(t&&t.text)||'';return /^\s*(&nbsp;|\u00a0|&amp;nbsp;|<br>)*\s*$/.test(v)&&v.trim()?'<p class="gap">&nbsp;</p>\n':false}}});
+marked.use({renderer:{paragraph(t){if(HB_ED)return false;const v=typeof t==='string'?t:(t&&t.text)||'';if(/^\s*(&nbsp;|\u00a0|&amp;nbsp;|<br>)*\s*$/.test(v)&&v.trim())return'<p class="gap">&nbsp;</p>\n';if(/^\s*(?:<[^>]+>)*[\u2060]*(?:["\u201C\u201D\u2018]|&quot;|&ldquo;|&#34;|&#x201C;|&#8220;)/.test(v))return'<p class="qd">'+v+'</p>\n';return false}}});
 /* dialogue lines: "Name|line" or "Name(w)|"line"" — quotes dropped, name in a column beside the line; (w)/(b) puts a white/black square by the name and sticks for that name until changed in the same text */
 let DLS={};
 /* closing quotes must never start a line (Chrome's keep-all lets them): glue “ ” ‘ ’ to the word beside them with an invisible word joiner (not in the editor, so it never gets saved) */
