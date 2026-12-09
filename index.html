@@ -2406,8 +2406,8 @@ document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest
  const b=r.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.round(Math.max(8,Math.min(innerWidth-w-8,b.left-w/2)))+'px';tip.style.top=Math.round(b.top-h-8<8?b.bottom+8:b.top-h-8)+'px'},true);
 addEventListener('scroll',()=>document.querySelectorAll('.fntip').forEach(x=>x.remove()),{passive:true,capture:true});
 marked.use({hooks:{preprocess(md){DLS={};FN={defs:{},order:[],id:FNP+(++FNK)};return HB_ED?md:tlPair(glueQ(md))}},extensions:[{name:'dlg',level:'block',
- start(src){const m=/(^|\n) {0,3}[A-Za-z][A-Za-z0-9 .'_-]{0,23}?\s*(?:\((?:w|b|white|black|백|흑)\))?\s*\|\s*\S/i.exec(src);return m?m.index+(m[1]?1:0):undefined},
- tokenizer(src){const LR=/^ {0,3}([A-Za-z][A-Za-z0-9 .'_-]{0,23}?)\s*(?:\((w|b|white|black|백|흑)\))?\s*\|\s*(\S.*)(?:\n|$)/i;let rest=src,raw='';const items=[];let m;
+ start(src){const m=/(^|\n) {0,3}[A-Za-z\u00C0-\u024F\u3131-\u318E\uAC00-\uD7A3][A-Za-z0-9\u00C0-\u024F\u3131-\u318E\uAC00-\uD7A3 .'_-]{0,23}?\s*(?:\((?:w|b|white|black|백|흑)\))?\s*\|\s*\S/i.exec(src);return m?m.index+(m[1]?1:0):undefined},
+ tokenizer(src){const LR=/^ {0,3}([A-Za-z\u00C0-\u024F\u3131-\u318E\uAC00-\uD7A3][A-Za-z0-9\u00C0-\u024F\u3131-\u318E\uAC00-\uD7A3 .'_-]{0,23}?)\s*(?:\((w|b|white|black|백|흑)\))?\s*\|\s*(\S.*)(?:\n|$)/i;let rest=src,raw='';const items=[];let m;
   while((m=LR.exec(rest))){if(/^\s*\|?\s*:?-{2,}/.test(rest.slice(m[0].length)))break;raw+=m[0];rest=rest.slice(m[0].length);const t=m[3].trim().replace(/^["“”]\s*/,'').replace(/\s*["“”]$/,'');items.push({n:m[1].trim(),k:(m[2]||'').toLowerCase(),t,tokens:this.lexer.inlineTokens(t)})}
   if(!items.length)return;return{type:'dlg',raw,items}},
  renderer(tk){if(HB_ED)return`<p>${tk.raw.trim().split('\n').map(l=>esc(l)).join('<br>')}</p>`;
