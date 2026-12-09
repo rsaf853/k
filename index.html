@@ -509,6 +509,7 @@ mark.hv13{background:none;color:inherit;border:1px solid var(--vf,var(--fg));pad
 .cbd .co{position:absolute;font:700 8px/1 var(--sans);color:var(--cm)}.cbd .co.r{left:2px;top:2px}.cbd .co.f{right:2px;bottom:2px}
 .cbd .ar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cbd .bnpc{width:85%;height:85%;fill:var(--pf);stroke:var(--ps);stroke-width:1.4;stroke-linejoin:round;pointer-events:none;position:relative}
+.cbd .rb{position:absolute;z-index:4;top:3%;right:3%;width:40%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg);box-shadow:0 0 0 1.5px var(--bg);pointer-events:none}.cbd .rb.dr{background:var(--bg);color:var(--fg);box-shadow:0 0 0 1.5px var(--fg)}.cbd .rb svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .cbd .bnpc.w{--pf:var(--cw);--ps:var(--cwl);--pe:#111}.cbd .bnpc.k{--pf:var(--ck);--ps:var(--ckl);--pe:var(--cw)}
 .cx .cap,.cxpop .cap{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font:600 10px var(--sans);color:var(--cm);letter-spacing:.04em;text-transform:uppercase}
 .cx .bt,.cxpop .bt{font:700 11px/1 var(--sans);letter-spacing:.06em;border:1px solid var(--cl);padding:0 10px;min-width:30px;height:28px;color:var(--cf);background:none;cursor:var(--curp)}
@@ -605,7 +606,7 @@ body.sitelk header nav,body.sitelk .side,body.sitelk #jkmini{visibility:hidden}
 /* ---------- HOME · live broadcast ---------- */
 .lv{padding-top:2px}
 .lvg{display:grid;grid-template-columns:minmax(250px,0.85fr) minmax(0,1.05fr);grid-template-areas:"t b" "p b";grid-template-rows:auto 1fr;column-gap:22px;align-items:start}
-.lvt{grid-area:t;margin-bottom:18px}.lvlft{grid-area:b}.lvrgt{grid-area:p}
+.lvt{grid-area:t;margin-bottom:18px}@media(min-width:1081px){.lvt{padding-top:8px}}.lvlft{grid-area:b}.lvrgt{grid-area:p}
 .lvt1{display:flex;align-items:center;gap:10px}
 @keyframes lvbk{50%{opacity:0}}
 .lvt1 .btn{flex:none;margin-left:auto}
@@ -613,7 +614,7 @@ body.sitelk header nav,body.sitelk .side,body.sitelk #jkmini{visibility:hidden}
 .lvbar{display:flex;align-items:center;gap:10px;padding:6px 0}
 .lvpi{order:3;flex:none;width:36px;height:36px;border:1px solid var(--line);background:center/cover var(--soft);filter:grayscale(1);transition:filter .3s}.lvbar.turn .lvpi{filter:none}
 .lvnm{order:2;margin-left:auto;min-width:0;text-align:right}.lvnm b{display:flex;align-items:center;justify-content:flex-end;gap:8px;font:800 15.5px/1.2 var(--sans);letter-spacing:-.05em}.lvnm small{display:block;margin-top:1px;font:600 10px var(--sans);letter-spacing:.06em;color:var(--mut)}
-.lvclk{order:1;font:700 14px/1 var(--sans);font-variant-numeric:tabular-nums;padding:7px 9px;border:1px solid var(--fg);text-align:left;white-space:nowrap;min-width:88px}.lvbar.lvbk .lvclk{background:var(--fg);color:var(--bg)}.lvbar.lvwh .lvclk{background:var(--bg);color:var(--fg)}/* one-line name row; owner picks the layout (HOME.live.ns): r4 = name+rating | title by the clock, r1 = name | rating+title by the clock, g1 = title name rating */.lvnm{order:1;margin-left:0;min-width:0;display:flex;align-items:baseline;gap:7px;text-align:left;white-space:nowrap;overflow:hidden}.lvnm .n{font:800 17px/1 var(--sans);letter-spacing:-.05em;overflow:hidden;text-overflow:ellipsis}.lvnm .e,.lvmt .e{font:500 12px/1 var(--sans);color:var(--mut);font-variant-numeric:tabular-nums;flex:none}.lvnm.ns-g1 .n{font-weight:500}.lvnm.ns-g1 .t,.lvmt.ns-r4 .t{font:800 17px/1 var(--sans);letter-spacing:-.03em;flex:none}.lvmt{order:2;margin-left:auto;display:flex;align-items:baseline;gap:6px;white-space:nowrap;flex:none}.lvmt.ns-r1 .t{font:800 12px/1 var(--sans);letter-spacing:.02em}.lvclk{order:3;margin-left:auto;flex:none;font-size:13px;padding:6px 8px;min-width:72px}.lvmt+.lvclk{margin-left:0}#lvpb>.lvnm{align-self:flex-end;margin-bottom:1px}#lvpw>.lvnm{align-self:flex-start;margin-top:2px}/* clock on the left (HOME.live.ck='l'): clock | rating/title | ...... name */.lvbar.ckl .lvclk{order:0;margin-left:0}.lvbar.ckl .lvmt{order:1;margin-left:0}.lvbar.ckl .lvnm{order:2;margin-left:auto}
+.lvclk{order:1;font:700 14px/1 var(--sans);font-variant-numeric:tabular-nums;padding:7px 9px;border:1px solid var(--fg);text-align:left;white-space:nowrap;min-width:88px}.lvbar.lvbk .lvclk{background:var(--ck);color:var(--cw)}.lvbar.lvwh .lvclk{background:var(--cw);color:var(--ck)}/* one-line name row; owner picks the layout (HOME.live.ns): r4 = name+rating | title by the clock, r1 = name | rating+title by the clock, g1 = title name rating */.lvnm{order:1;margin-left:0;min-width:0;display:flex;align-items:baseline;gap:7px;text-align:left;white-space:nowrap;overflow:hidden}.lvnm .n{font:800 17px/1 var(--sans);letter-spacing:-.05em;overflow:hidden;text-overflow:ellipsis}.lvnm .e,.lvmt .e{font:500 12px/1 var(--sans);color:var(--mut);font-variant-numeric:tabular-nums;flex:none}.lvnm.ns-g1 .n{font-weight:500}.lvnm.ns-g1 .t,.lvmt.ns-r4 .t{font:800 17px/1 var(--sans);letter-spacing:-.03em;flex:none}.lvmt{order:2;margin-left:auto;display:flex;align-items:baseline;gap:6px;white-space:nowrap;flex:none}.lvmt.ns-r1 .t{font:800 12px/1 var(--sans);letter-spacing:.02em}.lvclk{order:3;margin-left:auto;flex:none;font-size:13px;padding:6px 8px;min-width:72px}.lvmt+.lvclk{margin-left:0}#lvpb>.lvnm{align-self:flex-end;margin-bottom:1px}#lvpw>.lvnm{align-self:flex-start;margin-top:2px}/* clock on the left (HOME.live.ck='l'): clock | rating/title | ...... name */.lvbar.ckl .lvclk{order:0;margin-left:0}.lvbar.ckl .lvmt{order:1;margin-left:0}.lvbar.ckl .lvnm{order:2;margin-left:auto}
 .lvbx{margin:0;max-width:none;user-select:none;-webkit-user-select:none}
 .lvctr{display:flex;align-items:center;gap:4px;margin-top:8px}.lvctr .bt{height:22px;min-width:30px;padding:0 4px;}.lvctr .bt.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .lvpr{flex:1;height:22px;display:flex;align-items:center;margin:0 6px;cursor:var(--curp)}.lvpr s{display:block;width:100%;height:3px;background:var(--line);position:relative;text-decoration:none}.lvpr i{position:absolute;left:0;top:0;bottom:0;background:var(--fg)}
@@ -733,7 +734,7 @@ body.sitelk header nav,body.sitelk .side,body.sitelk #jkmini{visibility:hidden}
 .jkfl button:hover{color:var(--fg);opacity:1}
 .jkfl button.cur{color:var(--fg);opacity:1;font-weight:800}
 .jkfl i{font-style:normal;color:var(--line);margin:0 6px}
-.jklyr{position:relative;height:204px;overflow-y:auto;overscroll-behavior:contain;margin-top:4px;-webkit-mask:linear-gradient(transparent,#000 12% 70%,transparent);mask:linear-gradient(transparent,#000 12% 70%,transparent)}
+.jklyr{position:relative;height:208px;overflow-y:auto;overscroll-behavior:contain;margin-top:4px;-webkit-mask:linear-gradient(transparent,#000 5% 84%,transparent);mask:linear-gradient(transparent,#000 5% 84%,transparent)}
 .jklyr ol{margin:0;padding:38px 0 150px;list-style:none}
 .jklyr li{font:800 19px/1.3 var(--sans);letter-spacing:-.04em;color:var(--mut);opacity:.35;padding:5px 0;transition:opacity .4s,color .4s}
 .jklyr li.c{opacity:1;color:var(--fg)}
@@ -2589,7 +2590,7 @@ function cxPlay(o){const S0=cxFen(o.fen||o.h.FEN||CXSTART)||cxFen(CXSTART),P=[S0
 const cxSq=s=>(8-+s[1])*8+FL.indexOf(s[0]);
 function cxBoard(b,o={}){const idx=[...Array(64).keys()];if(o.flip)idx.reverse();const lm=new Set(o.last||[]),mk=new Set((o.marks||[]).map(cxSq));
  const cells=idx.map((i,k)=>{const r=i>>3,f=i&7,c=b[i],dr=k>>3,dc=k&7;
-  return`<div class="sq${(r+f)%2?' d':''}${lm.has(i)?(c==='.'?' lm lf':' lm lt'):''}${mk.has(i)?' mk':''}">${o.coords&&dc===0?`<span class="co r">${8-r}</span>`:''}${o.coords&&dr===7?`<span class="co f">${FL[f]}</span>`:''}${c==='.'?'':`<svg class="bnpc ${c===c.toUpperCase()?'w':'k'}" viewBox="0 0 40 40" aria-hidden="true"><use href="#bn${c.toUpperCase()}"/></svg>`}</div>`}).join('');
+  return`<div class="sq${(r+f)%2?' d':''}${lm.has(i)?(c==='.'?' lm lf':' lm lt'):''}${mk.has(i)?' mk':''}">${o.coords&&dc===0?`<span class="co r">${8-r}</span>`:''}${o.coords&&dr===7?`<span class="co f">${FL[f]}</span>`:''}${c==='.'?'':`<svg class="bnpc ${c===c.toUpperCase()?'w':'k'}" viewBox="0 0 40 40" aria-hidden="true"><use href="#bn${c.toUpperCase()}"/></svg>`}${o.bdg&&o.bdg[i]?`<i class="rb ${o.bdg[i][0]}"><svg viewBox="0 0 16 16" aria-hidden="true">${o.bdg[i][1]}</svg></i>`:''}</div>`}).join('');
  const xy=i=>{const k=idx.indexOf(i);return[(k&7)+.5,(k>>3)+.5]};
  const ar=(o.arrows||[]).map(([a,z])=>{const[x1,y1]=xy(cxSq(a)),[x2,y2]=xy(cxSq(z)),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,sx=x1+ux*.3,sy=y1+uy*.3,bx=x2-ux*.38,by=y2-uy*.38,tx=x2-ux*.1,ty=y2-uy*.1,px=-uy*.2,py=ux*.2;
   return`<line x1="${sx}" y1="${sy}" x2="${bx}" y2="${by}" stroke="var(--cf,var(--fg))" stroke-width=".16" opacity=".75"/><polygon points="${tx},${ty} ${bx+px},${by+py} ${bx-px},${by-py}" fill="var(--cf,var(--fg))" opacity=".75"/>`}).join('');
@@ -2669,7 +2670,7 @@ const LV_PGN=`[Event "Eton College Chess Club Autumn Fixture"]
 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 h5 9. Qd2 Nbd7 10. O-O-O Rc8 11. Kb1 Be7 12. Nd5 Nxd5 13. exd5 Bf5 14. Bd3 Bxd3 15. Qxd3 Bg5 16. Bf2 O-O 17. h4 Bh6 18. g4 hxg4 19. fxg4 e4 20. Qxe4 Re8 21. Qg2 Re2 22. Nd4 Rd2 23. Rxd2 Bxd2 24. g5 Ne5 25. Rd1 Ba5 26. Nf5 Qc7 27. Bd4 Nc4 28. b3 Na3+ 29. Kb2 Nb5 30. Bxg7 Bc3+ 31. Kb1 Bxg7 32. Rd3 Nc3+ 33. Kc1 Nxa2+ 34. Kd1 Nb4 35. Rd2 Bc3 36. Re2 Nxd5 37. Qf3 Qc5 38. Nh6+ Kh8 39. Nxf7+ Kg7 40. Rf2 Ne3+ 41. Kc1 Qa3+ 42. Kb1 Qa1# 0-1`;
 const LVK={post:'ARCHIVE',log:'LOG',memo:'MEMO',line:'TXT',gallery:'IMG'};
 /* ---------- Lichess: last game between two accounts (HOME.live.li={w,b}); followed live if in progress ---------- */
-const LVLI={pgn:'',raw:'',live:false,id:'',pl:null,seq:0,tm:null,ck:null,ini:null,lm:0,at:0,sw:false,n:0,gid:''};
+const LVLI={st:'',win:'',pgn:'',raw:'',live:false,id:'',pl:null,seq:0,tm:null,ck:null,ini:null,lm:0,at:0,sw:false,n:0,gid:''};
 /* seats are fixed (account 1 = bottom, account 2 = top); the piece colour follows the real game. lvX maps colour<->seat (it is its own inverse): swapped only when account 1 played Black in the loaded Lichess game */
 const lvSw=()=>!!(LVLI.pgn&&LVLI.sw),lvX=c=>lvSw()?(c==='w'?'b':'w'):c;
 const lvPgn=()=>LVLI.pgn||lvData().pgn;
@@ -2681,7 +2682,7 @@ const lvLiVs=(j,w,b)=>{try{const i=[j.players.white,j.players.black].map(p=>Stri
 function lvLiApply(){if(!$('.lv'))return;const prevN=LVLI.n||0,same=!!LVLI.id&&LVLI.gid===LVLI.id,end=!LVLI.pgn||!LVLI.live||!same||LVS.cur>=prevN;LVZ=lvGame();LVLI.n=lvLen();LVLI.gid=LVLI.id;if(end)LVS.cur=lvLen();LVS.cur=Math.min(LVS.cur,lvLen());LVS.sel=Math.max(1,LVS.cur);const H=lvHead(),a=$('#lvh3'),b=$('#lvsub');if(a)a.textContent=H.tt;if(b)b.textContent=H.ts;lvPaint()}
 async function lvLiLoad(){const li=lvData().li||{},w=String(li.w||'').trim(),b=String(li.b||'').trim(),my=++LVLI.seq;
  if(!LVLI.tm)LVLI.tm=setInterval(()=>{if($('.lv'))lvLiLoad()},10000);
- if(!w||!b){if(LVLI.pgn){LVLI.pgn='';LVLI.raw='';LVLI.ck=null;LVLI.sw=false;LVLI.pl=null;LVLI.live=false;lvLiApply()}return}
+ if(!w||!b){if(LVLI.pgn){LVLI.pgn='';LVLI.raw='';LVLI.ck=null;LVLI.sw=false;LVLI.st='';LVLI.win='';LVLI.pl=null;LVLI.live=false;lvLiApply()}return}
  let g=null;const enc=encodeURIComponent;
  try{const r=await fetch(`https://lichess.org/api/user/${enc(w)}/current-game?pgnInJson=true&clocks=true&evals=false&opening=false`,{headers:{Accept:'application/json'}});if(r.ok){const j=await r.json();if(j&&j.pgn&&lvLiVs(j,w,b))g=j}}catch(e){}
  if(!g)try{const r=await fetch(`https://lichess.org/api/games/user/${enc(w)}?vs=${enc(b)}&max=1&pgnInJson=true&clocks=true&evals=false&opening=false`,{headers:{Accept:'application/x-ndjson'}});if(r.ok){const t=(await r.text()).trim().split('\n')[0];if(t){const j=JSON.parse(t);if(j&&j.pgn)g=j}}}catch(e){}
@@ -2695,6 +2696,7 @@ async function lvLiLoad(){const li=lvData().li||{},w=String(li.w||'').trim(),b=S
  else{const a=[...String(g.pgn).matchAll(/\[%clk\s+(\d+):(\d+):(\d+(?:\.\d+)?)\]/g)].map(m=>(+m[1]*3600+ +m[2]*60+ +m[3])*1000);if(a.length)ck=a}
  LVLI.ck=ck;LVLI.ini=g.clock&&g.clock.initial!=null?g.clock.initial*1000:null;LVLI.lm=+g.lastMoveAt||0;LVLI.at=Date.now();
  LVLI.sw=idOf('black')===w.toLowerCase()&&idOf('white')!==w.toLowerCase();
+ {const ss=g.status,wn=g.winner==='white'?'w':g.winner==='black'?'b':'';LVLI.win=wn;LVLI.st=ss==='mate'?'mate':(ss==='resign'||ss==='cheat')?'resign':(ss==='outoftime'||ss==='timeout')?'time':(ss==='draw'||ss==='stalemate')?'draw':(ss==='aborted'||ss==='noStart')?'':wn?'resign':'draw'}
  LVLI.raw=g.pgn;LVLI.pgn=String(g.pgn).replace(/\{[^}]*\}/g,' ');LVLI.live=live;LVLI.id=g.id;LVLI.pl=np;lvLiApply()}
 const LVS={cur:0,sel:0,tm:null};let LVZ=null;let LV_INTRO=true; /* first arrival on the home page replays the game once */
 const LVI={total:17000,min:450,max:1400,wait:150}; /* intro speed: aim for ~17 s overall, one move takes between 0.45 s and 1.4 s; starts `wait` ms after the entrance screen is gone */
@@ -2756,7 +2758,16 @@ function lvPv(){const Z=LVZ,j=LVS.sel,el=$('#lvpv');if(!el)return;if(!j||!Z.seq[
  const tx=lk?'LOCKED':i.kind==='gallery'?(g.body||''):i.kind==='line'?lvLines(g).join(' / ').slice(0,220):plain(g.body||'').slice(0,220);
  const open=i.kind==='post'?`href="#/post/${i.id}"`:i.kind==='log'?`href="#/log/${i.id}"`:i.kind==='line'?'href="#/lines"':i.kind==='memo'?`href="javascript:void 0" data-mv="${i.id}"`:`href="javascript:void 0" data-gi="${i.id}"`;
  el.innerHTML=`<div class="hd"><span>No. ${Z.base+j} · ${lvLbl(j)}${esc(Z.G.M[j-1]||'')} · ${date(i.created_at)}</span><span class="ck"></span></div><h4>${lvTitle(i)}</h4>${tx?`<p>${esc(tx)}</p>`:''}<div class="ft"><span>${LVK[i.kind]}</span><a ${open}>OPEN →</a></div>`}
-function lvPaint(){const Z=LVZ;$('#lvbd').innerHTML=`<div class="cx lvbx">${cxBoard(Z.G.P[Math.min(LVS.cur,Z.G.P.length-1)].b,{coords:true,flip:lvSw(),last:cxLast(Z.G,Math.min(LVS.cur,Z.G.M.length))})}</div>`;
+const LVBI={mate:'<path d="M6 2.5L5 13.5M11 2.5L10 13.5M3 6h11M2.5 10h11"/>',draw:'<path d="M3.5 6h9M3.5 10h9"/>',time:'<circle cx="8" cy="8" r="5.6"/><path d="M8 4.8V8l2.2 1.4"/>',resign:'<path d="M4.5 14V2.5M4.5 3h7.5l-2 3 2 3H4.5"/>'};
+/* result badges (like Lichess): only on the last position of a finished game; loser's king, or both kings for a draw */
+function lvBdg(){const Z=LVZ,N=lvLen();if(!Z||!N||LVS.cur<N)return null;let kind='',win='';
+ if(LVLI.pgn){if(LVLI.live)return null;kind=LVLI.st;win=LVLI.win}
+ else{if(N<Z.n)return null;const r=Z.o.result;if(r==='1/2-1/2')kind='draw';else if(r==='1-0'||r==='0-1'){win=r==='1-0'?'w':'b';kind=/#$/.test(Z.G.M[N-1]||'')?'mate':'resign'}}
+ if(!kind)return null;const b=Z.G.P[Math.min(N,Z.G.P.length-1)].b,kw=b.indexOf('K'),kb=b.indexOf('k'),o={};
+ if(kind==='draw'){if(kw>=0)o[kw]=['dr',LVBI.draw];if(kb>=0)o[kb]=['dr',LVBI.draw]}
+ else if(win){const i=win==='w'?kb:kw;if(i>=0)o[i]=['',LVBI[kind]||LVBI.resign]}
+ return o}
+function lvPaint(){const Z=LVZ;$('#lvbd').innerHTML=`<div class="cx lvbx">${cxBoard(Z.G.P[Math.min(LVS.cur,Z.G.P.length-1)].b,{coords:true,flip:lvSw(),bdg:lvBdg(),last:cxLast(Z.G,Math.min(LVS.cur,Z.G.M.length))})}</div>`;
  $('#lvpb').innerHTML=lvBar('b');$('#lvpw').innerHTML=lvBar('w');{const lit=LVS.cur>0?lvX(LVS.cur%2?'w':'b'):'',ct=lvX('b'),cb=lvX('w');$('#lvpb').classList.toggle('turn',lit==='b');$('#lvpw').classList.toggle('turn',lit==='w');$('#lvpb').classList.toggle('lvbk',ct==='b');$('#lvpb').classList.toggle('lvwh',ct==='w');$('#lvpw').classList.toggle('lvbk',cb==='b');$('#lvpw').classList.toggle('lvwh',cb==='w')}
  $('#lvpr i').style.width=(lvLen()?LVS.cur/lvLen()*100:0)+'%';$('#lvpg').textContent=`${LVS.cur} / ${lvLen()}`;lvMoves();lvPv();lvClock()}
 function lvGo(n){LVS.cur=Math.max(0,Math.min(lvLen(),n));LVS.sel=Math.max(1,LVS.cur);lvPaint()}
@@ -2882,7 +2893,7 @@ function jkLyr(){const T=jkTracks(),tr=T[JK.cur],box=$('#jklyr'),bt=$('#jkly'),p
  if(!JK.lyl.length||!JK.lyl.some(x=>x.s>=0))return;let n=-1;JK.lyl.forEach((x,k)=>{if(x.s>=0&&x.s<=JK.t+.2)n=k});if(n===JK.lyi)return;JK.lyi=n;
  const li=box.querySelectorAll('li');li.forEach((x,k)=>x.classList.toggle('c',k===n));const k=Math.max(0,n);
  /* follow the song, unless the visitor scrolled the lyrics in the last 4 seconds */
- if(li[k]&&Date.now()-(JK.lyu||0)>4000)box.scrollTo({top:li[k].offsetTop-li[k].offsetHeight*1.15,behavior:'smooth'})}
+ if(li[k]&&Date.now()-(JK.lyu||0)>4000)box.scrollTo({top:(li[k-1]||li[k]).offsetTop,behavior:'smooth'})}
 function jkBar(){const pc=(JK.d?Math.min(100,JK.t/JK.d*100):0)+'%';document.querySelectorAll('#jkbar,#jkmbar').forEach(b=>b.style.setProperty('--p',pc));if($('#jklyr'))jkLyr();const mf=$('#jkmf');if(mf){mf.style.width=pc;$('#jkmtc').textContent=jkFmt(JK.t);$('#jkmtd').textContent=jkFmt(JK.d)}const f=$('#jkfill');if(!f)return;f.style.width=(JK.d?Math.min(100,JK.t/JK.d*100):0)+'%';$('#jktc').textContent=jkFmt(JK.t);$('#jktd').textContent=jkFmt(JK.d)}
 function jkPaint(){const v=$('#jkv');if(!v)return jkMini();v.classList.toggle('playing',JK.on);const cd=$('#jkcd');if(cd)cd.classList.toggle('go',JK.on);
  const pp=$('#jkpp');if(pp)pp.innerHTML=JK.on?JKI.pause:JKI.play;const vv=JK.mute?0:JKV,vo=$('#jkvo');if(vo)vo.style.setProperty('--v',vv+'%');const mu=$('#jkmu');if(mu)mu.innerHTML=vv==0?JKI.off:vv<50?JKI.low:JKI.vol;
