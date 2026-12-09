@@ -308,6 +308,8 @@ input,select,textarea{padding:6px 9px}
 .bncp span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12px var(--sans)}
 .bncp span:last-child{grid-column:2;grid-row:1/span 2;font:700 10px var(--sans);letter-spacing:.1em;border:1px solid var(--fg);padding:2px 9px}
 .bncp.ok span:last-child{background:var(--fg);color:var(--bg)}
+.bncp .bnsub{grid-column:1;grid-row:3;margin-top:1px;font:500 11px/1.35 var(--sans);color:var(--mut);opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bncp.hs span:last-child{grid-row:1/span 3}
 .bnl{margin-top:28px}
 .bnr{display:grid;grid-template-columns:26px 26px minmax(0,1fr);padding:6px 0;border-top:1px solid var(--line);font:500 12px var(--sans);text-decoration:none;color:var(--fg)}
 .bnr i{font-style:normal;color:var(--mut)}.bnr b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2272,7 +2274,7 @@ const puny=l=>{if(!/^xn--/i.test(l))return l;try{const s=l.slice(4).toLowerCase(
   bias=adapt(i-oi,o.length+1,oi===0);n+=Math.floor(i/(o.length+1));i%=o.length+1;o.splice(i++,0,n)}
  return String.fromCodePoint(...o)}catch(e){return l}};
 const banDom=h=>{try{return new URL(h).hostname.replace(/^www\./,'').split('.').map(puny).join('.')}catch(e){return''}},banName=x=>(x.name||'').trim()||banDom(x.href||'');
-function banMine(){const m=banData().mine;return{title:m.title||document.title||location.hostname,src:m.src||'',url:m.url||location.origin+location.pathname}}
+function banMine(){const m=banData().mine;return{title:m.title||document.title||location.hostname,src:m.src||'',url:m.url||location.origin+location.pathname,sub:m.sub||''}}
 const BNVAL={p:1,n:3,b:3,r:5,q:9},BNEVAL=null; /* BNEVAL = optional engine eval per ply in centipawns (white +), length = plies+1 */
 function evCalc(fl,ply){const T=bnPlies().length;
  if(ply===T)return{pc:100,txt:'1\u20130',wl:true,title:'RESULT 1\u20130'};
@@ -2292,9 +2294,9 @@ function bnPos(){if(BNPS)return BNPS;let st=puzParseFen('rnbqkbnr/pppppppp/8/8/8
 function bannerPage(){FS=false;closeReader();document.body.classList.remove('pgd');
  const D=banData(),S=D.slots,ed=admin&&EM,m=banMine(),fl=BNB.filter(p=>S[p.sq]&&S[p.sq].src),touch=matchMedia('(hover:none)').matches;
  const cell=p=>{const kg=isK(p.sq),s=kg?null:S[p.sq],f=s&&s.src;return`<button type="button" class="bnp ${p.c===p.c.toUpperCase()?'w':'k'}${p.y===7?' rb':''}${kg?' kg':''}${kg&&kingHas(p.sq)?' kp':''}${f?' f':''}${ed&&BSEL===p.sq?' a':''}" style="grid-area:${p.y+1}/${p.x+1}" data-sq="${p.sq}" aria-label="${p.sq}${f?' · '+esc(banName(s)):''}">${'<svg class="bnpc" viewBox="0 0 40 40" aria-hidden="true"><use href="#bn'+p.c.toUpperCase()+'"/></svg>'}</button>`};
- const cp=(k,v)=>`<button type="button" class="bncp" data-cp="${esc(v)}"><span>${k}</span><span>${esc(v)||'—'}</span><span>COPY</span></button>`;
- const mineM=`<div class="bnmb"><div class="bmx" id="bnmb">${m.src?`<img class="bmimg" src="${esc(m.src)}" alt="${esc(m.title)}" draggable="false">`:'<div class="ph">NO BANNER</div>'}<button type="button" class="bmh" aria-expanded="false"><span>@e4e5</span><i class="bmc"></i></button><div class="bmd"><div class="bmi"><div class="bmb">${cp('TITLE',m.title)}${cp('IMAGE',m.src)}${cp('LINK',m.url)}</div></div></div></div></div>`;
- const mine=`<div class="bnmy">${ed?'<div class="bnk" style="justify-content:flex-end"><button type="button" class="btn" id="bme">EDIT</button></div>':''}${m.src?`<img src="${esc(m.src)}" alt="${esc(m.title)}">`:'<div class="ph" style="margin-bottom:8px">NO BANNER</div>'}${cp('TITLE',m.title)}${cp('IMAGE',m.src)}${cp('LINK',m.url)}</div>`;
+ const cp=(k,v,sub)=>`<button type="button" class="bncp${sub?' hs':''}" data-cp="${esc(v)}"><span>${k}</span><span>${esc(v)||'—'}</span>${sub?`<span class="bnsub">${esc(sub)}</span>`:''}<span>COPY</span></button>`;
+ const mineM=`<div class="bnmb"><div class="bmx" id="bnmb">${m.src?`<img class="bmimg" src="${esc(m.src)}" alt="${esc(m.title)}" draggable="false">`:'<div class="ph">NO BANNER</div>'}<button type="button" class="bmh" aria-expanded="false"><span>@e4e5</span><i class="bmc"></i></button><div class="bmd"><div class="bmi"><div class="bmb">${cp('TITLE',m.title,m.sub)}${cp('IMAGE',m.src)}${cp('LINK',m.url)}</div></div></div></div></div>`;
+ const mine=`<div class="bnmy">${ed?'<div class="bnk" style="justify-content:flex-end"><button type="button" class="btn" id="bme">EDIT</button></div>':''}${m.src?`<img src="${esc(m.src)}" alt="${esc(m.title)}">`:'<div class="ph" style="margin-bottom:8px">NO BANNER</div>'}${cp('TITLE',m.title,m.sub)}${cp('IMAGE',m.src)}${cp('LINK',m.url)}</div>`;
  let rest='';
  if(!ed)rest=`<div class="bnl">${banSorted(fl).map((p,i)=>{const s=S[p.sq],h=s.href||'';return`<div class="bnr ${p.c===p.c.toUpperCase()?'w':'k'}" data-sq="${p.sq}"><i>${p.sq}</i><span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#bn${p.c.toUpperCase()}"/></svg></span><a href="${/^(https?:|#)/.test(h)?esc(h):'#'}" target="_blank" rel="noopener"><b>${esc(banName(s)||'—')}</b></a></div>`}).join('')}</div>`;
  else if(BSEL&&isK(BSEL)){const kk=kKey(BSEL),k=D.kings[kk]||{};rest=`<div class="bnf"><div class="bnk">KING PROFILE · ${kk==='w'?'WHITE':'BLACK'} · ${BSEL.toUpperCase()}</div><label>① PHOTO · SQUARE</label><div class="r"><input id="kps" placeholder="Image URL" value="${esc(k.src||'')}"><button type="button" class="btn" id="kpu">UPLOAD</button><input type="file" id="kpf" accept="image/*" hidden></div><label>② NAME</label><input id="kpn" value="${esc(k.name||'')}"><label>③ TITLE</label><input id="kpt" placeholder="GM" value="${esc(k.title||'')}"><label>④ FIDE RATING</label><input id="kpe" inputmode="numeric" placeholder="2745" value="${esc(k.elo||'')}"><div class="r sv"><button type="button" class="btn pri" id="kpv" style="flex:1">SAVE</button><button type="button" class="btn" id="kpr">CLEAR</button></div><p id="st" class="st"></p></div>`}
@@ -2367,10 +2369,10 @@ function bannerPage(){FS=false;closeReader();document.body.classList.remove('pgd
   $('#bsv').onclick=async()=>{let src=$('#bfs').value.trim();msg('Saving…');try{if(f.files[0])src=await upload(f.files[0])}catch(x){return msg('Failed: '+x.message)}
    if(!src)return msg('Image is required');S[BSEL]={src,href:$('#bfh').value.trim(),name:$('#bfn').value.trim()};await saveHome();bannerPage()};
   $('#brm').onclick=async()=>{delete S[BSEL];await saveHome();bannerPage()}}}
-function banMineForm(){const m=banMine();openM(`<h3>MY BANNER</h3><label>Site title</label><input id="bmt" value="${esc(m.title)}"><label>Banner image URL</label><input id="bms" value="${esc(m.src)}"><button type="button" class="btn" id="bmu" style="margin-top:6px">or upload image</button><input type="file" id="bmf" accept="image/*" hidden><label>Site link</label><input id="bmh" value="${esc(m.url)}"><p id="st" class="st"></p><div class="acts"><button type="button" class="btn" data-x>CANCEL</button><button type="button" class="btn pri" id="bmv">SAVE</button></div>`);
+function banMineForm(){const m=banMine();openM(`<h3>MY BANNER</h3><label>Site title</label><input id="bmt" value="${esc(m.title)}"><label>Subtitle</label><input id="bmsub" value="${esc(m.sub)}"><label>Banner image URL</label><input id="bms" value="${esc(m.src)}"><button type="button" class="btn" id="bmu" style="margin-top:6px">or upload image</button><input type="file" id="bmf" accept="image/*" hidden><label>Site link</label><input id="bmh" value="${esc(m.url)}"><p id="st" class="st"></p><div class="acts"><button type="button" class="btn" data-x>CANCEL</button><button type="button" class="btn pri" id="bmv">SAVE</button></div>`);
  const f=$('#bmf');$('#bmu').onclick=()=>f.click();f.onchange=()=>{$('#bmu').textContent=f.files[0]?f.files[0].name:'or upload image'};
  $('#bmv').onclick=async()=>{let src=$('#bms').value.trim();msg('Saving…');try{if(f.files[0])src=await upload(f.files[0])}catch(x){return msg('Failed: '+x.message)}
-  banData().mine={title:$('#bmt').value.trim(),src,url:$('#bmh').value.trim()};await saveHome();closeM();bannerPage()}}
+  banData().mine={title:$('#bmt').value.trim(),sub:$('#bmsub').value.trim(),src,url:$('#bmh').value.trim()};await saveHome();closeM();bannerPage()}}
 /* free layout: every block has a width (s = columns out of 12) and a place in the order; optional fixed height h (px) */
 /* first-fit / collision-free placement. prio block keeps its own x,y; others are pushed down. */
 /* ov = {id,w?,h?} -> that block is placed first and keeps its position (used while editing) */
