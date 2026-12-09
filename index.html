@@ -1139,6 +1139,7 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
 .ggr .gi{position:absolute;top:0;left:0;width:var(--gw,33%);margin:0;overflow:hidden;break-inside:auto;transition:transform .3s ease}
 .ggr:not(.gon) .gi{visibility:hidden}
 .ggr .gi img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,3/4);object-fit:cover;border:0}
+
 .ggr .gi .cp{position:absolute;left:0;right:0;bottom:0;padding:5px 9px;background:var(--bg);color:var(--fg);font-size:11.5px;opacity:0;transition:opacity .2s}
 .ggr .gi:hover .cp{opacity:1}
 @media(hover:none){.ggr .gi .cp{opacity:1}}
@@ -1395,12 +1396,12 @@ html.mlock,html.mlock body{overflow:hidden}
 .dl .n i{display:block;flex:none;width:.52em;height:.52em;border:1px solid currentColor;background:#fff}
 .dl .n i.b{background:#111}
 .dl .t{min-width:0}
-/* spoken lines ("..." paragraphs and name | line blocks) sit close together, whichever form follows */
+/* spoken lines ("..." paragraphs and name | line blocks): tight together (.25em), .85em from narration; archive, log, memos, preview */
 .dl:has(+.dl),.dl:has(+p.qd){margin-bottom:0}.dl+.dl,.dl+p.qd{margin-top:.25em}
-:is(.pg,.e5b) p.qd:has(+p.qd),:is(.pg,.e5b) p.qd:has(+.dl){margin-bottom:.25em}
-:is(.pg,.e5b) p.qd+.dl{margin-top:.25em}
+:is(.pg,.e5b,.mm .md,.mfull.md,.msh .mt.md,.xr .md,#evw) p.qd:has(+p.qd),:is(.pg,.e5b,.mm .md,.mfull.md,.msh .mt.md,.xr .md,#evw) p.qd:has(+.dl){margin-bottom:.25em}
+:is(.pg,.e5b,.mm .md,.mfull.md,.msh .mt.md,.xr .md,#evw) p.qd+.dl{margin-top:.25em}
 #lga .e5b p.qd:has(+p.qd),#lga .e5b p.qd:has(+.dl){margin-bottom:.25em}
-:is(.pg,.e5b) p:not(.qd):not(.gap):has(+p.qd),:is(.pg,.e5b) p.qd:has(+p:not(.qd):not(.gap)),:is(.pg,.e5b) p:not(.qd):not(.gap):has(+.dl){margin-bottom:.85em}
+:is(.pg,.e5b,.mm .md,.mfull.md,.msh .mt.md,.xr .md,#evw) p:not(.qd):not(.gap):has(+p.qd),:is(.pg,.e5b,.mm .md,.mfull.md,.msh .mt.md,.xr .md,#evw) p.qd:has(+p:not(.qd):not(.gap)),:is(.pg,.e5b,.mm .md,.mfull.md,.msh .mt.md,.xr .md,#evw) p:not(.qd):not(.gap):has(+.dl){margin-bottom:.85em}
 #lga .e5b p:not(.qd):not(.gap):has(+p.qd),#lga .e5b p.qd:has(+p:not(.qd):not(.gap)),#lga .e5b p:not(.qd):not(.gap):has(+.dl){margin-bottom:.85em}
 .dl{margin-top:.85em;margin-bottom:.85em}
 /* a blank line (an empty paragraph) is a small scene gap, and the paragraph after it starts flush */
