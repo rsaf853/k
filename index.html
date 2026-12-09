@@ -686,7 +686,7 @@ body.sitelk header nav,body.sitelk .side,body.sitelk #jkmini{visibility:hidden}
 .jkpl{display:none;padding-top:6px}
 .jk.open .jkpl{display:block;animation:jkin .4s .25s both}
 @keyframes jkin{from{opacity:0;transform:translateY(-6px)}}
-.jkttl{font:800 17px/1.25 var(--sans);letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jkttl{font:800 18px/1.25 var(--sans);letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jkpg{display:flex;align-items:center;gap:8px;margin-top:10px}
 .jkbar{flex:1;height:16px;position:relative;cursor:var(--curp)}.jkbar::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}.jkbar i{position:absolute;left:0;top:7px;height:2px;width:0;background:var(--fg)}
 .jktm{font:600 10px var(--sans);color:var(--mut);font-variant-numeric:tabular-nums;min-width:34px}.jktm.r{text-align:right}
@@ -711,7 +711,7 @@ body.sitelk header nav,body.sitelk .side,body.sitelk #jkmini{visibility:hidden}
 @keyframes jkeq{from{height:25%}to{height:100%}}
 /* home player (T2a): title with the controls at the right edge, progress, album name over a flowing track list, L1 lyrics */
 .jkrow{display:flex;align-items:center;gap:12px}
-.jkrow .jkhd2{flex:1;min-width:0}.jkrow .jkttl{font-size:17px;letter-spacing:-.06em}
+.jkrow .jkhd2{flex:1;min-width:0}.jkrow .jkttl{font-size:18px;letter-spacing:-.06em}
 .jksub{margin-top:2px;font:500 11px/1.3 var(--sans);letter-spacing:-.02em;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jksub i{font-style:normal;margin:0 .45em;opacity:.5}.jksub #jkal{opacity:.6}.jksub span:empty+i,.jksub i:has(+span:empty){display:none}
 .jkrow .jkly{margin-right:-6px}
 @media(min-width:721px){.jk.open .jkrack{--jh:205px}}
@@ -733,7 +733,7 @@ body.sitelk header nav,body.sitelk .side,body.sitelk #jkmini{visibility:hidden}
 .jkfl button:hover{color:var(--fg);opacity:1}
 .jkfl button.cur{color:var(--fg);opacity:1;font-weight:800}
 .jkfl i{font-style:normal;color:var(--line);margin:0 6px}
-.jklyr{position:relative;height:190px;overflow-y:auto;overscroll-behavior:contain;margin-top:4px;-webkit-mask:linear-gradient(transparent,#000 12% 70%,transparent);mask:linear-gradient(transparent,#000 12% 70%,transparent)}
+.jklyr{position:relative;height:204px;overflow-y:auto;overscroll-behavior:contain;margin-top:4px;-webkit-mask:linear-gradient(transparent,#000 12% 70%,transparent);mask:linear-gradient(transparent,#000 12% 70%,transparent)}
 .jklyr ol{margin:0;padding:38px 0 150px;list-style:none}
 .jklyr li{font:800 19px/1.3 var(--sans);letter-spacing:-.04em;color:var(--mut);opacity:.35;padding:5px 0;transition:opacity .4s,color .4s}
 .jklyr li.c{opacity:1;color:var(--fg)}
@@ -2669,26 +2669,33 @@ const LV_PGN=`[Event "Eton College Chess Club Autumn Fixture"]
 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 h5 9. Qd2 Nbd7 10. O-O-O Rc8 11. Kb1 Be7 12. Nd5 Nxd5 13. exd5 Bf5 14. Bd3 Bxd3 15. Qxd3 Bg5 16. Bf2 O-O 17. h4 Bh6 18. g4 hxg4 19. fxg4 e4 20. Qxe4 Re8 21. Qg2 Re2 22. Nd4 Rd2 23. Rxd2 Bxd2 24. g5 Ne5 25. Rd1 Ba5 26. Nf5 Qc7 27. Bd4 Nc4 28. b3 Na3+ 29. Kb2 Nb5 30. Bxg7 Bc3+ 31. Kb1 Bxg7 32. Rd3 Nc3+ 33. Kc1 Nxa2+ 34. Kd1 Nb4 35. Rd2 Bc3 36. Re2 Nxd5 37. Qf3 Qc5 38. Nh6+ Kh8 39. Nxf7+ Kg7 40. Rf2 Ne3+ 41. Kc1 Qa3+ 42. Kb1 Qa1# 0-1`;
 const LVK={post:'ARCHIVE',log:'LOG',memo:'MEMO',line:'TXT',gallery:'IMG'};
 /* ---------- Lichess: last game between two accounts (HOME.live.li={w,b}); followed live if in progress ---------- */
-const LVLI={pgn:'',live:false,id:'',pl:null,seq:0,tm:null};
+const LVLI={pgn:'',raw:'',live:false,id:'',pl:null,seq:0,tm:null,ck:null,ini:null,lm:0,at:0,sw:false,n:0,gid:''};
+/* seats are fixed (account 1 = bottom, account 2 = top); the piece colour follows the real game. lvX maps colour<->seat (it is its own inverse): swapped only when account 1 played Black in the loaded Lichess game */
+const lvSw=()=>!!(LVLI.pgn&&LVLI.sw),lvX=c=>lvSw()?(c==='w'?'b':'w'):c;
 const lvPgn=()=>LVLI.pgn||lvData().pgn;
 const lvLen=()=>LVLI.pgn&&LVZ?LVZ.G.M.length:(LVZ?LVZ.seq.length:0);
 const lvPl=s=>lvData().players[s]||{};
-function lvHead(){const o=LVZ.o,vp=String(o.h.Variation||'').split(/\s*,\s*/).filter(Boolean),op=[o.h.Opening,vp[0]].filter(Boolean).join(' ');let tt=o.h.Event||o.h.Site||op||'Game',ts=o.h.Site&&o.h.Site!==tt?o.h.Site:'';
- if(LVLI.pgn){const R=o.h.Result&&o.h.Result!=='*'?o.h.Result:'';ts=(LVLI.live?'\u25CF LIVE':'Last game'+(R?' \u00B7 '+R:''))+' \u00B7 lichess.org/'+LVLI.id}
+function lvHead(){const o=LVLI.pgn?cxSpec(lvData().pgn):LVZ.o,vp=String(o.h.Variation||'').split(/\s*,\s*/).filter(Boolean),op=[o.h.Opening,vp[0]].filter(Boolean).join(' ');let tt=o.h.Event||o.h.Site||op||'Game',ts=o.h.Site&&o.h.Site!==tt?o.h.Site:'';
  return{tt,ts}}
 const lvLiVs=(j,w,b)=>{try{const i=[j.players.white,j.players.black].map(p=>String(((p||{}).user||{}).id||((p||{}).user||{}).name||'').toLowerCase());return i.includes(w.toLowerCase())&&i.includes(b.toLowerCase())}catch(e){return false}};
-function lvLiApply(){if(!$('.lv'))return;const was=LVZ?lvLen():0,end=!LVZ||LVS.cur>=was;LVZ=lvGame();if(end)LVS.cur=lvLen();LVS.cur=Math.min(LVS.cur,lvLen());LVS.sel=Math.max(1,LVS.cur);const H=lvHead(),a=$('#lvh3'),b=$('#lvsub');if(a)a.textContent=H.tt;if(b)b.textContent=H.ts;lvPaint()}
+function lvLiApply(){if(!$('.lv'))return;const prevN=LVLI.n||0,same=!!LVLI.id&&LVLI.gid===LVLI.id,end=!LVLI.pgn||!LVLI.live||!same||LVS.cur>=prevN;LVZ=lvGame();LVLI.n=lvLen();LVLI.gid=LVLI.id;if(end)LVS.cur=lvLen();LVS.cur=Math.min(LVS.cur,lvLen());LVS.sel=Math.max(1,LVS.cur);const H=lvHead(),a=$('#lvh3'),b=$('#lvsub');if(a)a.textContent=H.tt;if(b)b.textContent=H.ts;lvPaint()}
 async function lvLiLoad(){const li=lvData().li||{},w=String(li.w||'').trim(),b=String(li.b||'').trim(),my=++LVLI.seq;
  if(!LVLI.tm)LVLI.tm=setInterval(()=>{if($('.lv'))lvLiLoad()},10000);
- if(!w||!b){if(LVLI.pgn){LVLI.pgn='';LVLI.pl=null;LVLI.live=false;lvLiApply()}return}
+ if(!w||!b){if(LVLI.pgn){LVLI.pgn='';LVLI.raw='';LVLI.ck=null;LVLI.sw=false;LVLI.pl=null;LVLI.live=false;lvLiApply()}return}
  let g=null;const enc=encodeURIComponent;
- try{const r=await fetch(`https://lichess.org/api/user/${enc(w)}/current-game?pgnInJson=true&clocks=false&evals=false&opening=false`,{headers:{Accept:'application/json'}});if(r.ok){const j=await r.json();if(j&&j.pgn&&lvLiVs(j,w,b))g=j}}catch(e){}
- if(!g)try{const r=await fetch(`https://lichess.org/api/games/user/${enc(w)}?vs=${enc(b)}&max=1&pgnInJson=true&clocks=false&evals=false&opening=false`,{headers:{Accept:'application/x-ndjson'}});if(r.ok){const t=(await r.text()).trim().split('\n')[0];if(t){const j=JSON.parse(t);if(j&&j.pgn)g=j}}}catch(e){}
+ try{const r=await fetch(`https://lichess.org/api/user/${enc(w)}/current-game?pgnInJson=true&clocks=true&evals=false&opening=false`,{headers:{Accept:'application/json'}});if(r.ok){const j=await r.json();if(j&&j.pgn&&lvLiVs(j,w,b))g=j}}catch(e){}
+ if(!g)try{const r=await fetch(`https://lichess.org/api/games/user/${enc(w)}?vs=${enc(b)}&max=1&pgnInJson=true&clocks=true&evals=false&opening=false`,{headers:{Accept:'application/x-ndjson'}});if(r.ok){const t=(await r.text()).trim().split('\n')[0];if(t){const j=JSON.parse(t);if(j&&j.pgn)g=j}}}catch(e){}
  if(my!==LVLI.seq||!g)return;
  const pl=c=>{const p=(g.players||{})[c]||{},u=p.user||{};return{name:u.name||'Anonymous',elo:p.rating?String(p.rating):'',title:u.title||''}};
  const live=g.status==='started'||g.status==='created',np={w:pl('white'),b:pl('black')};
- if(g.pgn===LVLI.pgn&&live===LVLI.live)return;
- LVLI.pgn=g.pgn;LVLI.live=live;LVLI.id=g.id;LVLI.pl=np;lvLiApply()}
+ if(g.pgn===LVLI.raw&&live===LVLI.live)return;
+ const idOf=c=>{const u=((g.players||{})[c]||{}).user||{};return String(u.id||u.name||'').toLowerCase()};
+ /* remaining time after each ply, in ms: the JSON `clocks` field (centiseconds) or the [%clk] comments */
+ let ck=null;if(Array.isArray(g.clocks)&&g.clocks.length)ck=g.clocks.map(x=>x*10);
+ else{const a=[...String(g.pgn).matchAll(/\[%clk\s+(\d+):(\d+):(\d+(?:\.\d+)?)\]/g)].map(m=>(+m[1]*3600+ +m[2]*60+ +m[3])*1000);if(a.length)ck=a}
+ LVLI.ck=ck;LVLI.ini=g.clock&&g.clock.initial!=null?g.clock.initial*1000:null;LVLI.lm=+g.lastMoveAt||0;LVLI.at=Date.now();
+ LVLI.sw=idOf('black')===w.toLowerCase()&&idOf('white')!==w.toLowerCase();
+ LVLI.raw=g.pgn;LVLI.pgn=String(g.pgn).replace(/\{[^}]*\}/g,' ');LVLI.live=live;LVLI.id=g.id;LVLI.pl=np;lvLiApply()}
 const LVS={cur:0,sel:0,tm:null};let LVZ=null;let LV_INTRO=true; /* first arrival on the home page replays the game once */
 const LVI={total:17000,min:450,max:1400,wait:150}; /* intro speed: aim for ~17 s overall, one move takes between 0.45 s and 1.4 s; starts `wait` ms after the entrance screen is gone */
 const lvDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
@@ -2700,14 +2707,19 @@ const lvSideOfTag=i=>{const T=(i.tags||[]).map(t=>String(t).replace(/^#/,'').toL
 const lvSideOfPrefix=line=>{const m=/^\s*([^:：]{1,24})\s*[:：]\s*(.+)$/.exec(line);if(!m)return null;const k=m[1].trim().toLowerCase();return lvKeys('w').includes(k)?['w',m[2]]:lvKeys('b').includes(k)?['b',m[2]]:null};
 function lvGame(){const L=lvData(),o=cxSpec(lvPgn()),Gm=cxPlay(o),n=Math.max(1,Gm.M.length);
  const pend=ITEMS.filter(i=>i.kind==='post'||i.kind==='log'||(i.kind==='memo'&&lvSideOfTag(i))).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)).map(i=>({i,s:lvSideOfTag(i)})),seq=[];
- while(pend.length){const want=seq.length%2?'b':'w';let k=pend.findIndex(x=>!x.s||x.s===want);if(k<0)k=0;seq.push(pend.splice(k,1)[0].i)}
+ while(pend.length){const want=lvX(seq.length%2?'b':'w');let k=pend.findIndex(x=>!x.s||x.s===want);if(k<0)k=0;seq.push(pend.splice(k,1)[0].i)}
  const game=Math.max(1,Math.ceil(seq.length/n)),chunk=seq.slice((game-1)*n,game*n);return{o,G:Gm,n,seq:chunk,game,base:(game-1)*n}}
 
 const lvLbl=j=>j%2?((j+1)/2)+'.':(j/2)+'…';
 const lvAgo=t=>{if(!t)return'—';let x=Math.max(0,Math.floor((Date.now()-t)/1000));const d=Math.floor(x/86400);x%=86400;const h=p2(Math.floor(x/3600)),m=p2(Math.floor(x%3600/60)),sc=p2(x%60);return d?`${d}d ${h}:${m}`:`${h}:${m}:${sc}`};
-const lvLast=s=>{const Z=LVZ;if(!Z)return 0;for(let j=Z.seq.length;j>=1;j--)if((j%2?'w':'b')===s)return+new Date(Z.seq[j-1].created_at);return 0};
-function lvClock(){document.querySelectorAll('.lvclk').forEach(e=>e.textContent=lvAgo(lvLast(e.dataset.side)))}
-setInterval(lvClock,1000);
+const lvLast=s=>{const Z=LVZ;if(!Z)return 0;for(let j=Z.seq.length;j>=1;j--)if(lvX(j%2?'w':'b')===s)return+new Date(Z.seq[j-1].created_at);return 0};
+const lvFmt=(ms,tn)=>{ms=Math.max(0,ms);const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),sc=t%60;return h?`${h}:${p2(m)}:${p2(sc)}`:tn&&t<10?`${p2(m)}:${p2(sc)}.${Math.floor(ms%1000/100)}`:`${p2(m)}:${p2(sc)}`};
+function lvClkAt(c,p){const K=LVLI.ck;if(!K)return null;for(let j=Math.min(p,K.length);j>=1;j--)if((j%2?'w':'b')===c)return K[j-1];return LVLI.ini!=null?LVLI.ini:(K[c==='w'?0:1]!=null?K[c==='w'?0:1]:null)}
+/* Lichess game with clock data: live = ticking clock of the side to move; otherwise the time left at the position on screen. No clock data -> the old "time since last post" */
+function lvClock(){document.querySelectorAll('.lvclk').forEach(e=>{const sd=e.dataset.side;let t=null;
+ if(LVLI.pgn&&LVLI.ck&&LVZ){const c=lvX(sd),N=lvLen(),p=Math.min(LVS.cur,N);let v=lvClkAt(c,p);if(v!=null){const run=LVLI.live&&p===N&&N>=2&&(p%2?'b':'w')===c;if(run)v-=Date.now()-(LVLI.lm||LVLI.at);t=lvFmt(v,run)}}
+ e.textContent=t!=null?t:lvAgo(lvLast(sd))})}
+setInterval(lvClock,250);
 const SMC=new Map();
 function smUrl(u,px){const k=u+'|'+px;if(SMC.has(k))return SMC.get(k);
  const pr=new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.decoding='async';
@@ -2737,15 +2749,15 @@ const lvLines=g=>String(g.body||'').split(/\n+/).map(x=>x.trim()).filter(Boolean
 const lvTitle=i=>{const g=G(i);if(i.kind==='line'&&!locked(g)){const t=lvLines(g)[0]||'';return esc(t.length>40?t.slice(0,40)+'…':t)}return`${vb(i)}${esc(itName(g,40)||LVK[i.kind])}`};
 function lvMoves(){const Z=LVZ,N=lvLen(),c=j=>j>N?'<span></span>':`<div class="lvm${j===LVS.sel?' on':''}${j>LVS.cur?' fut':''}" data-j="${j}"><span class="san">${esc(Z.G.M[j-1]||'')}</span><b>${Z.seq[j-1]?lvTitle(Z.seq[j-1]):''}</b></div>`;let h='';
  const P=lvData().players,hn=s=>esc(String((P[s]||{}).en||(P[s]||{}).name||(s==='w'?'WHITE':'BLACK')).toUpperCase());
- h=`<div class="lvmh"><span>#</span><span>${hn('w')}</span><span>${hn('b')}</span></div>`;
+ h=`<div class="lvmh"><span>#</span><span>${hn(lvX('w'))}</span><span>${hn(lvX('b'))}</span></div>`;
  for(let k=1;k<=N;k+=2)h+=`<div class="lvr2"><span class="n">${(k+1)/2}.</span>${c(k)}${c(k+1)}</div>`;
  const m=$('#lvmv');m.innerHTML=N?h:'<p class="empty">No moves yet.</p>';const on=m.querySelector('.lvm.on');if(on)m.scrollTop=Math.max(0,on.offsetTop-m.clientHeight/2)}
-function lvPv(){const Z=LVZ,j=LVS.sel,el=$('#lvpv');if(!el)return;if(!j||!Z.seq[j-1]){el.innerHTML='';return}const i=Z.seq[j-1],g=G(i),lk=locked(g),pl=lvData().players[j%2?'w':'b']||{};
+function lvPv(){const Z=LVZ,j=LVS.sel,el=$('#lvpv');if(!el)return;if(!j||!Z.seq[j-1]){el.innerHTML='';return}const i=Z.seq[j-1],g=G(i),lk=locked(g),pl=lvData().players[lvX(j%2?'w':'b')]||{};
  const tx=lk?'LOCKED':i.kind==='gallery'?(g.body||''):i.kind==='line'?lvLines(g).join(' / ').slice(0,220):plain(g.body||'').slice(0,220);
  const open=i.kind==='post'?`href="#/post/${i.id}"`:i.kind==='log'?`href="#/log/${i.id}"`:i.kind==='line'?'href="#/lines"':i.kind==='memo'?`href="javascript:void 0" data-mv="${i.id}"`:`href="javascript:void 0" data-gi="${i.id}"`;
  el.innerHTML=`<div class="hd"><span>No. ${Z.base+j} · ${lvLbl(j)}${esc(Z.G.M[j-1]||'')} · ${date(i.created_at)}</span><span class="ck"></span></div><h4>${lvTitle(i)}</h4>${tx?`<p>${esc(tx)}</p>`:''}<div class="ft"><span>${LVK[i.kind]}</span><a ${open}>OPEN →</a></div>`}
-function lvPaint(){const Z=LVZ;$('#lvbd').innerHTML=`<div class="cx lvbx">${cxBoard(Z.G.P[Math.min(LVS.cur,Z.G.P.length-1)].b,{coords:true,last:cxLast(Z.G,Math.min(LVS.cur,Z.G.M.length))})}</div>`;
- $('#lvpb').innerHTML=lvBar('b');$('#lvpw').innerHTML=lvBar('w');{const lit=LVS.cur>0?(LVS.cur%2?'w':'b'):'';$('#lvpb').classList.toggle('turn',lit==='b');$('#lvpw').classList.toggle('turn',lit==='w')}
+function lvPaint(){const Z=LVZ;$('#lvbd').innerHTML=`<div class="cx lvbx">${cxBoard(Z.G.P[Math.min(LVS.cur,Z.G.P.length-1)].b,{coords:true,flip:lvSw(),last:cxLast(Z.G,Math.min(LVS.cur,Z.G.M.length))})}</div>`;
+ $('#lvpb').innerHTML=lvBar('b');$('#lvpw').innerHTML=lvBar('w');{const lit=LVS.cur>0?lvX(LVS.cur%2?'w':'b'):'',ct=lvX('b'),cb=lvX('w');$('#lvpb').classList.toggle('turn',lit==='b');$('#lvpw').classList.toggle('turn',lit==='w');$('#lvpb').classList.toggle('lvbk',ct==='b');$('#lvpb').classList.toggle('lvwh',ct==='w');$('#lvpw').classList.toggle('lvbk',cb==='b');$('#lvpw').classList.toggle('lvwh',cb==='w')}
  $('#lvpr i').style.width=(lvLen()?LVS.cur/lvLen()*100:0)+'%';$('#lvpg').textContent=`${LVS.cur} / ${lvLen()}`;lvMoves();lvPv();lvClock()}
 function lvGo(n){LVS.cur=Math.max(0,Math.min(lvLen(),n));LVS.sel=Math.max(1,LVS.cur);lvPaint()}
 function lvStop(){clearInterval(LVS.tm);LVS.tm=null;LVS.tok=(LVS.tok||0)+1;const b=$('#lvplay');if(b){b.innerHTML=IC.p;b.classList.remove('on')}}
@@ -3001,7 +3013,7 @@ document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#
 document.addEventListener('keydown',e=>{const x=e.target.closest&&e.target.closest('#jkv [data-jk]');if(x&&(e.key==='Enter'||e.key===' ')){e.preventDefault();jkPick(+x.dataset.jk)}});
 document.addEventListener('input',e=>{if(e.target.id!=='jkvo'&&e.target.id!=='jkmvo')return;JKV=+e.target.value;JK.mute=false;try{localStorage.setItem('e4vol',JKV)}catch(z){}jkVolApply();jkPaint()});
 function lvEdit(){const L=lvData(),P=L.players,f=(s,lab)=>{const p=P[s]||{};return`<h3 style="margin-top:14px">${lab}</h3><label>Name</label><input name="${s}name" value="${esc(p.name||'')}"><label>Short name (English)</label><input name="${s}en" value="${esc(p.en||'')}"><label>Title · Rating</label><div style="display:flex;gap:6px"><input name="${s}title" placeholder="GM" value="${esc(p.title||'')}"><input name="${s}elo" placeholder="2700" value="${esc(p.elo||'')}"></div><label>Photo URL</label><input name="${s}src" value="${esc(p.src||'')}"><label>or upload</label><input type="file" name="${s}file" accept="image/*"><label>Tags (comma separated)</label><input name="${s}tags" value="${esc(p.tags||'')}">`};
- openM(`<h3>HOME · PLAYERS</h3><form id="f">${f('w','WHITE')}${f('b','BLACK')}<div style="margin-top:12px"><button type="button" class="btn" id="lvswap">⇄ Swap White / Black</button></div><label>Name row style</label><select name="ns">${['r4','r1','g1'].map(v=>`<option value="${v}"${(L.ns||'r4')===v?' selected':''}>${{r4:'R4 · Name 2577 ······ GM [clock]',r1:'R1 · Name ······ 2577 GM [clock]',g1:'G1 · GM Name 2577 ······ [clock]'}[v]}</option>`).join('')}</select><label>Clock side</label><select name="ck"><option value="r"${L.ck!=='l'?' selected':''}>Name left · Clock right</option><option value="l"${L.ck==='l'?' selected':''}>Clock left · Name right</option></select><h3 style="margin-top:14px">LICHESS</h3><p class="st" style="margin:0 0 6px">두 계정의 마지막 대국을 보여주고, 지금 두고 있으면 실시간으로 따라가요. 비워 두면 아래 PGN을 써요.</p><label>Lichess 계정 1 (화이트 쪽 플레이어)</label><input name="liw" autocomplete="off" value="${esc((L.li||{}).w||'')}"><label>Lichess 계정 2 (블랙 쪽 플레이어)</label><input name="lib" autocomplete="off" value="${esc((L.li||{}).b||'')}"><label>PGN (리체스 대국이 없을 때)</label><textarea name="pgn" style="min-height:120px;font-size:12px">${esc(L.pgn||'')}</textarea><p id="st" class="st"></p><div class="acts"><button type="button" class="btn" data-x>CANCEL</button><button class="btn pri">SAVE</button></div></form>`);
+ openM(`<h3>HOME · PLAYERS</h3><form id="f">${f('w','WHITE')}${f('b','BLACK')}<div style="margin-top:12px"><button type="button" class="btn" id="lvswap">⇄ Swap White / Black</button></div><label>Name row style</label><select name="ns">${['r4','r1','g1'].map(v=>`<option value="${v}"${(L.ns||'r4')===v?' selected':''}>${{r4:'R4 · Name 2577 ······ GM [clock]',r1:'R1 · Name ······ 2577 GM [clock]',g1:'G1 · GM Name 2577 ······ [clock]'}[v]}</option>`).join('')}</select><label>Clock side</label><select name="ck"><option value="r"${L.ck!=='l'?' selected':''}>Name left · Clock right</option><option value="l"${L.ck==='l'?' selected':''}>Clock left · Name right</option></select><h3 style="margin-top:14px">LICHESS</h3><p class="st" style="margin:0 0 6px">두 계정의 마지막 대국을 보여주고, 지금 두고 있으면 실시간으로 따라가요. 비워 두면 아래 PGN을 써요.</p><label>Lichess 계정 1 (아래쪽 자리 · 말 색은 대국대로)</label><input name="liw" autocomplete="off" value="${esc((L.li||{}).w||'')}"><label>Lichess 계정 2 (위쪽 자리)</label><input name="lib" autocomplete="off" value="${esc((L.li||{}).b||'')}"><label>PGN (리체스 대국이 없을 때)</label><textarea name="pgn" style="min-height:120px;font-size:12px">${esc(L.pgn||'')}</textarea><p id="st" class="st"></p><div class="acts"><button type="button" class="btn" data-x>CANCEL</button><button class="btn pri">SAVE</button></div></form>`);
  $('#lvswap').onclick=()=>{const F=$('#f');['name','en','title','elo','src','tags'].forEach(k=>{const a=F.elements['w'+k],b=F.elements['b'+k],t=a.value;a.value=b.value;b.value=t})};
  $('#f').onsubmit=async e=>{e.preventDefault();const F=e.target,np={};msg('Saving…');try{for(const s of['w','b']){let src=F.elements[s+'src'].value.trim();const fl=F.elements[s+'file'].files[0],old=P[s]||{};if(fl)src=await upload(fl);const th=!src?'':fl?await mkThumb(fl):src!==old.src||!old.th?await mkThumb(src):old.th;np[s]={th,name:F.elements[s+'name'].value.trim(),en:F.elements[s+'en'].value.trim(),title:F.elements[s+'title'].value.trim(),elo:F.elements[s+'elo'].value.trim(),src,tags:F.elements[s+'tags'].value.trim()}}}catch(x){return msg('Upload failed: '+x.message)}
   const pg=F.elements.pgn.value.trim(),G2=cxPlay(cxSpec(pg||LV_PGN));if(G2.bad)return msg('Could not read the PGN: '+G2.bad+' (after '+G2.M.length+' plies)');
