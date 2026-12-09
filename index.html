@@ -2429,8 +2429,23 @@ function langBtn(i){return i&&hasKo(i.body)?`<span class="lsg" role="group" aria
 function e5h(i){const h=`<h1 class="e5t">${rti(i)}${esc(i.title||'untitled')}</h1>`;return hasKo(i.body)?`<div class="e5tr">${h}${langBtn(i)}</div>`:h}
 function setLang(l){LANG=l==='ko'?'ko':'en';document.documentElement.dataset.lang=LANG;try{localStorage.setItem('e4lang',LANG)}catch(e){}
  document.querySelectorAll('.lsg [data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+ tlApply();
  requestAnimationFrame(()=>{if($('#ar'))layout2();const r=$('#rd');if(r&&!r.hidden)layout()})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lsg [data-lang]');if(!b)return;e.preventDefault();e.stopPropagation();setLang(b.dataset.lang)},true);
+/* Keep the DOM flat for :::ko / :::en blocks.
+   A <div class="tl"> around every block broke each sibling-based spacing rule (p+p indent, dialogue gaps, paragraph gaps, blank-line gaps),
+   so in reading views the wrapper is replaced by a comment marker and only the active language's nodes sit in the page.
+   Switching language moves the nodes in/out at their marker, so the page looks the same as a post without a language toggle. */
+const TLS=new WeakMap();
+function tlPut(m){const s=TLS.get(m);if(!s||!m.parentNode)return;const on=s.l===LANG;
+ if(on&&!s.on){m.after(...s.kids);s.on=true}else if(!on&&s.on){s.kids.forEach(k=>k.remove());s.on=false}}
+function tlFlat(root){const r=root||document;if(!r.querySelectorAll)return;
+ r.querySelectorAll('.tl[data-l]').forEach(w=>{if(!w.isConnected||!w.closest('.pg,.e5b')||w.closest('[contenteditable]'))return;
+  const l=w.dataset.l==='ko'?'ko':'en',m=document.createComment('tl:'+l);TLS.set(m,{l,kids:[...w.childNodes],on:false});w.replaceWith(m);tlPut(m)})}
+function tlApply(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_COMMENT),a=[];let n;while(n=w.nextNode())if(TLS.has(n))a.push(n);
+ a.forEach(tlPut);if(a.length)document.querySelectorAll('.pg,.e5b').forEach(e=>cxHydrate(e))}
+/* log entries (.e5b) and anything else rendered later: flatten as soon as it appears */
+new MutationObserver(()=>{if(document.querySelector('.pg .tl[data-l],.e5b .tl[data-l]'))tlFlat(document)}).observe(document.documentElement,{childList:true,subtree:true});
 /* an unwrapped paragraph right before a :::ko block is its English original: it hides when KO is on */
 function tlPair(md){const L=String(md).split('\n'),o=[];let fence=false,blk=false,bs=[],cur=null,inb=false;
  for(const ln of L){
@@ -2499,7 +2514,7 @@ function wrapKo(root){wrapDq(root);const w=document.createTreeWalker(root,NodeFi
  while(n=w.nextNode())if(HAN.test(n.nodeValue)&&!n.parentElement.closest('h1,h2,h3,h4,.sb,pre,code'))L.push(n);
  L.forEach(n=>{const s=n.nodeValue,f=document.createDocumentFragment();let last=0,m;HANG.lastIndex=0;
   while(m=HANG.exec(s)){if(m.index>last)f.append(s.slice(last,m.index));const sp=document.createElement('span');sp.className='ko';sp.textContent=m[0];f.append(sp);last=m.index+m[0].length}
-  if(last<s.length)f.append(s.slice(last));n.replaceWith(f)})}
+  if(last<s.length)f.append(s.slice(last));n.replaceWith(f)});tlFlat(root)}
 function layout(){const b=$('#bk'),p=$('#pg'),r=$('#rd');if(!b||r.hidden)return;const two=matchMedia('(min-width:900px) and (orientation:landscape)').matches;r.classList.toggle('two',two);p.style.columnCount=two?2:1;p.style.columnGap=GAP+'px';p.style.width=pgW(b)+'px';p.style.height=b.clientHeight+'px';pN=pgPages(b,p);go(pI)}
 function go(i){pI=Math.max(0,Math.min(pN-1,i));const p=$('#pg');if(!p)return;p.style.transform=`translateX(${-pI*(pgW($('#bk'))+GAP)}px)`;$('#pi').textContent=`${pI+1} / ${pN}`}
 function reader(it){const i=G(it),r=$('#rd');pI=0;r.hidden=false;document.body.classList.add('ro');r.classList.add('ui');
