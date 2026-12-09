@@ -734,12 +734,13 @@ body.sitelk header nav,body.sitelk .side,body.sitelk #jkmini{visibility:hidden}
 .jkfl button:hover{color:var(--fg);opacity:1}
 .jkfl button.cur{color:var(--fg);opacity:1;font-weight:800}
 .jkfl i{font-style:normal;color:var(--line);margin:0 6px}
-.jklyr{position:relative;height:208px;overflow-y:auto;overscroll-behavior:contain;margin-top:4px;-webkit-mask:linear-gradient(transparent,#000 5% 84%,transparent);mask:linear-gradient(transparent,#000 5% 84%,transparent)}
-.jklyr ol{margin:0;padding:38px 0 150px;list-style:none}
-.jklyr li{font:800 19px/1.3 var(--sans);letter-spacing:-.04em;color:var(--mut);opacity:.35;padding:5px 0;transition:opacity .4s,color .4s}
-.jklyr li.c{opacity:1;color:var(--fg)}
-.jklyr li[data-s]{cursor:var(--curp)}.jklyr li[data-s]:hover{opacity:.7}
-.jklyr.plain ol{padding-top:4px}.jklyr.plain li{opacity:.9;color:var(--fg);font-size:15px}
+.jklyr{position:relative;height:208px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin-top:4px;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 13%,#000 82%,transparent);mask:linear-gradient(transparent,#000 13%,#000 82%,transparent)}
+.jklyr::-webkit-scrollbar{display:none}
+.jklyr ol{margin:0;padding:68px 0 110px;list-style:none}
+.jklyr li{height:34px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 14px/1.2 var(--sans);letter-spacing:-.035em;color:var(--mut);opacity:.43;padding:0;transition:opacity .35s,color .35s,font-size .35s,font-weight .35s}
+.jklyr li.c{font-size:17px;font-weight:800;opacity:1;color:var(--fg)}
+.jklyr li[data-s]{cursor:var(--curp)}.jklyr li[data-s]:hover{opacity:.82;color:var(--fg)}
+.jklyr.plain ol{padding:4px 0 16px}.jklyr.plain li{height:auto;min-height:27px;display:block;white-space:normal;overflow:visible;font-size:15px;line-height:1.55;opacity:.9;color:var(--fg);padding:3px 0}
 .jklyr.plain{overflow:auto;-webkit-mask:none;mask:none}
 .jk .jkpl:not([data-v="l"]) .jklyr{display:none}
 .jkfl{padding-top:10px;border-top:1px solid var(--line)}
@@ -2893,7 +2894,12 @@ function jkLyr(){const T=jkTracks(),tr=T[JK.cur],box=$('#jklyr'),bt=$('#jkly'),p
  if(!JK.lyl.length||!JK.lyl.some(x=>x.s>=0))return;let n=-1;JK.lyl.forEach((x,k)=>{if(x.s>=0&&x.s<=JK.t+.2)n=k});if(n===JK.lyi)return;JK.lyi=n;
  const li=box.querySelectorAll('li');li.forEach((x,k)=>x.classList.toggle('c',k===n));const k=Math.max(0,n);
  /* follow the song, unless the visitor scrolled the lyrics in the last 4 seconds */
- if(li[k]&&Date.now()-(JK.lyu||0)>4000)box.scrollTo({top:(li[k-1]||li[k]).offsetTop,behavior:'smooth'})}
+ if(li[k]&&Date.now()-(JK.lyu||0)>4000){
+  /* Keep the active lyric on the third visible row. */
+  const br=box.getBoundingClientRect(),lr=li[k].getBoundingClientRect();
+  const target=Math.max(0,lr.top-br.top+box.scrollTop-68);
+  box.scrollTo({top:target,behavior:'smooth'})
+ }}
 function jkBar(){const pc=(JK.d?Math.min(100,JK.t/JK.d*100):0)+'%';document.querySelectorAll('#jkbar,#jkmbar').forEach(b=>b.style.setProperty('--p',pc));if($('#jklyr'))jkLyr();const mf=$('#jkmf');if(mf){mf.style.width=pc;$('#jkmtc').textContent=jkFmt(JK.t);$('#jkmtd').textContent=jkFmt(JK.d)}const f=$('#jkfill');if(!f)return;f.style.width=(JK.d?Math.min(100,JK.t/JK.d*100):0)+'%';$('#jktc').textContent=jkFmt(JK.t);$('#jktd').textContent=jkFmt(JK.d)}
 function jkPaint(){const v=$('#jkv');if(!v)return jkMini();v.classList.toggle('playing',JK.on);const cd=$('#jkcd');if(cd)cd.classList.toggle('go',JK.on);
  const pp=$('#jkpp');if(pp)pp.innerHTML=JK.on?JKI.pause:JKI.play;const vv=JK.mute?0:JKV,vo=$('#jkvo');if(vo)vo.style.setProperty('--v',vv+'%');const mu=$('#jkmu');if(mu)mu.innerHTML=vv==0?JKI.off:vv<50?JKI.low:JKI.vol;
