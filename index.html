@@ -2906,7 +2906,7 @@ function jkLyr(){const T=jkTracks(),tr=T[JK.cur],box=$('#jklyr'),bt=$('#jkly'),p
  if(!JK.lyl.length||!JK.lyl.some(x=>x.s>=0))return;let n=-1;JK.lyl.forEach((x,k)=>{if(x.s>=0&&x.s<=JK.t+.2)n=k});if(n===JK.lyi)return;JK.lyi=n;
  const li=box.querySelectorAll('li');li.forEach((x,k)=>x.classList.toggle('c',k===n));const k=Math.max(0,n);
  /* follow the song, unless the visitor scrolled the lyrics in the last 4 seconds */
- if(li[k]&&Date.now()-(JK.lyu||0)>4000){const first=li[0],thirdLineTop=first.offsetTop+first.offsetHeight*2;box.scrollTo({top:Math.max(0,li[k].offsetTop-thirdLineTop),behavior:'smooth'})}}
+ if(li[k]&&Date.now()-(JK.lyu||0)>4000){const first=li[0],thirdLineTop=first.offsetTop+first.offsetHeight*1;box.scrollTo({top:Math.max(0,li[k].offsetTop-thirdLineTop),behavior:'smooth'})}}
 function jkBar(){const pc=(JK.d?Math.min(100,JK.t/JK.d*100):0)+'%';document.querySelectorAll('#jkbar,#jkmbar').forEach(b=>b.style.setProperty('--p',pc));if($('#jklyr'))jkLyr();const mf=$('#jkmf');if(mf){mf.style.width=pc;$('#jkmtc').textContent=jkFmt(JK.t);$('#jkmtd').textContent=jkFmt(JK.d)}const f=$('#jkfill');if(!f)return;f.style.width=(JK.d?Math.min(100,JK.t/JK.d*100):0)+'%';$('#jktc').textContent=jkFmt(JK.t);$('#jktd').textContent=jkFmt(JK.d)}
 function jkPaint(){const v=$('#jkv');if(!v)return jkMini();v.classList.toggle('playing',JK.on);const cd=$('#jkcd');if(cd)cd.classList.toggle('go',JK.on);
  const pp=$('#jkpp');if(pp)pp.innerHTML=JK.on?JKI.pause:JKI.play;const vv=JK.mute?0:JKV,vo=$('#jkvo');if(vo)vo.style.setProperty('--v',vv+'%');const mu=$('#jkmu');if(mu)mu.innerHTML=vv==0?JKI.off:vv<50?JKI.low:JKI.vol;
