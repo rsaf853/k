@@ -257,9 +257,9 @@ input,select,textarea{padding:6px 9px}
 .e5{display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);min-height:calc(100vh - 150px);min-height:calc(100svh - 150px);margin-top:14px;border-top:1px solid var(--fg);align-items:stretch}
 .e5r{padding:26px 40px 0;min-width:0;min-height:100%;border-left:1px solid var(--line);align-self:stretch}
 .e5t{font:900 24px/1.25 var(--sans);letter-spacing:-.055em;margin:0 0 12px -.045em}
-.e5b{font:400 15px/1.65 var(--sans);letter-spacing:-.04em;padding-top:12px}.e5b p{margin:0 0 11px}
+.e5b{font:400 14.5px/1.65 var(--sans);letter-spacing:-.04em;padding-top:0}
 @media(max-width:720px){.e5{display:block;min-height:0}.e5r{padding:18px 0 0;border-left:0;border-top:1px solid var(--fg);margin-top:14px}}
-.e5s{font:500 13px var(--sans);color:var(--mut);margin:-2px 0 8px}
+.e5s{font:400 13.5px var(--sans);color:var(--mut);margin:0 0 22px}
 /* banner page: Immortal Game board, one banner per piece */
 .bnh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:7px 0 20px}
 .bnh h1{font-size:34px;line-height:1}
@@ -868,15 +868,15 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
 .e5box{position:relative;border:1px solid var(--fg);border-top:0;padding:16px 18px 18px}
 .e5ed{position:absolute;top:12px;right:14px;z-index:2}.e5ed~.e5t{padding-right:0}
 .e5t{font:900 25px/1.2 var(--sans);letter-spacing:-.065em;margin:0 0 4px}
-.e5s{font:400 14px var(--sans);color:var(--mut);margin:0 0 16px}
-.e5b{padding-top:0;font:400 15px/1.7 var(--sans)}.e5b p{margin:0 0 .85em}
+
+
 .e5pn{display:flex;justify-content:space-between;gap:14px;margin-top:10px}
 .e5nk{display:flex;align-items:center;gap:10px;min-width:0;max-width:48%;text-decoration:none;color:var(--fg)}.e5nk.n{flex-direction:row-reverse;text-align:right;margin-left:auto}
 .e5nk:hover .e5n{background:var(--fg);color:var(--bg)}
 .e5nk .t{min-width:0}.e5nk small{display:block;font:800 9px/1.2 var(--sans);letter-spacing:.14em;color:var(--mut)}.e5nk b{display:block;font:800 13px/1.2 var(--sans);letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:720px){
  .e5{display:block}
- .e5r{margin-top:12px}.e5box{padding:14px}.e5t{font-size:22px}.e5b{font-size:15.5px}
+ .e5r{margin-top:12px}.e5box{padding:14px}.e5t{font-size:22px}
 }
 /* ---------- TXT: scoresheet ---------- */
 .xs{display:grid;grid-template-columns:1fr;gap:18px 22px;margin-top:6px}
@@ -952,8 +952,8 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
 .lvm.fut{opacity:.3}
 .lvclk{text-align:center}
 /* log */
-.e5b{font:400 15px/1.7 var(--sans)}.e5b p{margin:0 0 11px}
-.e5t{margin:0 0 4px}.e5t:has(+.e5b){margin-bottom:20px}.e5s{margin:0 0 22px}
+
+.e5t{margin:0 0 4px}.e5t:has(+.e5b){margin-bottom:20px}
 .e5band .m i{display:none}
 /* txt */
 .xr .md{font:500 13.5px/1.4 var(--sans)}.xm{font-size:10px}
@@ -1457,7 +1457,7 @@ html.ios input.jkr{display:none}
 .tcp label{display:block;width:20px;height:20px;border:1px solid var(--line);background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);cursor:var(--curp);overflow:hidden}
 .tcp input{opacity:0;width:20px;height:20px;cursor:var(--curp)}
 /* log body: the same tight rhythm as the archive (paragraphs .45em apart, a blank line is a .7em gap), without the indent */
-.e5b{line-height:1.65}.e5b p{margin:0 0 .45em}.e5b p:has(+:not(p)){margin-bottom:.9em}
+.e5b p{margin:0 0 .45em}.e5b p:has(+:not(p)){margin-bottom:.9em}
 .e5b p.gap{height:.7em;margin:0;overflow:hidden;line-height:0;color:transparent}
 /* editor: unsaved draft offer */
 .edraft{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--soft);font:600 12px var(--sans)}
@@ -2495,8 +2495,8 @@ marked.use({extensions:[
 ]});
 const FF={sans:{n:'sans-serif',tf:'"Pretendard Variable",Pretendard,sans-serif',tk:'"Pretendard Variable",Pretendard,sans-serif'},serif:{n:'serif',tf:'"Literata","KoPubWorld Batang","Noto Serif KR",serif',tk:'"KoPubWorld Batang","Noto Serif KR",serif'},mono:{n:'monospace',tf:'Orbit,"Pretendard Variable",sans-serif',tk:'Orbit,"Pretendard Variable",sans-serif'}};
 const TWOP=()=>matchMedia('(min-width:900px) and (orientation:landscape)').matches,ffD=c=>'sans',ffo=c=>FF.sans;/* one font everywhere: no picker */
-const SZ=[13,14,15,16,17,18,20,22,24],GAP=48;
-let RS={th:'auto',ff:'',sz:2,l:1.8,c:-.03,m:28};try{Object.assign(RS,JSON.parse(localStorage.getItem('rs6')||'{}'))}catch(e){}
+const SZ=Array.from({length:23},(_,k)=>13+k*.5),GAP=48;
+let RS={th:'auto',ff:'',sz:2,l:1.8,c:-.03,m:28};try{Object.assign(RS,JSON.parse(localStorage.getItem('rs6')||'{}'))}catch(e){}if(!RS.v7){RS.sz=Math.max(0,SZ.indexOf([13,14,15,16,17,18,20,22,24][RS.sz]||15));RS.v7=1}
 let pI=0,pN=1;
 const sg=(k,o)=>`<div class="sg">${o.map(x=>`<button data-r="${k}" data-v="${x[0]}" class="${String(RS[k])===String(x[0])?'on':''}">${x[1]}</button>`).join('')}</div>`;
 const LN=[1.4,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2,2.4],TR=[-.06,-.05,-.04,-.03,-.02,-.01,0,.01,.02,.04],MG=[16,22,28,36,44,56,72,96,120],STEPS={l:LN,c:TR,m:MG};
