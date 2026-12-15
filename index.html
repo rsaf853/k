@@ -1939,8 +1939,16 @@ const upgrade=d=>{
  /* variations: saved list, or built once from the older page-2 / page-3 fields (those stay in the data, unused) */
  o.au=(Array.isArray(d.au)&&d.au.length?d.au:auFromLegacy(o)).map(auNorm);
  return o};
+/* 다른 페이지로 처음 넘길 때 사진이 하얗게 뜨지 않게: 모든 페이지의 사진을 미리 받아서 디코드해 둠 */
+const PRL=new Map();
+function preloadImgs(){
+ const urls=new Set(),isImg=u=>/\/storage\/v1\/object\/public\//.test(u)||/\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(u);
+ const walk=o=>{if(!o)return;if(typeof o==='string'){if(/^(https?:)?\/\//i.test(o)&&isImg(o))urls.add(o);return}if(typeof o==='object')for(const k in o)walk(o[k])};
+ walk(S.au);
+ urls.forEach(u=>{if(PRL.has(u))return;const im=new Image();im.decoding='async';im.src=u;PRL.set(u,im);if(im.decode)im.decode().catch(()=>{})})}
 async function load(){
  S=DEF();try{const d=await P.get();if(d&&Object.keys(d).length)S=upgrade(d)}catch(err){console.error(err)}
+ setTimeout(preloadImgs,300)
 }
 async function save(){
  if(!P.admin()){flash('LOG IN ON THE SITE FIRST',4000);return}
