@@ -848,7 +848,7 @@ input.jkr:hover::-moz-range-thumb,input.jkr:active::-moz-range-thumb,input.jkr:f
 @media(prefers-reduced-motion:reduce){.jkcd{animation:none}.jk.playing .jkls .eq i{animation:none}.jkrack,.jksp,.jkspi,.jkbox,.jksl,.jkst{transition:none}}
 @media(max-width:1080px){.lvg{grid-template-columns:1fr;grid-template-areas:"t" "b" "p"}.lvlft{margin-bottom:14px}}
 @media(max-width:720px){.lvt h3{font-size:28px}}
-/* mobile home only: the photo (whole, never cropped, full width) and the board fill the first screen,
+/* mobile home only: the photo (filling its area edge to edge) and the board fill the first screen,
    then a divider, then the music player below; desktop and every other page keep their layout */
 .mhfirst{display:contents}.mhph,.mhdiv{display:none}
 @media(max-width:720px){
@@ -857,8 +857,8 @@ input.jkr:hover::-moz-range-thumb,input.jkr:active::-moz-range-thumb,input.jkr:f
  body[data-pg=""] .lv{padding-top:0}
  body[data-pg=""] .lvg{grid-template-columns:minmax(0,1fr);grid-template-areas:"f" "d" "p";grid-template-rows:auto auto auto;row-gap:0}
  body[data-pg=""] .mhfirst{grid-area:f;display:flex;flex-direction:column;min-height:calc(100svh - 53px - env(safe-area-inset-top,0px));padding-bottom:8px}
- body[data-pg=""] .mhph{display:block;flex:0 1 auto;min-height:0;margin:12px 0 0}
- body[data-pg=""] .mhph img{display:block;width:100%;height:auto;max-height:max(120px,calc(100svh - 500px));object-fit:contain;object-position:center}
+ body[data-pg=""] .mhph{display:block;flex:1 1 auto;min-height:120px;margin:12px 0 0}
+ body[data-pg=""] .mhph img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
  body[data-pg=""] .lvt{margin:14px 0 0}
  body[data-pg=""] #lvsub{margin-bottom:8px}
  body[data-pg=""] .lvlft{margin-bottom:0}
