@@ -848,18 +848,22 @@ input.jkr:hover::-moz-range-thumb,input.jkr:active::-moz-range-thumb,input.jkr:f
 @media(prefers-reduced-motion:reduce){.jkcd{animation:none}.jk.playing .jkls .eq i{animation:none}.jkrack,.jksp,.jkspi,.jkbox,.jksl,.jkst{transition:none}}
 @media(max-width:1080px){.lvg{grid-template-columns:1fr;grid-template-areas:"t" "b" "p"}.lvlft{margin-bottom:14px}}
 @media(max-width:720px){.lvt h3{font-size:28px}}
-/* mobile home only: the music player and the photo fill the first screen (photo whole, never cropped),
-   the title and board wait below the fold; desktop and every other page keep their layout */
-.mhfirst{display:contents}.mhph{display:none}
+/* mobile home only: the photo (whole, never cropped, full width) and the board fill the first screen,
+   then a divider, then the music player below; desktop and every other page keep their layout */
+.mhfirst{display:contents}.mhph,.mhdiv{display:none}
 @media(max-width:720px){
  body[data-pg=""] .side{display:none}
- body[data-pg=""] .lvg{grid-template-columns:minmax(0,1fr);grid-template-areas:"f" "t" "b";grid-template-rows:auto auto auto;row-gap:18px}
- body[data-pg=""] .mhfirst{grid-area:f;display:flex;flex-direction:column;gap:14px;min-height:calc(100svh - 77px - env(safe-area-inset-top,0px))}
- body[data-pg=""] .mhfirst.noph{min-height:0}
- body[data-pg=""] .mhph{display:block;flex:1 1 auto;min-height:180px;margin:0}
- body[data-pg=""] .mhph img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
- body[data-pg=""] .jkrow .jkr{display:none}
- body[data-pg=""] .lvt{margin-bottom:0}
+ body[data-pg=""] main{padding-top:0}
+ body[data-pg=""] .lv{padding-top:0}
+ body[data-pg=""] .lvg{grid-template-columns:minmax(0,1fr);grid-template-areas:"f" "d" "p";grid-template-rows:auto auto auto;row-gap:0}
+ body[data-pg=""] .mhfirst{grid-area:f;display:flex;flex-direction:column;min-height:calc(100svh - 53px - env(safe-area-inset-top,0px));padding-bottom:8px}
+ body[data-pg=""] .mhph{display:block;flex:0 1 auto;min-height:0;margin:12px 0 0}
+ body[data-pg=""] .mhph img{display:block;width:100%;height:auto;max-height:max(120px,calc(100svh - 500px));object-fit:contain;object-position:center}
+ body[data-pg=""] .lvt{margin:14px 0 0}
+ body[data-pg=""] #lvsub{margin-bottom:8px}
+ body[data-pg=""] .lvlft{margin-bottom:0}
+ body[data-pg=""] .mhdiv{display:block;grid-area:d;border-top:1px solid var(--fg);margin-top:20px}
+ body[data-pg=""] .lvrgt{margin-top:14px}
 }
 /* phones: 16px+ text in fields so iOS doesn't zoom in when typing (password etc.) */
 @media(hover:none) and (pointer:coarse){input,textarea,select{font-size:16px!important}}
@@ -3029,7 +3033,7 @@ function jkAuto(){if(JKAUTO||JK.live)return;JKAUTO=true;if(innerWidth<=720||matc
 const jkDef=()=>{const L=jkList(),k=L.findIndex(a=>/love at first sting/i.test(a.t||''));return L.length?(k<0?L.length-1:k):-1};
 /* keep the open case in view inside the shelf (only works once the tab is visible) */
 /* the open case shrinks with the panel so the disc never runs off its right edge: the slot holds the other spines plus the case and the disc */
-function jkFit(){const r=$('#jkrack');if(!r||!r.clientWidth)return;const n=Math.max(0,r.querySelectorAll('.jksp').length-1),mob=innerWidth<=720,max=mob?Math.min(170,Math.max(112,Math.round(innerHeight*.24))):205;
+function jkFit(){const r=$('#jkrack');if(!r||!r.clientWidth)return;const n=Math.max(0,r.querySelectorAll('.jksp').length-1),mob=innerWidth<=720,max=mob?170:205;
  const h=Math.floor(Math.max(mob?64:112,Math.min(max,(r.clientWidth-24-n)/(1.62+n*.075))));r.style.setProperty('--jh',h+'px')}
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>jkFit());document.addEventListener('jk:rack',()=>{const r=$('#jkrack');if(r)ro.observe(r)})}else addEventListener('resize',jkFit);
 function jkReveal(){const r=$('#jkrack'),it=r&&r.querySelector('.jksp.cur');if(!r||!it||!r.clientWidth)return;const b=it.getBoundingClientRect(),rr=r.getBoundingClientRect(),w=it.querySelector('.jkbox').offsetWidth?b.width:b.width+r.clientHeight*1.62;
@@ -3096,9 +3100,9 @@ function lvEdit(){const L=lvData(),P=L.players,f=(s,lab)=>{const p=P[s]||{};retu
 function lvHome(){lvStop();lvData();LVZ=lvGame();const intro=false;LVS.cur=intro?0:lvLen();LVS.sel=Math.max(1,LVS.cur);const o=LVZ.o,done=lvLen()>=LVZ.n,vp=String(o.h.Variation||'').split(/\s*,\s*/).filter(Boolean),op=[o.h.Opening,vp[0]].filter(Boolean).join(' '),full=op?op+(vp.length>1?', '+vp.slice(1).join(', '):''):'',HD=lvHead(),tt=HD.tt,ts=HD.ts;
  const TB=(t,pc,nm,on)=>`<button${on?' class="on"':''} data-lt="${t}" aria-label="${nm}"><svg class="lvti" viewBox="0 0 40 40" aria-hidden="true"><use href="#bn${pc}"/></svg><span class="lvtx">${nm}</span></button>`;
  const mph=HOME.mhomeImg||(HOME.mside===false?'':(isDark()?(HOME.imgMD||HOME.imgD||HOME.imgM||HOME.img):(HOME.imgM||HOME.img))||'');
- app.innerHTML=`<section class="lv"><div class="lvg"><div class="mhfirst${mph?'':' noph'}"><div class="lvrgt">
- <div class="lvpn on" data-lp="juke"><div id="lvjk"></div></div><div class="lvpn" data-lp="moves"><div class="lvmv" id="lvmv"></div><div class="lvpv" id="lvpv"></div></div><div class="lvpn" data-lp="chat"><div class="lvch" id="lvch"></div><div id="lvcf"></div></div></div>${mph?`<figure class="mhph"><img src="${esc(mph)}" alt=""></figure>`:''}</div><div class="lvt"><div class="lvt1">${em()?'<button class="btn" id="lvedit">EDIT</button>':''}</div><h3 id="lvh3">${esc(tt)}</h3><p id="lvsub">${esc(ts)}</p></div>
- <div class="lvlft"><div class="lvbar lvbk${lvData().ck==='l'?' ckl':''}" id="lvpb"></div><div id="lvbd"></div><div class="lvbar lvwh${lvData().ck==='l'?' ckl':''}" id="lvpw"></div><div class="lvctr"><button class="bt" data-lv="s" aria-label="start">${IC.s}</button><button class="bt" data-lv="-" aria-label="back">${IC.b}</button><button class="bt" data-lv="p" id="lvplay" aria-label="play">${IC.p}</button><button class="bt" data-lv="+" aria-label="next">${IC.n}</button><div class="lvpr" id="lvpr"><s><i></i></s></div><span class="lvpg" id="lvpg"></span></div></div></div></section>`;
+ app.innerHTML=`<section class="lv"><div class="lvg"><div class="mhfirst${mph?'':' noph'}">${mph?`<figure class="mhph"><img src="${esc(mph)}" alt=""></figure>`:''}<div class="lvt"><div class="lvt1">${em()?'<button class="btn" id="lvedit">EDIT</button>':''}</div><h3 id="lvh3">${esc(tt)}</h3><p id="lvsub">${esc(ts)}</p></div>
+ <div class="lvlft"><div class="lvbar lvbk${lvData().ck==='l'?' ckl':''}" id="lvpb"></div><div id="lvbd"></div><div class="lvbar lvwh${lvData().ck==='l'?' ckl':''}" id="lvpw"></div><div class="lvctr"><button class="bt" data-lv="s" aria-label="start">${IC.s}</button><button class="bt" data-lv="-" aria-label="back">${IC.b}</button><button class="bt" data-lv="p" id="lvplay" aria-label="play">${IC.p}</button><button class="bt" data-lv="+" aria-label="next">${IC.n}</button><div class="lvpr" id="lvpr"><s><i></i></s></div><span class="lvpg" id="lvpg"></span></div></div></div><div class="mhdiv"></div><div class="lvrgt">
+ <div class="lvpn on" data-lp="juke"><div id="lvjk"></div></div><div class="lvpn" data-lp="moves"><div class="lvmv" id="lvmv"></div><div class="lvpv" id="lvpv"></div></div><div class="lvpn" data-lp="chat"><div class="lvch" id="lvch"></div><div id="lvcf"></div></div></div></div></section>`;
  lvPaint();lvChat();lvCForm();lvJuke();jkAuto();if(intro)lvIntro();
  /* linked Lichess game: keep the home hidden until the first answer, so the saved game never flashes first (4s at most) */
  const li=lvData().li||{},box=$('.lv'),wait=!LVLI.pgn&&!!String(li.w||'').trim()&&!!String(li.b||'').trim(),show=()=>box.classList.remove('lvwait');
