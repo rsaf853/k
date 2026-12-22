@@ -1135,11 +1135,11 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
 /* log accordion, round 3: spines are MONTHS; entry list on the left, reader on the right */
 .lgb{min-width:560px;padding:0;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr)}
 .lgl{border-right:1px solid var(--line);overflow:auto;padding:6px 10px;min-height:0}
-.lgl button{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:center;width:100%;padding:6px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:700 12.5px var(--sans);letter-spacing:-.03em;text-align:left;cursor:var(--curp)}
+.lgl a{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:center;width:100%;padding:6px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);text-decoration:none;font:700 12.5px var(--sans);letter-spacing:-.03em;text-align:left;cursor:var(--curp)}
 .lgl .nb{width:26px;height:26px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--fg);font:800 11px var(--sans);font-variant-numeric:tabular-nums}
-.lgl button.on .nb{background:var(--fg);color:var(--bg)}
+.lgl a.on .nb{background:var(--fg);color:var(--bg)}
 .lgl .tt{display:flex;align-items:center;gap:6px;min-width:0}.lgl .tt .x{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lgl .vb{flex:none;margin:0}
-.lgl button:hover .x{text-decoration:underline}
+.lgl a:hover .x{text-decoration:underline}
 .lgr{overflow:auto;padding:16px 20px 28px;min-height:0;min-width:0}
 .lgr .e5band{margin-top:0}
 @media(max-width:720px){
@@ -1250,25 +1250,25 @@ html.mlock,html.mlock body{overflow:hidden}
 @media(hover:none){.lvbb .lvcx{display:inline}}
 #lvcf .lq{margin:10px 0 0}
 /* log list: number box + title + date; year on the spine in the same style as the month */
-.lgl button{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:9px 0;align-items:center}
+.lgl a{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:9px 0;align-items:center}
 .lgl .nb{width:30px;height:30px;font-size:12px}
 .lgl .tt{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0}
 .lgl .tt .lt{display:flex;align-items:center;gap:6px;min-width:0;font:800 14px/1.25 var(--sans);letter-spacing:-.045em;color:var(--fg)}
 .lgl .tt .ltx{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lgl .tt small{font:500 10.5px/1.2 var(--sans);color:color-mix(in srgb,var(--mut) 60%,var(--bg));letter-spacing:-.02em}
-.lgl button:hover .ltx,.lgl button.on .ltx{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.lgl a:hover .ltx,.lgl a.on .ltx{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 /* log list: big light number on the left, the open entry's number becomes a black square and its title is bold + underlined; no date; titles up to two lines */
 @media(min-width:721px){.lgl{padding:10px 18px 0 22px}}
-.lgl button{grid-template-columns:var(--nw,11px) minmax(0,1fr);gap:15px;align-items:start;padding:11px 0}
+.lgl a{grid-template-columns:var(--nw,11px) minmax(0,1fr);gap:15px;align-items:start;padding:11px 0}
 .lgl .nb{width:auto;height:auto;display:block;box-shadow:none;background:none;font:800 17px/1 var(--sans);letter-spacing:-.05em;color:var(--line);text-align:left}
-.lgl button.on .nb{font-size:0;width:11px;height:11px;background:var(--fg);margin-top:3px}
+.lgl a.on .nb{font-size:0;width:11px;height:11px;background:var(--fg);margin-top:3px}
 .lgl .tt small{display:none}
 .lgl .tt{flex-direction:column;align-items:stretch}.lgl .lgtg{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:-2px;font:500 11px/1.3 var(--sans);letter-spacing:-.01em;color:color-mix(in srgb,var(--mut) 60%,var(--bg));min-width:0}.lgl .lgtg span{overflow-wrap:anywhere}
 .arx .ai .at .tg{color:color-mix(in srgb,var(--mut) 60%,var(--bg))}.arx .ai .at .tg:hover{color:var(--fg)}
 .lgl .tt .lt{align-items:baseline;font:600 13px/1.35 var(--sans);letter-spacing:-.03em}
-.lgl button.on .tt .lt{font-weight:800}
+.lgl a.on .tt .lt{font-weight:800}
 .lgl .tt .ltx{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
-.lgl button:hover .ltx,.lgl button.on .ltx{text-decoration-thickness:1.5px}
+.lgl a:hover .ltx,.lgl a.on .ltx{text-decoration-thickness:1.5px}
 @media(min-width:721px){.lgb{grid-template-columns:240px minmax(0,1fr)}}
 /* ---------- MEMO desk: pure #fff / #000 (dark sheets #070707), ORIGINAL design ---------- */
 .mdk,#mov{--bg:#fff;--fg:#000;--mut:#000;--line:#000;--soft:#fff;--hl:transparent;--hl2:transparent}
@@ -3377,16 +3377,16 @@ const lgMk=i=>{const x=new Date(i.created_at);return x.getFullYear()*12+x.getMon
 const lgMl=k=>LG_MN[k%12];
 function lgGroups(L){const m=new Map();L.forEach(it=>{const k=lgMk(it);if(!m.has(k))m.set(k,[]);m.get(k).push(it)});return[...m]}
 function lgTg(i){const t=(i.tags||[]).filter(t=>!spkTag(t)&&!isRt(t));return t.length?`<span class="lgtg">${t.map(x=>`<span>#${esc(x)}</span>`).join('')}</span>`:''}
-function lgList(arr,cur){const ord=logOrd();return arr.map(it=>{const i=G(it),n=ord.findIndex(x=>x.id===i.id)+1;return`<button type="button" class="${i.id===cur?'on':''}" data-le="${i.id}"><span class="nb">${n}</span><span class="tt"><b class="lt">${vb(i)}<span class="ltx">${rti(i)}${esc(i.title||'untitled')}</span></b><small>${date(i.created_at)}</small>${lgTg(i)}</span></button>`}).join('')}
+function lgList(arr,cur){const ord=logOrd();return arr.map(it=>{const i=G(it),n=ord.findIndex(x=>x.id===i.id)+1;return`<a href="#/log/${i.id}" class="${i.id===cur?'on':''}" data-le="${i.id}"${i.id===cur?' aria-current="true"':''}><span class="nb">${n}</span><span class="tt"><b class="lt">${vb(i)}<span class="ltx">${rti(i)}${esc(i.title||'untitled')}</span></b><small>${date(i.created_at)}</small>${lgTg(i)}</span></a>`}).join('')}
 /* LOG: accordion by month. Spines are months; the open month shows its entries on the left and the reading page on the right (phones: vertical accordion of months). */
 function lgNw(arr){const o=logOrd(),m=Math.max(1,...arr.map(it=>o.findIndex(x=>x.id===G(it).id)+1));return 11+9*(String(m).length-1)}
 function lgaHtml(L,cur){return L.length?lgGroups(L).map(([k,arr])=>{const on=arr.some(it=>it.id===cur),it0=arr.find(it=>it.id===cur);return`<section class="lgp${on?' on':''}" data-lg="${k}" data-first="${arr[0].id}"><button class="lgs" type="button" aria-expanded="${on}"><span class="lgg"><b class="lgt">${lgMl(k)} ${Math.floor(k/12)}</b></span><span class="lgn">${arr.length}</span><small class="lgd">${arr.length} ${arr.length===1?'entry':'entries'}</small></button><div class="lgb"><div class="lgl" style="--nw:${lgNw(arr)}px">${lgList(arr,cur)}</div><div class="lgr">${on?essayBody(it0,true):''}</div></div></section>`}).join(''):'<p class="empty">no entries</p>'}
 function lgSize(){const w=$('#lga');if(!w)return;const n=w.children.length||1,W=w.clientWidth;w.style.setProperty('--sp',Math.max(34,Math.min(40,(W-560)/n))+'px')}
 function lgReveal(p){const w=$('#lga');if(!w||!p)return;const wr=w.getBoundingClientRect(),pr=p.getBoundingClientRect(),l=pr.left-wr.left+w.scrollLeft,r=l+pr.width;
  if(l<w.scrollLeft)w.scrollTo({left:l,behavior:'smooth'});else if(r>w.scrollLeft+w.clientWidth)w.scrollTo({left:r-w.clientWidth,behavior:'smooth'})}
-function lgShow(p,id){const r=p.querySelector('.lgr');p.querySelectorAll('.lgl button').forEach(b=>b.classList.toggle('on',b.dataset.le==id));
+function lgShow(p,id){const r=p.querySelector('.lgr');p.querySelectorAll('.lgl a').forEach(b=>{const on=b.dataset.le==id;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
  r.innerHTML=essayBody(ITEMS.find(i=>i.id==id),true);cxHydrate(r);r.scrollTop=0;
- try{history.replaceState(null,'','#/log/'+id)}catch(e){}}
+ const h='#/log/'+id;if(location.hash!==h){try{history.pushState(null,'',h)}catch(e){}}}
 function lgPick(id){const w=$('#lga'),p=w&&w.querySelector('.lgp.on');if(!p)return;lgShow(p,id);
  if(matchMedia('(max-width:720px)').matches)setTimeout(()=>p.querySelector('.lgr').scrollIntoView({block:'nearest',behavior:'smooth'}),60)}
 function lgOpen(p,toggle){const w=$('#lga');if(!w||!p)return;const was=p.classList.contains('on'),mob=matchMedia('(max-width:720px)').matches;
@@ -3403,9 +3403,9 @@ function essayView(){const all=ITEMS.filter(i=>i.kind==='log'),sel=location.hash
   const LY=L.filter(i=>yrOf(i)===yr);if(!LY.some(i=>i.id===cur))cur=(LY[0]||{}).id;
   $('#lgy').innerHTML=ys.length>1?ys.map(v=>`<button type="button" class="${v===yr?'on':''}" data-ly="${v}">${v}<small>${L.filter(i=>yrOf(i)===v).length}</small></button>`).join(''):'';
   $('#lga').innerHTML=lgaHtml(LY,cur);fit()};
- paint();
- $('#lgy').onclick=e=>{const b=e.target.closest('[data-ly]');if(!b)return;yr=+b.dataset.ly;cur=undefined;paint();if(cur){try{history.replaceState(null,'','#/log/'+cur)}catch(x){}}};
- $('#sq').oninput=e=>{Q=e.target.value;L=get();if(!L.some(i=>i.id===cur))cur=(L[0]||{}).id;yr=cur?yrOf(L.find(i=>i.id===cur)):0;paint();sqUpdate('log')};sqUpdate('log');
+ paint();if(cur&&location.hash!=='#/log/'+cur){try{history.replaceState(null,'','#/log/'+cur)}catch(e){}}
+ $('#lgy').onclick=e=>{const b=e.target.closest('[data-ly]');if(!b)return;yr=+b.dataset.ly;cur=undefined;paint();if(cur&&location.hash!=='#/log/'+cur){try{history.pushState(null,'','#/log/'+cur)}catch(x){}}};
+ $('#sq').oninput=e=>{Q=e.target.value;L=get();if(!L.some(i=>i.id===cur))cur=(L[0]||{}).id;yr=cur?yrOf(L.find(i=>i.id===cur)):0;paint();if(cur&&location.hash!=='#/log/'+cur){try{history.replaceState(null,'','#/log/'+cur)}catch(x){}}sqUpdate('log')};sqUpdate('log');
  scrollTo(0,y)}
 function view(k){const kind=KIND[k],all=ITEMS.filter(i=>i.kind===kind);if(kind==='log')return essayView();
  app.innerHTML=head(k,LBL[kind])+(kind==='gallery'?'':sqBox())+(kind==='line'&&admin?`<form id="q" class="lq"><textarea name="t" rows="1" aria-label="write" placeholder="write a line…"></textarea><input type="hidden" name="tg"><div class="tpk" id="lqt"></div><div class="lqr"><span class="lqs"><b>WHO</b><button type="button" class="sp on" data-sp="">AUTO</button><button type="button" class="sp" data-sp="w"><svg class="xk w" viewBox="0 0 40 40" aria-hidden="true"><use href="#bnP"/></svg>${esc(lvPName('w'))}</button><button type="button" class="sp" data-sp="b"><svg class="xk b" viewBox="0 0 40 40" aria-hidden="true"><use href="#bnP"/></svg>${esc(lvPName('b'))}</button></span><span class="lqa"><span class="dtw"><button type="button" class="btn" id="dtb" aria-label="date">DATE</button><button type="button" class="btn" id="dtx" aria-label="clear date" hidden>×</button><input type="datetime-local" name="dt" tabindex="-1" aria-hidden="true"></span><button class="btn pri">POST</button></span></div></form>`:'')+`<div id="lst">${list(k)}</div>`;
@@ -3888,7 +3888,7 @@ document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let x;
  if(x=c('[data-lk]')){if(c('.lkb'))return;x.classList.toggle('open');const o=x.querySelector('.uf input');if(x.classList.contains('open')&&o)o.focus();return}
  if(e.target.closest('.mt a,.mfull a'))return;
  if(x=c('[data-mv]'))return memoView(x.dataset.mv);
- if(x=c('[data-le]')){return lgPick(x.dataset.le)}
+ if(x=c('[data-le]')){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();return lgPick(x.dataset.le)}
  if(x=c('.lgs')){return lgOpen(x.closest('.lgp'),true)}
  if(x=c('[data-rel]')){e.preventDefault();return relGo(+x.dataset.rel)}
  if(x=c('[data-gi]'))return openLb(x.dataset.gi);
