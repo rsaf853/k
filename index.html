@@ -438,6 +438,8 @@ html{scrollbar-gutter:stable}
 /* back to top: fills left-to-right with scroll progress */
 /* phones and touch screens: no square scroll marker */
 @media(max-width:720px),(hover:none){#sbi{display:none!important}}
+/* touch/mobile: no scrollbar gutter to reserve (native bars are hidden, the custom one is off) — otherwise long pages get a blank strip on the right */
+@media(max-width:720px),(hover:none){html{scrollbar-gutter:auto;overflow-y:auto}}
 /* memo page grid only */
 .mas.m .mm{font-size:13px}.mas.m .mm .mt{line-height:1.55}.mas.m .mm .md p{margin:0 0 10px}.mas.m .mm .md p:last-child{margin-bottom:0}
 /* archive list: big titles, date on a rule with entry count */
@@ -564,7 +566,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none}
 .arx.mon .ai .at{display:block;flex:none;margin:0 0 0 auto;padding-left:8px;line-height:1.3;white-space:nowrap}
 .arx.mon .ai{justify-content:flex-start}.arx.mon .ai.lk{flex-wrap:wrap;border-top:0;padding:4px 0;font-weight:inherit}.arx.mon .ai .lkb{flex-basis:100%}
 .arx.mon .ag:has(.ai:hover) .agh{opacity:1;color:var(--fg);border-color:var(--fg)}
-@media(max-width:720px){.arx.mon .ag{grid-template-columns:24px minmax(0,1fr);column-gap:10px}.arx.mon .ai{flex-wrap:wrap}.arx.mon .ai>b{max-width:calc(100% - 28px);white-space:normal}.arx.mon .ai .as,.arx.mon .ai .at{flex-basis:100%;margin-left:28px;padding-left:0;white-space:normal}}
+@media(max-width:720px){.arx.mon .ag{grid-template-columns:24px minmax(0,1fr);column-gap:10px}.arx.mon .ai{flex-wrap:wrap}.arx.mon .ai>b{max-width:calc(100% - 28px);white-space:normal;overflow-wrap:anywhere}.arx.mon .ai .as,.arx.mon .ai .at{flex-basis:calc(100% - 28px);min-width:0;margin-left:28px;padding-left:0;white-space:normal;overflow-wrap:anywhere}}
 /* NOTATION preview tooltip */
 #ntip{position:fixed;z-index:65;width:270px;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .16s,transform .16s;background:var(--bg);color:var(--fg);border:1px solid var(--fg)}
 #ntip.on{opacity:1;transform:none}#ntip[hidden]{display:none}
