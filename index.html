@@ -2238,7 +2238,7 @@ function applyLayout(){const d=HOME&&HOME.fpDef;if(fpLock())FP=true;else if(!FPS
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('fpwait','fpinit')))}
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#fpb')||fpLock())return;FP=!FP;FPSET=true;try{localStorage.setItem('e4fp',FP?'1':'0')}catch(z){}applyFP();setTimeout(()=>dispatchEvent(new Event('resize')),540)});
 function applyFP(){document.body.classList.toggle('fp',!!FP);{const f=document.getElementById('fpb');if(f){f.setAttribute('aria-pressed',!!FP);f.textContent=FP?'↗':'↙';f.setAttribute('aria-label',FP?'Back to normal':'Full page')}}document.body.classList.toggle('fplock',fpLock());const m=document.getElementById('jkmini');if(m){m.dataset.k='';m.removeAttribute('style');if(typeof jkMini==='function'){jkMini();setTimeout(jkMini,560)}}} /* full-page layout: anybody can switch it from the chip on the home page */
-let OPENLK=null,PEND='',admin=false,EM=false,ITEMS=[],PLANS=[],HOME={img:'',blocks:[]},TAG='',Q='',UNL={},EDITM=false,AK='todo',ADJ=null,FS=false;
+let OPENLK=null,PEND='',admin=false,EM=false,ITEMS=[],PLANS=[],HOME={img:'',blocks:[]},HOMEOK=false,TAG='',Q='',UNL={},EDITM=false,AK='todo',ADJ=null,FS=false;
 const now=new Date(),TODAY=ymd(now.getFullYear(),now.getMonth(),now.getDate()),CAL={y:now.getFullYear(),m:now.getMonth(),sel:TODAY};
 const G=i=>UNL[i.id]?{...i,...UNL[i.id]}:i,locked=i=>i.visibility==='locked'&&!admin&&!UNL[i.id];
 const vb=i=>i.visibility==='public'?'':`<span class="vb ${i.visibility==='private'?'vp':'vl'}" role="img" title="${i.visibility==='private'?'PRIVATE':'LOCKED'}" aria-label="${i.visibility==='private'?'PRIVATE':'LOCKED'}"></span>`;
@@ -2293,7 +2293,7 @@ async function load(){const my=++loadSeq;
    hl?sb.rpc('home_get',{p_pw:LKP}).then(x=>({data:x.data?{value:x.data}:null,error:x.error})):sb.from('settings').select('value').eq('key','home').maybeSingle(),
    admin?Promise.resolve({data:null}):sb.rpc('eval_counts')]);
   if(my!==loadSeq)return false; /* a newer load started; drop this stale result */
-  ITEMS=r.data||[];EVC=null;setTimeout(()=>pzNav&&pzNav(),0);if(ec&&Array.isArray(ec.data)){EVC={pub:0,hid:0};ec.data.forEach(x=>{if(x.visibility==='public')EVC.pub+=+x.n;else EVC.hid+=+x.n})}HOME=h.data?.value?.blocks?h.data.value:DEF();
+  ITEMS=r.data||[];EVC=null;setTimeout(()=>pzNav&&pzNav(),0);if(ec&&Array.isArray(ec.data)){EVC={pub:0,hid:0};ec.data.forEach(x=>{if(x.visibility==='public')EVC.pub+=+x.n;else EVC.hid+=+x.n})}HOME=h.data?.value?.blocks?h.data.value:DEF();HOMEOK=!!h.data?.value?.blocks;
   if(h.data?.value?.blocks)applyNav();paintImg();applyLayout();
   if(r.error){app.innerHTML='<p class="empty">Load failed: '+esc(r.error.message)+'</p>';return false}
   return true
@@ -2338,7 +2338,7 @@ const lkMode=k=>LOCK[k]||'open';
 const lkSave=()=>{try{sessionStorage.setItem('e4lk',JSON.stringify(LKP))}catch(e){}};
 async function lkLoad(){LOCK={};LKOK={};const r=await sb.rpc('lock_info');if(r.error||!Array.isArray(r.data)){try{LOCK=JSON.parse(localStorage.getItem('e4lkm')||'{}')||{}}catch(e){}window.__lkm=LOCK;lkNav();return}r.data.forEach(x=>LOCK[x.scope]=x.mode);window.__lkm=LOCK;try{localStorage.setItem('e4lkm',JSON.stringify(LOCK))}catch(e){}lkNav();
  if(admin)return;await Promise.all(Object.keys(LKP).filter(k=>lkMode(k)==='password').map(async k=>{const q=await sb.rpc('lock_ok',{p_scope:k,p_pw:LKP[k]});LKOK[k]=!q.error&&q.data===true;if(!LKOK[k]){delete LKP[k];lkSave()}}))}
-function pgVis(){const m=$('#mateNav'),z=$('#puzzleNav');if(m)m.hidden=!admin&&!!HOME.hideBan;if(z)z.hidden=!admin&&!!HOME.hidePuz;try{localStorage.setItem('e4pgvis',JSON.stringify({ban:!!HOME.hideBan,puz:!!HOME.hidePuz}))}catch(e){}}
+function pgVis(){if(!HOMEOK)return;const m=$('#mateNav'),z=$('#puzzleNav');if(m)m.hidden=!admin&&!!HOME.hideBan;if(z)z.hidden=!admin&&!!HOME.hidePuz;try{localStorage.setItem('e4pgvis',JSON.stringify({ban:!!HOME.hideBan,puz:!!HOME.hidePuz}))}catch(e){}}
 function lkNav(){document.querySelectorAll('nav a').forEach(a=>{const k=lkScopeOf(a.dataset.n);a.hidden=!admin&&!!k&&lkMode(k)==='private'});document.documentElement.classList.remove('lkw');pgVis()}
 const lkOpen=k=>admin||lkMode(k)==='open'||(lkMode(k)==='password'&&!!LKOK[k]);
 const lkScopeOf=a=>!a?'home':a==='post'||a==='posts'?'post':a==='log'?'log':a==='memo'?'memo':a==='lines'?'line':a==='gallery'?'gallery':null;
