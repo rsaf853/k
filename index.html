@@ -60,9 +60,9 @@ nav a:not(.prw *){white-space:nowrap;display:inline-flex;flex-direction:column;a
 .hr{display:flex;gap:2px}
 .ib{display:inline-grid;place-items:center;min-width:30px;height:30px;color:var(--mut);font:600 12px var(--sans);text-decoration:none;transition:color .15s}.ib:hover{color:var(--fg)}.ib.s{min-width:24px;height:24px}
 #theme{color:var(--fg);min-width:38px;width:38px;margin-left:4px}
-/* back to light the wipe rises from the bottom: hold the turn until it reaches the header */
-:root.thl #theme .tsw i{transition-delay:.5s}
-/* theme switch: a square knob slides inside a rectangular track */.tsw{position:relative;display:block;width:30px;height:16px;border:1.5px solid currentColor}.tsw i{position:absolute;top:2px;left:2px;width:10px;height:9px;background:currentColor;transition:left .35s cubic-bezier(.6,0,.2,1)}#theme[data-s="dark"] .tsw i{left:15px}#theme:hover .tsw{background:var(--hl)}
+/* 토글은 화면 전환(쓸기)과 따로, 누르는 즉시 움직임 */
+:root.tsx #theme{color:#fff}
+/* theme switch: a square knob slides inside a rectangular track */.tsw{position:relative;display:block;width:30px;height:16px;border:1.5px solid currentColor}.tsw i{position:absolute;top:2px;bottom:2px;left:2px;width:10px;background:currentColor;transition:left .35s cubic-bezier(.6,0,.2,1)}#theme[data-s="dark"] .tsw i{left:calc(100% - 12px)}#theme:hover .tsw{background:var(--hl)}
 .hr{align-items:center;gap:0;height:100%}.hpcs{display:flex;height:100%}.hp{position:relative;display:grid;place-items:center;width:20px;height:100%;padding:0;color:var(--fg)}.hp svg{width:16px;height:16px;stroke:var(--fg);stroke-width:1.5;stroke-linejoin:round;fill:var(--bg);--pe:var(--fg);transition:fill .15s}.hp.on svg,.hp:hover svg{fill:var(--fg);--pe:var(--bg)}.hp:focus-visible{outline:1px solid var(--fg);outline-offset:-3px}.hcap{display:block;position:relative;height:100%;width:64px;margin-right:6px}.hcap span{position:absolute;right:0;top:50%;transform:translate(6px,-50%);font:500 12.5px/1 var(--sans);letter-spacing:-.03em;text-transform:none;color:var(--fg);white-space:nowrap;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none}.hr[data-cur=mate]:not([data-h]) .hcap [data-k=mate],.hr[data-cur=puzzle]:not([data-h]) .hcap [data-k=puzzle],.hr[data-h=mate] .hcap [data-k=mate],.hr[data-h=puzzle] .hcap [data-k=puzzle]{opacity:1;transform:translate(0,-50%);font-weight:700}@media(max-width:720px){.hcap{display:none}}
 .puzzle-page{max-width:760px;margin:0 auto}.puzzle-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}.puzzle-head h1{font-size:24px}.puzzle-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,.62fr);gap:22px;align-items:start}.puzzle-board-wrap{container-type:inline-size;min-width:0}.puzzle-board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:1px solid var(--fg);background:repeating-conic-gradient(var(--hl2) 0 25%,transparent 0 50%) 0 0/25% 25%;overflow:hidden}.puzzle-square{aspect-ratio:1;display:grid;place-items:center;border:0;padding:0;background:transparent;position:relative}.puzzle-square.sel{background:color-mix(in srgb,var(--fg) 26%,transparent)}.puzzle-square .bnpc{width:88%;height:88%;pointer-events:none}.puzzle-square .bnpc.w{--pf:var(--cw);--ps:var(--cwl);--pe:#111}.puzzle-square .bnpc.k{--pf:var(--ck);--ps:var(--ckl);--pe:var(--cw)}.puzzle-square .bnpc.w,.puzzle-square .bnpc.k{stroke-width:1.4}.puzzle-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.puzzle-tag{border:1px solid var(--line);padding:2px 7px;color:var(--mut);font:600 10px var(--sans)}.puzzle-instruction{font-size:13px;line-height:1.7;margin:0 0 12px}.puzzle-status{min-height:42px;padding:9px 10px;border:1px solid var(--line);font-size:12px;color:var(--mut);margin:12px 0}.puzzle-status.good{border-color:var(--fg);color:var(--fg)}.puzzle-status.bad{border-color:var(--fg);color:var(--fg)}.puzzle-actions{display:flex;flex-wrap:wrap;gap:6px}.puzzle-actions .btn{padding:6px 10px}.puzzle-loading{display:grid;place-items:center;min-height:min(58vh,520px);margin:0;padding:0;text-align:center;color:var(--mut);font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;animation:puzpulse 1.4s ease-in-out infinite}@keyframes puzpulse{50%{opacity:.35}}@media(max-width:620px){.puzzle-layout{grid-template-columns:1fr;gap:14px}.puzzle-head{margin-bottom:12px}.puzzle-board-wrap{max-width:560px;margin:0 auto;width:100%}.puzzle-status{margin:8px 0}.puzzle-page{max-width:560px}}
 main{flex:1;padding:24px 0 56px}
@@ -1060,6 +1060,11 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
 /* ---------- memo board: every memo is a square of a chessboard ---------- */
 /* theme wipe: the browser's own cross-fade is switched off, the new picture is revealed by the clip-path animation in JS */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+:root.tsx #theme{view-transition-name:tsw;color:#fff}
+:root.tsx #theme .tsw{background:none}
+::view-transition-group(tsw){mix-blend-mode:difference;z-index:3}
+::view-transition-old(tsw){display:none}
+::view-transition-new(tsw){animation:none}
 ::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
 /* ---------- gallery drag-to-sort ---------- */
 .gsort .gi{cursor:var(--curp)}.gsort .gi:active{cursor:var(--curp)}
@@ -1504,6 +1509,27 @@ mark,mark *{letter-spacing:inherit;word-spacing:inherit;font-kerning:normal}
 </style>
 </head>
 <body>
+<style>
+.kq{display:inline-block;margin-right:.03em;position:relative;vertical-align:baseline;color:inherit;text-decoration:none;transition:width .35s cubic-bezier(.7,0,.2,1)}
+.kq-r{display:block;position:relative;clip-path:inset(-.04em -.1em -.16em)}
+.kq i{display:block;width:max-content;font-style:inherit;white-space:nowrap;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.kq::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.kq i+i{position:absolute;left:0;top:1.7em}
+.kq.on i{transform:translateY(-1.7em)}.kq.on::after{transform:none}
+</style>
+<script>
+/* 여기에 이동할 주소를 넣으세요 */
+const QUEEN_URL='https://체스.online';
+const homeKQ=h=>h.replace(/King(?:['’]|&#39;)s/i,m=>`<a class="kq" href="${QUEEN_URL}"><span class="kq-r"><i>${m}</i><i aria-hidden="true">Queen’s</i></span></a>`);
+(()=>{
+const set=(a,on)=>{const w=a.querySelectorAll('i');a.style.width=w[0].offsetWidth+'px';a.offsetWidth;a.style.width=w[on?1:0].offsetWidth+'px';a.classList.toggle('on',on)};
+for(const [ev,on] of [['pointerover',true],['pointerout',false],['focusin',true],['focusout',false]])
+  document.addEventListener(ev,e=>{const a=e.target.closest&&e.target.closest('.kq');if(a&&!a.contains(e.relatedTarget))set(a,on)});
+/* 터치: 글자가 바뀌는 걸 보여준 뒤 이동 */
+document.addEventListener('click',e=>{const a=e.target.closest('.kq');if(!a||matchMedia('(hover: hover)').matches)return;e.preventDefault();set(a,true);setTimeout(()=>location.href=a.href,420)});
+})();
+</script>
+
 <script>document.body.dataset.pg=location.hash.replace('#/','').split('/')[0]</script>
 <script>
 (function(){
@@ -1875,8 +1901,9 @@ function titleBlock(F,P){
  /* notation: each "5.Nc3 a6" pair stays on one line when it wraps */
  const mvs=L?part('mv','m','1.e4 …'):P.mv?`<div class="m">${esc(P.mv).split(/\s+(?=\d+\.)/).map(x=>`<span style="white-space:nowrap">${x}</span>`).join(' ')}</div>`:'';
  /* the title always sits on two lines (Caro-Kann / Defence), split where the two lines come out closest in length, so every page's heading has the same shape */
+ const kq=h=>h.replace(/^King['’]s/,m=>`<a class="kq" href="${QUEEN_URL}"><span class="kq-r"><i>${m}</i><i aria-hidden="true">Queen’s</i></span></a>`);
  const two=t=>{const w=String(t).trim().split(/\s+/);if(w.length<2)return esc(t);let k=1,bd=1e9;for(let j=1;j<w.length;j++){const d=Math.max(w.slice(0,j).join(' ').length,w.slice(j).join(' ').length);if(d<bd){bd=d;k=j}}return esc(w.slice(0,k).join(' '))+'<br>'+esc(w.slice(k).join(' '))};
- const ttl=L?part('title','t','Title'):P.title?`<div class="t" data-p="${F}pair.title">${rtc(String(P.rt||'').split(/[\s,\/]+/))}${two(P.title)}</div>`:'';
+ const ttl=L?part('title','t','Title'):P.title?`<div class="t" data-p="${F}pair.title">${rtc(String(P.rt||'').split(/[\s,\/]+/))}${kq(two(P.title))}</div>`:'';
  return part('code','l','CODE')+(L?part('rt','rtin','R18 / G18 / NSFW'):'')+ttl+part('sub','s','Subtitle')+mvs}
 function auSection(an,pg){
  const B=PB(pg),F=PF(pg);
@@ -2188,9 +2215,9 @@ let THT=false;
 const setTheme=t=>{const r=document.documentElement;r.dataset.theme=t;try{sessionStorage.setItem('theme',t)}catch(e){}paintTheme()};
 $('#theme').onclick=()=>{if(THT)return;const to=isDark()?'light':'dark';
  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return setTheme(to);
- THT=true;const R=document.documentElement;R.classList.toggle('thl',to==='light');const vt=document.startViewTransition(()=>setTheme(to));
+ THT=true;const R=document.documentElement;R.classList.add('tsx');const vt=document.startViewTransition(()=>setTheme(to));
  vt.ready.then(()=>{document.documentElement.animate({clipPath:to==='dark'?['inset(0 0 100% 0)','inset(0 0 0 0)']:['inset(100% 0 0 0)','inset(0 0 0 0)']},{duration:700,easing:'cubic-bezier(.5,0,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(()=>{});
- vt.finished.finally(()=>{THT=false;R.classList.remove('thl')})};
+ vt.finished.finally(()=>{THT=false;R.classList.remove('tsx')})};
 $('#puzzleNav').onclick=()=>{location.hash='#/puzzle'};$('#mateNav').onclick=()=>{location.hash='#/banners'};(function(){const h=document.querySelector('.hr');if(!h)return;const on=e=>{const b=e.target.closest&&e.target.closest('.hp');if(b)h.dataset.h=b.dataset.k},off=e=>{const b=e.target.closest&&e.target.closest('.hp');if(b&&!b.contains(e.relatedTarget))delete h.dataset.h};h.addEventListener('pointerover',on);h.addEventListener('pointerout',off);h.addEventListener('focusin',on);h.addEventListener('focusout',off)})();
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{try{sessionStorage.removeItem('theme')}catch(e){}delete document.documentElement.dataset.theme;paintTheme()});
 /* data */
@@ -2747,9 +2774,9 @@ const lvPgn=()=>LVLI.pgn||lvData().pgn;
 const lvLen=()=>LVLI.pgn&&LVZ?LVZ.G.M.length:(LVZ?LVZ.seq.length:0);
 const lvPl=s=>lvData().players[s]||{};
 function lvHead(){const o=LVLI.pgn?cxSpec(lvData().pgn):LVZ.o,vp=String(o.h.Variation||'').split(/\s*,\s*/).filter(Boolean),op=[o.h.Opening,vp[0]].filter(Boolean).join(' ');let tt=o.h.Event||o.h.Site||op||'Game',ts=o.h.Site&&o.h.Site!==tt?o.h.Site:'';
- return{tt,ts}}
+ return{tt:"King's Gambit Accepted",ts}}
 const lvLiVs=(j,w,b)=>{try{const i=[j.players.white,j.players.black].map(p=>String(((p||{}).user||{}).id||((p||{}).user||{}).name||'').toLowerCase());return i.includes(w.toLowerCase())&&i.includes(b.toLowerCase())}catch(e){return false}};
-function lvLiApply(){if(!$('.lv'))return;const prevN=LVLI.n||0,same=!!LVLI.id&&LVLI.gid===LVLI.id,end=!LVLI.pgn||!LVLI.live||!same||LVS.cur>=prevN;LVZ=lvGame();LVLI.n=lvLen();LVLI.gid=LVLI.id;if(end)LVS.cur=lvLen();LVS.cur=Math.min(LVS.cur,lvLen());LVS.sel=Math.max(1,LVS.cur);const H=lvHead(),a=$('#lvh3'),b=$('#lvsub');if(a)a.textContent=H.tt;if(b)b.textContent=H.ts;lvPaint()}
+function lvLiApply(){if(!$('.lv'))return;const prevN=LVLI.n||0,same=!!LVLI.id&&LVLI.gid===LVLI.id,end=!LVLI.pgn||!LVLI.live||!same||LVS.cur>=prevN;LVZ=lvGame();LVLI.n=lvLen();LVLI.gid=LVLI.id;if(end)LVS.cur=lvLen();LVS.cur=Math.min(LVS.cur,lvLen());LVS.sel=Math.max(1,LVS.cur);const H=lvHead(),a=$('#lvh3'),b=$('#lvsub');if(a&&a.dataset.t!==H.tt){a.dataset.t=H.tt;a.innerHTML=homeKQ(esc(H.tt))}if(b)b.textContent=H.ts;lvPaint()}
 async function lvLiLoad(){const li=lvData().li||{},w=String(li.w||'').trim(),b=String(li.b||'').trim(),my=++LVLI.seq;
  if(!LVLI.tm)LVLI.tm=setInterval(()=>{if($('.lv'))lvLiLoad()},10000);
  if(!w||!b){if(LVLI.pgn){LVLI.pgn='';LVLI.raw='';LVLI.ck=null;LVLI.sw=false;LVLI.st='';LVLI.win='';LVLI.pl=null;LVLI.live=false;lvLiApply()}return}
@@ -3102,7 +3129,7 @@ function lvEdit(){const L=lvData(),P=L.players,f=(s,lab)=>{const p=P[s]||{};retu
 function lvHome(){lvStop();lvData();LVZ=lvGame();const intro=false;LVS.cur=intro?0:lvLen();LVS.sel=Math.max(1,LVS.cur);const o=LVZ.o,done=lvLen()>=LVZ.n,vp=String(o.h.Variation||'').split(/\s*,\s*/).filter(Boolean),op=[o.h.Opening,vp[0]].filter(Boolean).join(' '),full=op?op+(vp.length>1?', '+vp.slice(1).join(', '):''):'',HD=lvHead(),tt=HD.tt,ts=HD.ts;
  const TB=(t,pc,nm,on)=>`<button${on?' class="on"':''} data-lt="${t}" aria-label="${nm}"><svg class="lvti" viewBox="0 0 40 40" aria-hidden="true"><use href="#bn${pc}"/></svg><span class="lvtx">${nm}</span></button>`;
  const mph=HOME.mhomeImg||(HOME.mside===false?'':(isDark()?(HOME.imgMD||HOME.imgD||HOME.imgM||HOME.img):(HOME.imgM||HOME.img))||'');
- app.innerHTML=`<section class="lv"><div class="lvg"><div class="mhfirst${mph?'':' noph'}">${mph?`<figure class="mhph"><img src="${esc(mph)}" alt=""></figure>`:''}<div class="lvt"><div class="lvt1">${em()?'<button class="btn" id="lvedit">EDIT</button>':''}</div><h3 id="lvh3">${esc(tt)}</h3><p id="lvsub">${esc(ts)}</p></div>
+ app.innerHTML=`<section class="lv"><div class="lvg"><div class="mhfirst${mph?'':' noph'}">${mph?`<figure class="mhph"><img src="${esc(mph)}" alt=""></figure>`:''}<div class="lvt"><div class="lvt1">${em()?'<button class="btn" id="lvedit">EDIT</button>':''}</div><h3 id="lvh3">${homeKQ(esc(tt))}</h3><p id="lvsub">${esc(ts)}</p></div>
  <div class="lvlft"><div class="lvbar lvbk${lvData().ck==='l'?' ckl':''}" id="lvpb"></div><div id="lvbd"></div><div class="lvbar lvwh${lvData().ck==='l'?' ckl':''}" id="lvpw"></div><div class="lvctr"><button class="bt" data-lv="s" aria-label="start">${IC.s}</button><button class="bt" data-lv="-" aria-label="back">${IC.b}</button><button class="bt" data-lv="p" id="lvplay" aria-label="play">${IC.p}</button><button class="bt" data-lv="+" aria-label="next">${IC.n}</button><div class="lvpr" id="lvpr"><s><i></i></s></div><span class="lvpg" id="lvpg"></span></div></div></div><div class="mhdiv"></div><div class="lvrgt">
  <div class="lvpn on" data-lp="juke"><div id="lvjk"></div></div><div class="lvpn" data-lp="moves"><div class="lvmv" id="lvmv"></div><div class="lvpv" id="lvpv"></div></div><div class="lvpn" data-lp="chat"><div class="lvch" id="lvch"></div><div id="lvcf"></div></div></div></div></section>`;
  lvPaint();lvChat();lvCForm();lvJuke();jkAuto();if(intro)lvIntro();
