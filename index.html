@@ -1040,6 +1040,10 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
 @media(min-width:721px){
  body.fp .shell{grid-template-columns:0 minmax(0,1fr);column-gap:0;padding:0 11vw}
  body.fp .side:not(.prw *){transform:translateX(-110%);opacity:0;pointer-events:none;overflow:hidden}
+ /* full page + pair page with its own picture: the left image slides back in (same width as normal) */
+ body.fp.prpg:has(#im.prsd) .shell{grid-template-columns:var(--iw) minmax(0,1fr);column-gap:32px;padding:0 20px}
+ body.fp.prpg:has(#im.prsd) .side:not(.prw *){transform:none;opacity:1;pointer-events:auto;overflow:visible}
+ @media(max-width:1024px){body.fp.prpg:has(#im.prsd) .shell{column-gap:22px;padding:0 16px}}
  /* the board column never gets taller than the screen: board + two player bars + controls ~ 230px of chrome */
  body.fp .lvg,body.noside .lvg{grid-template-columns:minmax(280px,1fr) minmax(0,min(calc((100% - 22px) * .5238),max(320px,calc(100vh - 230px)),max(320px,calc(100svh - 230px))))}
 }
@@ -1522,13 +1526,13 @@ mark,mark *{letter-spacing:inherit;word-spacing:inherit;font-kerning:normal}
 /* King's 위에 올리면 Queen’s (글자별 슬롯) */
 const QUEEN_URL='https://체스.online';
 const kqSplit=w=>[...w].map((c,i)=>`<i style="--d:${i*.035}s">${c==="'"?'&#39;':c}</i>`).join('');
-const homeKQ=h=>h.replace(/King(?:['’]|&#39;)s/i,`<a class="kq" href="${QUEEN_URL}" aria-label="Queen’s"><span class="a" aria-hidden="true">${kqSplit("King's")}</span><span class="b" aria-hidden="true">${kqSplit('Queen’s')}</span></a>`);
+const homeKQ=h=>h.replace(/King(?:['’]|&#39;)s/i,`<a class="kq" href="${QUEEN_URL}" target="_blank" rel="noopener" aria-label="Queen’s"><span class="a" aria-hidden="true">${kqSplit("King's")}</span><span class="b" aria-hidden="true">${kqSplit('Queen’s')}</span></a>`);
 (()=>{
 const set=(el,on)=>{const [a,b]=el.children;el.style.width=a.offsetWidth+'px';el.offsetWidth;el.style.width=(on?b:a).offsetWidth+'px';el.classList.toggle('on',on)};
 for(const [ev,on] of [['pointerover',true],['pointerout',false],['focusin',true],['focusout',false]])
   document.addEventListener(ev,e=>{const a=e.target.closest&&e.target.closest('.kq');if(a&&!a.contains(e.relatedTarget))set(a,on)});
 /* 터치: 글자가 바뀌는 걸 보여준 뒤 이동 */
-document.addEventListener('click',e=>{const a=e.target.closest('.kq');if(!a||matchMedia('(hover: hover)').matches)return;e.preventDefault();set(a,true);setTimeout(()=>location.href=a.href,650)});
+document.addEventListener('click',e=>{const a=e.target.closest('.kq');if(!a||matchMedia('(hover: hover)').matches)return;e.preventDefault();set(a,true);setTimeout(()=>{const w=window.open(a.href,'_blank');if(w)w.opener=null;else location.href=a.href},650)});
 })();
 </script>
 
@@ -3993,6 +3997,19 @@ sb.auth.onAuthStateChange((ev,s)=>{const was=admin;admin=!!s;if(!admin){EDITM=fa
  if(ev==='INITIAL_SESSION'||was===admin)return;
  setTimeout(async()=>{UNL={};if(await load())route()},0)});
 (async()=>{try{app.innerHTML=skel();const{data}=await sb.auth.getSession();admin=!!data.session;applyFP();sync();if(await load())route()}catch(x){app.innerHTML='<p class="empty">Load failed: '+esc(x.message||x)+'</p>'}})();
+</script>
+<script>
+/* 마우스 오버 때 브라우저 왼쪽 하단에 주소가 안 뜨게: 올려둔 동안만 href를 빼뒀다가, 누를 때 되돌림 */
+(()=>{
+let A=null,H='',C='',D='';
+const put=()=>{if(!A)return;if(!A.hasAttribute('href'))A.setAttribute('href',H);A.style.cursor=C;A.style.textDecorationLine=D;A=null};
+const take=a=>{const cs=getComputedStyle(a),cur=cs.cursor,line=cs.textDecorationLine;A=a;H=a.getAttribute('href');C=a.style.cursor;D=a.style.textDecorationLine;a.style.cursor=cur;if(line!=='none')a.style.textDecorationLine=line;a.removeAttribute('href')};
+const over=e=>{if(e.pointerType!=='mouse'||e.buttons)return;const t=e.target.closest&&e.target.closest('a');if(t===A)return;put();if(t&&t.hasAttribute('href')&&!t.isContentEditable)take(t)};
+addEventListener('pointerover',over,true);
+document.documentElement.addEventListener('pointerleave',put);
+addEventListener('pointerdown',put,true);
+addEventListener('pointerup',e=>{const x=e.clientX,y=e.clientY;setTimeout(()=>{const n=document.elementFromPoint(x,y);if(n&&e.pointerType==='mouse')over({pointerType:'mouse',buttons:0,target:n})},0)},true);
+})();
 </script>
 </body>
 </html>
