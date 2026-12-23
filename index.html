@@ -1533,6 +1533,7 @@ mark,mark *{letter-spacing:inherit;word-spacing:inherit;font-kerning:normal}
 .jkmini .jkmhd{grid-template-columns:52px minmax(0,1fr);padding-right:12px}
 .jkmini .jkms .jkmhd{padding-right:0}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap">
 </head>
 <body>
 <style>
@@ -1576,6 +1577,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('.kq');if(!a||mat
 try{const h=location.hash;if(h&&h!=='#'&&h!=='#/')return;if(sessionStorage.getItem('e4intro'))return}catch(e){}
 document.body.insertAdjacentHTML('afterbegin','<style>#lp{position:fixed;inset:0;z-index:99999;background:var(--bg);color:var(--fg);--lmu:#c4c4c4;letter-spacing:-.04em}:root[data-theme=dark] #lp{--lmu:#484848}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #lp{--lmu:#484848}}#lp canvas{display:block;width:100%;height:100%;touch-action:none}#lp h1{position:absolute;left:50%;top:max(36px,6vh,env(safe-area-inset-top,0px));translate:-50%;margin:0;white-space:nowrap;font:600 clamp(22px,3.2vw,36px)/1.4 var(--sans);letter-spacing:-.06em}#lp h1 button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-bottom:2px solid;padding:0 0 1px}</style><div id="lp"><canvas></canvas><h1>King’s Gambit <button type="button">Accepted</button></h1></div>');
 const el=document.getElementById('lp');
+/* King’s → Queen’s 뒤집기 */
+el.insertAdjacentHTML('beforeend',String.raw`<style>#lp h1 .k{pointer-events:auto;z-index:2;cursor:pointer;display:grid;justify-items:start;line-height:1.2;white-space:nowrap}
+#lp h1 .k i,#lp h1 .k em{grid-area:1/1;display:block;font-style:normal;font-weight:700;overflow:hidden;height:1.2em;pointer-events:none}
+#lp h1 .k em{font-style:italic;font-family:Newsreader,Georgia,serif;font-weight:500;padding-right:.08em}#lp h1 .k span{display:inline-block}
+#lp h1 .t4 span{transition:rotate .22s ease-in}#lp h1 .t4 i span{transition:rotate .25s ease-out calc(.22s + var(--i)*.06s)}#lp h1 .t4 em span{rotate:x 90deg;transition-delay:calc(var(--i)*.06s)}#lp.q h1 .t4 i span{rotate:x -90deg;transition:rotate .22s ease-in calc(var(--i)*.06s)}#lp.q h1 .t4 em span{rotate:x 0deg;transition:rotate .25s ease-out calc(.22s + var(--i)*.06s)}
+</style>`);
 /* 제목: 좌상단 두 줄 + 슬롯머신 ? */
 el.insertAdjacentHTML('beforeend',String.raw`<style>#lp h1{left:clamp(24px,4vw,48px);right:auto;top:calc(clamp(24px,4vw,48px) - .14em + env(safe-area-inset-top,0px));translate:none;text-align:left;font-size:clamp(44px,5vw,64px);line-height:1}#lp h1 button{display:block;width:fit-content;margin:0;padding:0 0 2px;border:0;cursor:var(--curp);background:linear-gradient(var(--fg),var(--fg)) 0 100%/100% 3px no-repeat}#lp h1 button span{display:inline-block;vertical-align:top;height:1.2em;line-height:1.2;overflow:hidden}#lp h1 button i{display:block;font-style:normal;transition:translate .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.05s)}#lp h1 button i::after{display:block;white-space:pre;content:attr(data-c) "\A " attr(data-c) "\A " attr(data-c)}#lp h1 button span:last-child{width:0;transition:width .45s}#lp h1 button:hover i,#lp h1 button:focus-visible i{translate:0 -75%}#lp h1 button:hover span:last-child,#lp h1 button:focus-visible span:last-child{width:.52em}@media(prefers-reduced-motion:reduce){#lp h1 button i,#lp h1 button span:last-child{transition:none}}#lp h1,#lp h1 button{font-weight:500}#lp h1 button{position:fixed;right:clamp(24px,4vw,48px);bottom:calc(clamp(24px,4vw,48px) + env(safe-area-inset-bottom,0px))}@media(min-width:721px){#lp h1{font-size:clamp(56px,6vw,80px)}}@media(max-width:720px){#lp h1 button{bottom:auto;top:calc(104px + env(safe-area-inset-top,0px))}}</style>`);
 {const b=el.querySelector('h1 button');b.setAttribute('aria-label','Accepted');b.innerHTML=[...'Accepted?'].map((ch,i)=>`<span aria-hidden="true" style="--i:${i}"><i data-c="${ch}">${ch==='?'?'&nbsp;':ch}</i></span>`).join('')}
@@ -1611,7 +1618,7 @@ function mesh(pr,n){const F=[];for(let i=0;i<pr.length-1;i++){const[r1,y1]=pr[i]
  box(-7,7,pr===PR?338:328,400);box(-28,-7,362,376);box(7,28,362,376);return F}
 const SMOOTH=mesh(PR,48),LOW=mesh(GEO,8);
 const turn=([x,y,z])=>view([x*Math.cos(yaw)-z*Math.sin(yaw),y,x*Math.sin(yaw)+z*Math.cos(yaw)]);
-function king(){const vis=[];for(const f of v===3?LOW:SMOOTH){const m=turn(f.n),q=f.p.map(p=>turn([p[0],p[1]-200,p[2]])),x=(q[0][0]+q[2][0])/2,y=(q[0][1]+q[2][1])/2,z=(q[0][2]+q[1][2]+q[2][2]+q[3][2])/4;
+function king(){const vis=[];for(const f of CUR){const m=turn(f.n),q=f.p.map(p=>turn([p[0],p[1]-200,p[2]])),x=(q[0][0]+q[2][0])/2,y=(q[0][1]+q[2][1])/2,z=(q[0][2]+q[1][2]+q[2][2]+q[3][2])/4;
   if(m[0]*x+m[1]*y+m[2]*(z+900)>=0)continue;const lit=-.55*m[0]+.62*m[1]-.56*m[2];
   const fill=v===1?BG:v===2?(f.half?FG:BG):v===3?(lit>.6?BG:lit>.2?'#888':FG):(lit>.55?'#2c2c2c':'#000');vis.push({z,p:q.map(scr),ln:f.ln,fill})}
  vis.sort((a,b)=>b.z-a.z);const path=p=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath()};c.lineJoin='round';
@@ -1640,12 +1647,33 @@ function memo(h,low){const t=cmt(h.i);if(!t)return;const p=MV[h.i].k?[t]:['',t],
  c.strokeStyle=FG;c.lineWidth=.8;c.beginPath();if(nar){c.moveTo(x,y-10);c.lineTo(x+BW,y-10)}else{c.moveTo(right?h.x+h.w-6:h.x+6,h.y+h.h/2);c.lineTo(right?x:x+BW,y+P+LH/2)}c.stroke();
  c.fillStyle=BG;c.fillRect(x,y,BW,BH);
  let by=y;items.forEach(o=>{const mid=by+P+LH/2;c.fillStyle=FG;if(o.k)c.strokeRect(x+P+.5,mid-2.5,5,5);else c.fillRect(x+P,mid-3,6,6);o.L.forEach((l,i)=>c.fillText(l,x+P+IND,mid+i*LH));by+=o.h+4})}
+const O={m:0,q:1};
+/* King’s → serif, 킹 → 퀸 */
+const QR=[[0,0],[92,0],[96,8],[92,18],[78,22],[80,32],[72,40],[52,52],[38,82],[26,140],[22,205],[24,222],[48,230],[50,238],[42,244],[28,250],[26,260],[34,290],[58,340],[42,336],[22,346],[10,356],[16,372],[0,388]];
+const TOOTH=[a=>30*Math.pow(Math.abs(Math.cos(4*a)),5),a=>13*Math.cos(8*a),a=>0][O.q];
+function lathe(u,qn){const F=[],P=PR.map(([r,y],i)=>[r+(QR[i][0]-r)*u,y+(QR[i][1]-y)*u]),ty=(i,a)=>P[i][1]+(i===18?TOOTH(a)*u:0);
+ for(let i=0;i<P.length-1;i++){const r1=P[i][0],r2=P[i+1][0],dy=P[i+1][1]-P[i][1],l=Math.hypot(r2-r1,dy)||1;for(let k=0;k<48;k++){const a=k/48*6.2832,b=(k+1)/48*6.2832,m=(a+b)/2,q=(r,y,t)=>[r*Math.cos(t),y,r*Math.sin(t)];
+  F.push({p:[q(r1,ty(i,a),a),q(r1,ty(i,b),b),q(r2,ty(i+1,b),b),q(r2,ty(i+1,a),a)],n:[dy/l*Math.cos(m),-(r2-r1)/l,dy/l*Math.sin(m)],ln:LINES.includes(i)})}}
+ const s=1-u;if(s>.03){const box=(x1,x2,y1,y2)=>{const q=(x,y,z)=>[x,y,z*7*s],f=(p,n)=>F.push({p,n});for(const z of[-1,1])f([q(x1,y1,z),q(x2,y1,z),q(x2,y2,z),q(x1,y2,z)],[0,0,z]);for(const[x,d]of[[x1,-1],[x2,1]])f([q(x,y1,-1),q(x,y1,1),q(x,y2,1),q(x,y2,-1)],[d,0,0]);f([q(x1,y2,-1),q(x2,y2,-1),q(x2,y2,1),q(x1,y2,1)],[0,1,0])};
+  box(-7*s,7*s,328,328+72*s);box(-28*s,-7*s,362,376);box(7*s,28*s,362,376)}
+ return F}
+let CUR,SPIN=0,U=0,last=performance.now(),KM,QM;
+function qmesh(){const now=performance.now(),d=Math.min(50,now-last)/800;last=now;U=Math.max(0,Math.min(1,U+(el.classList.contains('q')?d:-d)));
+ const e=U*U*(3-2*U);SPIN=0;
+ if(O.m===0)return lathe(e);
+ if(O.m===1){SPIN=e*6.2832;return lathe(e<.5?0:1)}
+ KM=KM||lathe(0);QM=QM||lathe(1);const cut=e*430-10,mid=f=>(f.p[0][1]+f.p[2][1])/2;return QM.filter(f=>mid(f)<cut).concat(KM.filter(f=>mid(f)>=cut))}
+{const k=el.querySelector('h1 .k');const word=(tag,w)=>`<${tag} aria-hidden="true">`+[...w].map((ch,i)=>`<span style="--i:${i}">${ch}</span>`).join('')+`</${tag}>`;k.innerHTML=word('i','King’s')+word('em','Queen’s');k.setAttribute('role','link');k.tabIndex=0;k.setAttribute('aria-label','King’s');k.className='k t4';
+ const on=b=>{el.classList.toggle('q',b);k.setAttribute('aria-label',b?'Queen’s':'King’s')};addEventListener('pageshow',()=>on(false));let touched=false;
+ const go=()=>location.assign('https://체스.online');
+ k.onpointerenter=e=>{if(e.pointerType==='mouse')on(true)};k.onpointerleave=e=>{if(e.pointerType==='mouse')on(false)};k.onfocus=()=>{if(k.matches(':focus-visible'))on(true)};k.onblur=()=>on(false);
+ k.onpointerdown=e=>touched=e.pointerType!=='mouse';k.onclick=()=>{if(touched&&!el.classList.contains('q'))on(true);else go()}}
 function draw(t){const dt=Math.min(50,t-prev)/1000;prev=t;if(!el.isConnected)return;const s=getComputedStyle(el);BG=s.getPropertyValue('--bg').trim();FG=s.getPropertyValue('--fg').trim();MU=s.getPropertyValue('--lmu').trim();
  if(over||pin){/* exf4를 킹 앞으로 */mx*=.9;const goal=-1.5708-KEY/per*6.2832,d=Math.atan2(Math.sin(goal-orbit),Math.cos(goal-orbit));orbit+=d*Math.min(1,dt*5)}
  else if(hov!==KEY)orbit+=dt*.12;
  if(!over&&!pin&&hov!==KEY){const f=px<0;mx+=((f?0:px/W-.5)-mx)*.07;my+=((f?0:py/H-.5)-my)*.07;yaw+=dt*.25}
  orbit+=vel;yaw+=vel;vel*=.93;
- const Y=yaw;yaw+=mx*2.4;pitch=.22+my*.6;
+ const Y=yaw;CUR=qmesh();yaw+=mx*2.4+SPIN;pitch=.22+my*.6;
  c.clearRect(0,0,W,H);hits=[];const w=scene();w.filter(x=>x.z>0).forEach(x=>x.d());king();w.filter(x=>x.z<=0).forEach(x=>x.d());
  yaw=Y;const h=hit(px,py);hov=h?h.i:-1;cv.style.cursor=h&&h.i===KEY?'var(--curp)':'var(--cur)';const m=h||((over||pin)&&hits.find(b=>b.i===KEY));if(m)memo(m);else if(sel>=0)memo({i:sel},true);requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
