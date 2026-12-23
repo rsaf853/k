@@ -332,7 +332,7 @@ input,select,textarea{padding:6px 9px}
 /* scrollbars: the browser draws none anywhere; while something scrolls, a thin bar on a hairline track (black, white in dark mode) shows where you are along its edge */
 *{scrollbar-width:none}
 ::-webkit-scrollbar{display:none;width:0;height:0}
-#sbi{position:fixed;left:0;top:0;z-index:2147483000;width:1px;height:0;background:var(--line);pointer-events:none;opacity:0;transition:opacity .35s}
+#sbi{position:fixed;left:0;top:0;z-index:99998;width:1px;height:0;background:var(--line);pointer-events:none;opacity:0;transition:opacity .35s}
 #sbi b{position:absolute;left:-1px;top:0;width:3px;height:0;background:var(--fg)}
 #sbi.h{height:1px}#sbi.h b{left:0;top:-1px;width:0;height:3px}
 #sbi.on{opacity:1;transition:none}
@@ -1044,6 +1044,8 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
  body.fp.prpg:has(#im.prsd) .shell{grid-template-columns:var(--iw) minmax(0,1fr);column-gap:32px;padding:0 20px}
  body.fp.prpg:has(#im.prsd) .side:not(.prw *){transform:none;opacity:1;pointer-events:auto;overflow:visible}
  @media(max-width:1024px){body.fp.prpg:has(#im.prsd) .shell{column-gap:22px;padding:0 16px}}
+ /* full page: the header picture stays hidden, so only the pair picture shows when the image slides back in (delay = let it slide out first) */
+ body.fp #im.im .imi{visibility:hidden;transition:visibility 0s .6s}
  /* the board column never gets taller than the screen: board + two player bars + controls ~ 230px of chrome */
  body.fp .lvg,body.noside .lvg{grid-template-columns:minmax(280px,1fr) minmax(0,min(calc((100% - 22px) * .5238),max(320px,calc(100vh - 230px)),max(320px,calc(100svh - 230px))))}
 }
