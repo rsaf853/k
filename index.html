@@ -1536,25 +1536,36 @@ mark,mark *{letter-spacing:inherit;word-spacing:inherit;font-kerning:normal}
 </head>
 <body>
 <style>
-.kq{display:inline-block;position:relative;vertical-align:baseline;color:inherit;text-decoration:none;transition:width .4s}
-.kq>span{display:block;width:max-content;white-space:nowrap;clip-path:inset(-.04em -.1em -.16em)}
-.kq .b{position:absolute;left:0;top:0}
-.kq i{display:inline-block;font-style:normal;transition:transform .4s cubic-bezier(.7,0,.2,1);transition-delay:var(--d)}
-.kq .b i{transform:translateY(150%)}
-.kq.on .a i{transform:translateY(-150%)}
-.kq.on .b i{transform:none}
+.kq{display:inline-flex;align-items:flex-start;height:1.2em;margin:-.1em 0;white-space:nowrap;color:inherit;text-decoration:none;position:relative;isolation:isolate}
+.kq>span{position:relative;flex:none;height:1.2em;line-height:1.2;clip-path:inset(0 -.08em);transition:width .45s}
+.kq>span::before{content:"";position:absolute;inset:var(--t,.08em) -.5px var(--u,.08em);z-index:-1;background:currentColor;transform:scaleY(0);transform-origin:bottom;transition:transform .3s cubic-bezier(.7,0,.2,1) calc(var(--i)*.05s)}
+.kq>span:first-of-type::before{left:-.06em}.kq>span:last-of-type::before{right:-.1em}
+.kq i{display:block;position:relative;font-style:normal;white-space:pre;transition:translate .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.05s),color .2s calc(var(--i)*.05s)}
+.kq i::after{content:attr(data-c) "\A " attr(data-c) "\A " attr(data-c);position:absolute;left:0;top:100%;white-space:pre}
+.kq.on>span::before{transform:scaleY(1)}
+.kq.on i{translate:0 -3.6em;color:var(--bg)}
+@media(prefers-reduced-motion:reduce){.kq>span,.kq>span::before,.kq i{transition:none}}
 </style>
 <script>
-/* King's 위에 올리면 Queen’s (글자별 슬롯) */
+/* King's 위에 올리면 Queen’s : Accepted / Declined? 와 같은 칸 채움 + 슬롯 */
 const QUEEN_URL='https://체스.online';
-const kqSplit=w=>[...w].map((c,i)=>`<i style="--d:${i*.035}s">${c==="'"?'&#39;':c}</i>`).join('');
-const homeKQ=h=>h.replace(/King(?:['’]|&#39;)s/i,`<a class="kq" href="${QUEEN_URL}" target="_blank" rel="noopener" aria-label="Queen’s"><span class="a" aria-hidden="true">${kqSplit("King's")}</span><span class="b" aria-hidden="true">${kqSplit('Queen’s')}</span></a>`);
+const kqCells=(now,next)=>Array.from({length:Math.max(now.length,next.length)},(_,i)=>`<span aria-hidden="true" style="--i:${i}${now[i]?'':';width:0em'}"><i data-c="${next[i]||' '}">${now[i]||' '}</i></span>`).join('');
+const homeKQ=h=>h.replace(/King(?:['’]|&#39;)s/i,`<a class="kq" href="${QUEEN_URL}" target="_blank" rel="noopener" aria-label="Queen’s">${kqCells("King's",'Queen’s')}</a>`);
 (()=>{
-const set=(el,on)=>{const [a,b]=el.children;el.style.width=a.offsetWidth+'px';el.offsetWidth;el.style.width=(on?b:a).offsetWidth+'px';el.classList.toggle('on',on)};
+const set=(el,on)=>{
+  /* 칸 높이를 지금 글꼴의 대문자 높이에 맞춰 위아래 여백을 똑같이 */
+  const st=getComputedStyle(el),x=document.createElement('canvas').getContext('2d');x.font=`${st.fontWeight} 100px ${st.fontFamily}`;
+  const m=x.measureText('H'),base=(120+m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2,pad=19;
+  el.style.setProperty('--t',(base-m.actualBoundingBoxAscent-pad)/100+'em');el.style.setProperty('--u',(120-base-pad)/100+'em');
+  const c=document.createElement('b');c.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:inherit';el.appendChild(c);
+  const fs=parseFloat(getComputedStyle(el).fontSize),w=t=>{if(t===' ')return'0em';c.textContent=t;return c.offsetWidth/fs+'em'};
+  const cells=[...el.querySelectorAll(':scope>span')].map(p=>{const i=p.firstChild;return[p,w(i.textContent),w(i.dataset.c)]});c.remove();
+  cells.forEach(([p,a])=>{if(!p.style.width)p.style.width=a});el.offsetWidth;
+  cells.forEach(([p,a,b])=>p.style.width=on?b:a);el.classList.toggle('on',on)};
 for(const [ev,on] of [['pointerover',true],['pointerout',false],['focusin',true],['focusout',false]])
   document.addEventListener(ev,e=>{const a=e.target.closest&&e.target.closest('.kq');if(a&&!a.contains(e.relatedTarget))set(a,on)});
 /* 터치: 글자가 바뀌는 걸 보여준 뒤 이동 */
-document.addEventListener('click',e=>{const a=e.target.closest('.kq');if(!a||matchMedia('(hover: hover)').matches)return;e.preventDefault();set(a,true);setTimeout(()=>{const w=window.open(a.href,'_blank');if(w)w.opener=null;else location.href=a.href},650)});
+document.addEventListener('click',e=>{const a=e.target.closest('.kq');if(!a||matchMedia('(hover: hover)').matches)return;e.preventDefault();set(a,true);setTimeout(()=>{const w=window.open(a.href,'_blank');if(w)w.opener=null;else location.href=a.href},1000)});
 })();
 </script>
 
