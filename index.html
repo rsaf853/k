@@ -1596,7 +1596,7 @@ function scene(){const words=[];[[110,-.22],[-5,.2],[-120,-.1]].forEach(([y,t],r
  return words.sort((a,b)=>b.z-a.z)}
 /* 코멘트: 판 없이 ■(Kai) □(Ray), 직선 연결. BNCM = [Kai, Ray] */
 function memo(h){const m=MV[h.i],p=BNCM[m.n]||[];if(!p.some(Boolean))return;const nar=W<=720,BW=nar?W-48:248,right=h.x+h.w/2<W/2,LH=17,P=2,IND=13;
- c.textAlign='left';c.textBaseline='middle';c.font='300 12px "Pretendard Variable",Pretendard,system-ui';c.letterSpacing='-0.48px';
+ c.textAlign='left';c.textBaseline='middle';c.font=`300 ${nar?12:13.5}px "Pretendard Variable",Pretendard,system-ui`;c.letterSpacing='-0.48px';
  const items=p.map((t,k)=>{if(!t)return;const L=[];let l='';t.split(' ').forEach(o=>{const n=l?l+' '+o:o;if(c.measureText(n).width>BW-P*2-IND&&l){L.push(l);l=o}else l=n});L.push(l);return{k,L,h:L.length*LH+P*2}}).filter(Boolean);
  const BH=items.reduce((a,o)=>a+o.h+4,-4),x=nar?24:right?W-BW-32:32,T=el.querySelector('h1').getBoundingClientRect(),y=nar?H-BH-48:Math.max(24,Math.min(Math.max(h.y,x<T.right+24?T.bottom+24:24),H-BH-24));
  c.strokeStyle=FG;c.lineWidth=.8;c.beginPath();if(nar){c.moveTo(x,y-10);c.lineTo(x+BW,y-10)}else{c.moveTo(right?h.x+h.w-6:h.x+6,h.y+h.h/2);c.lineTo(right?x:x+BW,y+P+LH/2)}c.stroke();
@@ -3090,7 +3090,7 @@ document.addEventListener('click',e=>{const mi=e.target.closest&&e.target.closes
    has touched the page, so if YouTube is held back the music starts on the first click or key press anywhere (controls excepted: they act themselves) */
 let JKAUTO=false;
 function jkAuto(){if(JKAUTO||JK.live)return;JKAUTO=true;if(innerWidth<=720||matchMedia('(hover:none)').matches)return; /* phones and touch screens: no autoplay */
- const go=()=>{if(document.getElementById('intro'))return setTimeout(go,150);if(!document.getElementById('jkv')||JK.live||!JK.al)return;
+ const go=()=>{if(document.getElementById('lp'))return setTimeout(go,150);if(!document.getElementById('jkv')||JK.live||!JK.al)return;
   if(!jkTracks().some(x=>x.v)&&!jkPlMode())return;jkStart();
   setTimeout(()=>{if(JK.on||!JK.live)return;
    const C='[data-jkp],[data-jkm],[data-jkt],[data-jk],[data-jkma],[data-jkmt],#jkbar,#jkvo,#jkmvo';
@@ -3179,8 +3179,8 @@ function lvHome(){lvStop();lvData();LVZ=lvGame();const intro=false;LVS.cur=intro
 function lvIntro(){const n=lvLen(),dt=Math.max(LVI.min,Math.min(LVI.max,Math.round(LVI.total/n))),tok=LVS.tok;
  const start=()=>{if(tok!==LVS.tok||LVS.tm||!$('.lv'))return;const b=$('#lvplay');if(b){b.innerHTML=IC.pa;b.classList.add('on')}
   LVS.tm=setInterval(()=>{if(!$('.lv')||LVS.cur>=n)return lvStop();lvGo(LVS.cur+1)},dt)};
- /* wait for the entrance screen (#intro) to finish and leave, then give the start position a moment before the first move */
- const wait=()=>{if(tok!==LVS.tok||!$('.lv'))return;if(document.getElementById('intro'))return setTimeout(wait,120);setTimeout(start,LVI.wait)};
+ /* wait for the entrance screen (#lp) to finish and leave, then give the start position a moment before the first move */
+ const wait=()=>{if(tok!==LVS.tok||!$('.lv'))return;if(document.getElementById('lp'))return setTimeout(wait,120);setTimeout(start,LVI.wait)};
  wait()}
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.lv'))return;const t=e.target;let x;
  
