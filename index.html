@@ -1532,6 +1532,15 @@ mark,mark *{letter-spacing:inherit;word-spacing:inherit;font-kerning:normal}
 .jkmini.dd:not(.open) .jkmsv,.jkmini.dd:not(.open) .jkmnx{opacity:0}
 .jkmini .jkmhd{grid-template-columns:52px minmax(0,1fr);padding-right:12px}
 .jkmini .jkms .jkmhd{padding-right:0}
+
+/* player open / close: one smooth motion */
+.jkmini.mob{animation:none}
+.jkmini.dd{opacity:0;transform:translateY(-10px);clip-path:inset(-2px -2px 100% -2px);pointer-events:none;visibility:hidden;transition:opacity .22s ease,transform .34s cubic-bezier(.22,.8,.24,1),clip-path .34s cubic-bezier(.22,.8,.24,1),visibility 0s .34s}
+.jkmini.dd.open{opacity:1;transform:none;clip-path:inset(-2px);pointer-events:auto;visibility:visible;transition:opacity .22s ease,transform .34s cubic-bezier(.22,.8,.24,1),clip-path .34s cubic-bezier(.22,.8,.24,1),visibility 0s}
+.jkmini.dd .jkmbd{clip-path:none;transition:none}
+.jkmini.dd .jkmnb{width:7px;border:solid var(--fg);border-width:1px 0 1px 1px}.jkmini.dd .jkmnb:hover,.jkmini.dd .jkmnb:focus-visible{width:21px}
+.jkmini.dd .jkmsv,.jkmini.dd .jkmnx{opacity:1!important}
+@media(prefers-reduced-motion:reduce){.jkmini.dd,.jkmini.dd.open{transition:none}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap">
 </head>
@@ -1590,7 +1599,7 @@ const BNMV='e4 e5|f4 exf4|Nf3 g5|Bc4 g4|O-O gxf3|Qxf3 Qf6|e5 Qxe5|d3 Bh6|Nc3 Ne7
 const BNCM=[["", ""], ["He played 2.f4 without looking at the board. Told me I play like I’m afraid of breaking the pieces.", "He actually hesitated for thirty seconds on move two. Painful."], ["Trying to hold the extra pawn as the textbook says.", "Book move. Good little scholar."], ["Pushing the knight back. I thought I had the initiative here.", ""], ["5.O-O!! He just left the knight there. When I asked if it was a slip, he laughed and tapped the clock.", "Took the bait. Look at his ears go red—he thinks I blundered a whole piece."], ["Defending the f4 pawn. My hands were sweating.", ""], ["7.e5 — Another pawn thrown away just to open the e-file. Complete disregard for material.", "Greed. Always clinging to what’s already broken."], ["", ""], ["Trying to develop and castle quickly, but there is no safe square.", "Hiding behind the pawns."], ["", ""], ["Hoping a check would slow him down.", "Spite check."], ["12...Nd4? Thought I was counter-attacking his queen and the c2 square. Naive.", "Cute try, Anderson."], ["13.Rxe7+! A full rook sacrifice on top of the knight. He didn’t even pause to calculate.", "Gone. His face when the rook came off the board—worth the whole afternoon."], ["Retreating the bishop to protect the king, abandoning the h6-c1 diagonal.", "Coward’s retreat."], ["Forced to keep guarding c7 and f8, or so I thought.", ""], ["16.Bb4! The bishop can’t be taken (16...Qxb4 17.Nxc7+ forks King and Rook). Every piece he has is aimed at me.", "Nowhere to put the lady."], ["17...Bf8 — Threatening mate on g7. Had to bring the bishop all the way back.", "All his pieces are back on the first rank where they started. Tragic."], ["18...Ne6 — Blocking the check and covering the rook on h8, walking straight into the pin.", ""], ["Trying to breathe and free my light-squared bishop, far too late.", "Took the rook back with interest."], ["20.Bb5! Pinning the queen to the king. I had to take it.", "Goodbye, Queen."], ["21...Kd7 — Royal fork. Stepping out was the only legal move left.", "King’s out for a stroll in the rain."], ["", ""], ["23...Bxd6 — Taking the knight to stop the bleeding, missing the final net.", ""], ["24...Bc5 — Interposing. If 24...Kd7, he just takes everything.", ""], ["", "Dragging it out. Stubborn bastard never knows when a game is dead."], ["", ""], ["", ""], ["Down a queen for two minor pieces, position in ruins.", ""], ["Stopped the clock before he could mate me on the d-file. He told me: “Stop hoarding wood, nerd. Burn the board if you have to.”", "Finally tipped his king over."]];
 /* 제목 흩어놓기: King’s 좌상단, Gambit 우측 중간, Accepted 좌하단 */
 el.insertAdjacentHTML('beforeend','<style>#lp canvas{position:relative;z-index:1}#lp h1{inset:0;pointer-events:none;font-size:clamp(56px,7.2vw,112px);font-weight:700}#lp h1 b{position:absolute;font-weight:inherit}#lp h1 .k{left:32px;top:calc(44px + env(safe-area-inset-top,0px))}#lp h1 .g{right:32px;top:44%}#lp h1 button{pointer-events:auto;z-index:2;left:32px;right:auto;top:auto;bottom:calc(28px + env(safe-area-inset-bottom,0px))}@media(max-width:720px){#lp h1{font-size:48px}#lp h1 button{top:auto;bottom:calc(100px + env(safe-area-inset-bottom,0px))}}</style>');
-el.insertAdjacentHTML('beforeend','<style>#lp h1{font-size:clamp(48px,min(7.2vw,15.8vh),160px)}#lp h1 .k{left:4vw;top:calc(13vh + env(safe-area-inset-top,0px))}#lp h1 .g{left:10vw;right:auto;top:calc(13vh + 1.34em + env(safe-area-inset-top,0px))}#lp h1 button{left:auto;right:5.6vw;top:52%;bottom:auto}@media(max-width:720px),(orientation:portrait){#lp h1{font-size:clamp(46px,14vw,104px)}#lp h1 .k{left:6vw;top:calc(5vh + env(safe-area-inset-top,0px))}#lp h1 .g{left:18vw;top:calc(5vh + 1.2em + env(safe-area-inset-top,0px))}#lp h1 button{right:6vw;top:auto;bottom:calc(5vh + env(safe-area-inset-bottom,0px))}}@media(max-width:720px){#lp h1 button{bottom:calc(max(120px,15vh) + env(safe-area-inset-bottom,0px))}}</style>');
+el.insertAdjacentHTML('beforeend','<style>#lp h1{font-size:clamp(48px,min(7.2vw,15.8vh),160px)}#lp h1 .k{left:4vw;top:calc(13vh + env(safe-area-inset-top,0px))}#lp h1 .g{left:10vw;right:auto;top:calc(13vh + 1.34em + env(safe-area-inset-top,0px))}#lp h1 button{left:auto;right:5.6vw;top:52%;bottom:auto}@media(max-width:720px),(orientation:portrait){#lp h1{font-size:clamp(46px,14vw,104px)}#lp h1 .k{left:6vw;top:calc(5vh + env(safe-area-inset-top,0px))}#lp h1 .g{left:18vw;top:calc(5vh + 1.2em + env(safe-area-inset-top,0px))}#lp h1 button{right:6vw;top:auto;bottom:calc(5vh + env(safe-area-inset-bottom,0px))}}@media(max-width:720px){#lp h1 button{bottom:calc(max(80px,9.5vh) + env(safe-area-inset-bottom,0px))}}</style>');
 {const h=el.querySelector('h1');h.firstChild.remove();h.insertAdjacentHTML('afterbegin','<b class="k">King’s</b> <b class="g">Gambit</b> ')}
 const MV=BNMV.flatMap((m,n)=>m.split(' ').map((t,k)=>({t,n,k}))),N=MV.length,KEY=3,per=Math.ceil(N/3);
 const cv=el.querySelector('canvas'),c=cv.getContext('2d'),acc=el.querySelector('h1 button');
@@ -3116,9 +3125,10 @@ addEventListener('resize',()=>{const m=document.getElementById('jkmini');if(m&&!
 addEventListener('hashchange',()=>setTimeout(()=>{if(JK.live)jkMini()},0));
 /* mini player: shown on every other page while an album is loaded */
 const jkSpBg=a=>a.sp?`background-image:url('${esc(jkSpS(a.sp))}')`:'';
+const jkSet=(el,h)=>{if(el&&el.__h!==h){el.__h=h;el.innerHTML=h}};
 function jkMini(){let m=document.getElementById('jkmini');const show=JK.al&&(JK.mo||JK.live);
  {const n=document.getElementById('jkNav');if(n){const o=!!(JK.al&&JK.mo);n.classList.toggle('on',o);n.setAttribute('aria-expanded',o);const h=n.closest('.hr');if(o)h.dataset.cur='juke';else if(h.dataset.cur==='juke')h.dataset.cur=''}};
- if(!show){if(m)m.hidden=true;return}
+ if(!show){if(m)m.classList.remove('open');return}
  if(!m){m=document.createElement('div');m.id='jkmini';m.className='jkmini';m.setAttribute('role','region');m.setAttribute('aria-label','music');document.body.appendChild(m)}
  const a=JK.al,L=jkList(),T=jkTracks(),tr=T[JK.cur],mob=innerWidth<=720,fpm=false,key=(mob?'m':fpm?'f':'d')+JK.ai+'|'+(a.t||'')+'|'+T.length+'|'+L.length;
  const parts=()=>`<div class="jkmhd"><span class="jkcd" id="jkmcd">${jkCd(a)}</span><span><b id="jkmt"></b><small id="jkma"></small></span></div>
@@ -3138,15 +3148,16 @@ function jkMini(){let m=document.getElementById('jkmini');const show=JK.al&&(JK.
   m.innerHTML=`<div class="jkmbd">${parts()}${tl()}</div>
   <span class="jkmnx">${L.map((x,i)=>i===JK.ai?'':`<button type="button" class="jkmnb" data-jkma="${i}" aria-label="${esc(x.a+' — '+x.t)}" title="${esc(x.a+' — '+x.t)}" style="${jkSpBg(x)}"></button>`).join('')}</span>
   <button type="button" class="jkmsv" data-jkm="o" aria-label="open or close the player" title="${esc(a.a+' — '+a.t)}" style="${jkSpBg(a)}">${a.sp?'':`<span>${esc(String(a.t||'').toUpperCase())}</span>`}</button>`}
- m.hidden=false;m.classList.toggle('open',!!JK.mo);jkMiniFit(m);jkMlsFit(m);
+ m.hidden=false;jkMiniFit(m);if(JK.mo&&!m.classList.contains('open'))void m.offsetWidth;m.classList.toggle('open',!!JK.mo);
+ {const f=key+'|'+!!JK.mo+'|'+innerWidth+'|'+innerHeight;if(m.dataset.f!==f){m.dataset.f=f;jkMlsFit(m)}}
  if(fpm){$('#jkmt2').textContent=tr?tr.t:a.t;$('#jkma2').textContent=a.a||'';$('#jkmp2').innerHTML=JK.on?JKI.pause:JKI.play}
- $('#jkmt').textContent=tr?tr.t:a.t;$('#jkma').textContent=a.a+' · '+a.t;$('#jkmp').innerHTML=JK.on?JKI.pause:JKI.play;{const d=$('#jkmcd');if(d)d.classList.toggle('go',JK.on)}const c2=$('#jkmcd2');if(c2)c2.classList.toggle('go',JK.on);
- const vv=JK.mute?0:JKV;$('#jkmvo').style.setProperty('--v',vv+'%');$('#jkmmu').innerHTML=vv==0?JKI.off:vv<50?JKI.low:JKI.vol;
+ $('#jkmt').textContent=tr?tr.t:a.t;$('#jkma').textContent=a.a+' · '+a.t;jkSet($('#jkmp'),JK.on?JKI.pause:JKI.play);{const d=$('#jkmcd');if(d)d.classList.toggle('go',JK.on)}const c2=$('#jkmcd2');if(c2)c2.classList.toggle('go',JK.on);
+ const vv=JK.mute?0:JKV;$('#jkmvo').style.setProperty('--v',vv+'%');jkSet($('#jkmmu'),vv==0?JKI.off:vv<50?JKI.low:JKI.vol);
  m.querySelectorAll('#jkmls li').forEach((li,k)=>li.classList.toggle('cur',k===JK.cur));
  $('#jkmf').style.width=(JK.d?Math.min(100,JK.t/JK.d*100):0)+'%';$('#jkmtc').textContent=jkFmt(JK.t);$('#jkmtd').textContent=jkFmt(JK.d)}
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#jkNav'))return;
  if(!JK.al){const L=jkList(),i=JK.ai>=0?JK.ai:jkDef();if(!L[i])return;JK.ai=i;JK.al=L[i];JK.mo=false}
- JK.mo=!JK.mo;jkMini()});
+ JK.mo=!JK.mo;jkMini();if(JK.mo&&innerWidth<=720)jkYT(()=>{})});
 ['pointerover','pointerout'].forEach(t=>document.addEventListener(t,e=>{const n=e.target.closest&&e.target.closest('#jkNav');if(!n)return;const h=n.closest('.hr');if(t==='pointerover')h.dataset.h='juke';else delete h.dataset.h}));
 document.addEventListener('click',e=>{const mi=e.target.closest&&e.target.closest('#jkmini');if(!mi)return;const T=jkTracks();let x;
  if(x=e.target.closest('[data-jkma]')){const i=+x.dataset.jkma,L=jkList();if(!L[i]||i===JK.ai)return;jkStop();JK.ai=i;JK.al=L[i];JK.live=true;JK.mo=true;jkStart();return jkMini()}
