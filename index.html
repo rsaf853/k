@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script>if (/^(www\.)?e4e5\.uk$/.test(location.hostname)) location.replace('https://k.likes.me.uk' + location.pathname + location.search + location.hash);</script>
+<style>@media(min-width:721px) and (orientation:landscape){#lp h1 .k{left:20.7vw!important;top:26.6vh!important;right:auto!important;bottom:auto!important;translate:none!important;rotate:none!important}#lp h1 .g{left:55.1vw!important;top:64vh!important;right:auto!important;bottom:auto!important;translate:none!important;rotate:none!important}#lp h1 button{left:74.8vw!important;top:77.7vh!important;right:auto!important;bottom:auto!important;translate:none!important;rotate:none!important}#lp h1 .k,#lp h1 .g{font-size:8.1vw!important;font-weight:800!important;letter-spacing:-.07em!important}#lp h1 button{font-size:4vw!important;font-weight:400!important}}@media(max-width:720px),(orientation:portrait){#lp h1 .k{left:8vw!important;top:9.5vh!important;right:auto!important;bottom:auto!important;translate:none!important;rotate:none!important}#lp h1 .g{left:40vw!important;top:16vh!important;right:auto!important;bottom:auto!important;translate:none!important;rotate:none!important}#lp h1 button{left:35.5vw!important;top:82vh!important;right:auto!important;bottom:auto!important;translate:none!important;rotate:none!important}#lp h1 .k,#lp h1 .g{font-size:17vw!important;font-weight:800!important;letter-spacing:-.07em!important}#lp h1 button{font-size:8vw!important;font-weight:400!important}#lp h1 button{letter-spacing:-.04em!important}}#lp h1 .k{color:var(--bg)!important;-webkit-text-stroke:4px var(--fg);paint-order:stroke fill}#lp h1 .g{color:var(--fg)!important}#lp h1 :is(.k,.g) *{letter-spacing:inherit!important}#lp h1 button span{overflow:visible!important;clip-path:inset(0 -.25em)}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
@@ -1606,7 +1608,7 @@ const cv=el.querySelector('canvas'),c=cv.getContext('2d'),acc=el.querySelector('
 let W,H,S,CY,v=1,px=-99,py=-99,orbit=0,prev=0,hov=-1,hits=[],over=false,pin=false,sel=-1,BG,FG,MU;
 /* 그 수를 둔 쪽 코멘트만: 백 수순 = Ray(1), 흑 수순 = Kai(0) */
 const cmt=i=>(BNCM[MV[i].n]||[])[MV[i].k?0:1]||'';
-function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0);S=W<=720?Math.min(W/480,(H-300)/440):Math.min(W/600,H/600);CY=W<=720?H/2-38:H/2}addEventListener('resize',size);size();
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0);S=W<=720?Math.min(W/410,(H-260)/440):Math.min(W/600,H/600);CY=W<=720?H/2-12:H/2}addEventListener('resize',size);size();
 const hit=(x,y)=>[...hits].reverse().find(b=>x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h);
 let vel=0,lx=null,moved=0,touch=false;const spin=d=>{pin=false;vel=Math.max(-.12,Math.min(.12,d))};
 cv.onpointerdown=e=>{touch=e.pointerType!=='mouse';lx=px=e.clientX;py=e.clientY;moved=0;cv.setPointerCapture(e.pointerId)};
