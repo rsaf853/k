@@ -1613,14 +1613,23 @@ const cmt=i=>(BNCM[MV[i].n]||[])[MV[i].k?0:1]||'';
 function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0);S=W<=720?Math.min(W/410,(H-260)/440):Math.min(W/600,H/600);CY=W<=720?H/2-12:H/2}addEventListener('resize',size);size();
 const hit=(x,y)=>[...hits].reverse().find(b=>x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h);
 let vel=0,lx=null,moved=0,touch=false;const spin=d=>{sx=d};
-cv.onpointerdown=e=>{touch=e.pointerType!=='mouse';lx=px=e.clientX;ly=py=e.clientY;moved=0;sx=sy=0;cv.setPointerCapture(e.pointerId)};
-cv.onpointerup=cv.onpointercancel=()=>{lx=null;hx=null};
-cv.onpointermove=e=>{world=MODE==='b'&&lx!==null;src=lx!==null?'d':'h';px=e.clientX;py=e.clientY;let dx=0,dy=0,k=0;
+/* 터치: 한 손가락 = 궤도만, 두 손가락 = 전체 */
+const pts=new Map();let multi=false;
+const mid=()=>{const[a,b]=[...pts.values()];return[(a[0]+b[0])/2,(a[1]+b[1])/2]};
+cv.onpointerdown=e=>{touch=e.pointerType!=='mouse';
+ if(touch){if(e.isPrimary){pts.clear();multi=false}pts.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);
+  if(pts.size>1){multi=true;moved=99;sx=sy=0;[lx,ly]=mid();return}}
+ lx=px=e.clientX;ly=py=e.clientY;moved=0;sx=sy=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);lx=null;hx=null};
+cv.onpointermove=e=>{let X=e.clientX,Y=e.clientY;const t=e.pointerType!=='mouse';
+ if(t){if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[X,Y]);
+  if(multi){if(lx===null||pts.size<2)return;[X,Y]=mid()}}
+ world=MODE==='b'&&lx!==null&&(!t||multi);src=t&&!multi?'o':lx!==null?'d':'h';px=X;py=Y;let dx=0,dy=0,k=0;
  if(lx!==null){dx=px-lx;dy=py-ly;lx=px;ly=py;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){k=.013;home=false}}
  else if(MODE!=='a'&&e.pointerType==='mouse'){if(hx!==null){dx=px-hx;dy=py-hy;k=hov===KEY?0:.009}hx=px;hy=py;
   if(k&&!home){const lim=v=>Math.max(-.035,Math.min(.035,v));sx=lim(sx+dx*.00035);sy=lim(sy+dy*.00035);k=0}}
  if(k){sx=Math.max(-.25,Math.min(.25,dx*k));sy=Math.max(-.25,Math.min(.25,dy*k));
-  if(src==='h')HR=roll(HR,sx,sy);else if(world)WR=roll(WR,sx,sy);else KR=roll(KR,sx,sy)}};
+  if(src==='o')ORB=roll(ORB,sx,sy);else if(src==='h')HR=roll(HR,sx,sy);else if(world)WR=roll(WR,sx,sy);else KR=roll(KR,sx,sy)}};
 cv.addEventListener('wheel',e=>{e.preventDefault();vel=Math.max(-.12,Math.min(.12,vel+(e.deltaY+e.deltaX)*.0002))},{passive:false});cv.onpointerleave=()=>{px=py=-99};
 cv.onclick=e=>{if(moved>6)return;const h=hit(e.clientX,e.clientY);if(!h||h.i!==KEY)pin=false;if(h&&touch&&cmt(h.i))sel=h.i;if(h&&h.i===KEY)enter();else if(Math.hypot(e.clientX-W/2,e.clientY-CY)<150*S){home=true;sx=sy=0;/* 두 번 누르면 킹↔퀸 */const n=performance.now();if(el.classList.contains('q')){if(wait){clearTimeout(wait);wait=0;const u='https://체스.online';location.assign(u)}else wait=setTimeout(()=>{wait=0;el.classList.remove('q')},350);tap=-999}else if(n-tap<400){el.classList.add('q');tap=-999}else tap=n}};
 acc.onpointerenter=acc.onfocus=()=>over=true;acc.onpointerleave=acc.onblur=()=>over=false;
@@ -1651,14 +1660,14 @@ function roll(M,a,b){const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.
  return R.map(r=>[0,1,2].map(j=>r[0]*M[0][j]+r[1]*M[1][j]+r[2]*M[2][j]))}
 const view=p=>view0(mul(WR,p));
 /* 제자리: 회전축을 따라 남은 각도를 조금씩 줄임 */
-let wait=0,tap=-999,home=false,HR=[[1,0,0],[0,1,0],[0,0,1]],src='d';
+let wait=0,tap=-999,home=false,HR=[[1,0,0],[0,1,0],[0,0,1]],ORB=[[1,0,0],[0,1,0],[0,0,1]],src='d';
 function back(M,f){let t=Math.acos(Math.max(-1,Math.min(1,(M[0][0]+M[1][1]+M[2][2]-1)/2)));if(t<.003)return[[1,0,0],[0,1,0],[0,0,1]];
  if(t>3.1){M=roll(M,.08,.05);t=Math.acos(Math.max(-1,(M[0][0]+M[1][1]+M[2][2]-1)/2))}
  const d=2*Math.sin(t),x=(M[2][1]-M[1][2])/d,y=(M[0][2]-M[2][0])/d,z=(M[1][0]-M[0][1])/d,a=t*f,c=Math.cos(a),n=Math.sin(a),v=1-c;
  return[[c+x*x*v,x*y*v-z*n,x*z*v+y*n],[y*x*v+z*n,c+y*y*v,y*z*v-x*n],[z*x*v-y*n,z*y*v+x*n,c+z*z*v]]}
 const view0=([x,y,z])=>[x,y*Math.cos(pitch)+z*Math.sin(pitch),z*Math.cos(pitch)-y*Math.sin(pitch)];
 const scr=([x,y,z])=>{const k=S*900/(900+z);return[W/2+x*k,CY-y*k,k]};
-function item(i,pos,right){const at=(a,b)=>scr(view([pos[0]+right[0]*a,pos[1]+right[1]*a+b,pos[2]+right[2]*a])),o=at(0,0),z=view(pos)[2];let r=at(20,0),u=at(0,20);
+function item(i,pos,right){pos=mul(ORB,pos);right=mul(ORB,right);const at=(a,b)=>scr(view([pos[0]+right[0]*a,pos[1]+right[1]*a+b,pos[2]+right[2]*a])),o=at(0,0),z=view(pos)[2];let r=at(20,0),u=at(0,20);
  if(r[0]<o[0])r=at(-20,0);if(u[1]>o[1])u=at(0,-20);/* 뒤집혀도 글자는 바로 */
  return{z,d(){const key=i===KEY,on=!!cmt(i)&&(hov===i||sel===i||(key&&(over||pin)));c.save();c.transform((r[0]-o[0])/20,(r[1]-o[1])/20,(o[0]-u[0])/20,(o[1]-u[1])/20,o[0],o[1]);
   c.font=`${key?500:on?500:300} 18px "Pretendard Variable",Pretendard,system-ui`;c.letterSpacing='-0.72px';c.textAlign='center';c.textBaseline='middle';const t=MV[i].t,w=c.measureText(t).width;
@@ -1711,8 +1720,8 @@ function draw(t){const dt=Math.min(50,t-prev)/1000;prev=t;if(!el.isConnected)ret
  else if(hov!==KEY)orbit+=dt*.12;
  if(!over&&!pin&&hov!==KEY){const f=px<0;mx=my=0;yaw+=dt*.25}
  orbit+=vel;vel*=.93;
- if(home){HR=back(HR,.86);if(home===true){KR=back(KR,.86);WR=back(WR,.86)}const done=M=>M[0][0]+M[1][1]+M[2][2]>2.99999;if(done(HR)&&(home!==true||done(KR)&&done(WR)))home=false}
- if(lx===null){/* 놓은 뒤 관성 */if(Math.abs(sx)+Math.abs(sy)>.0005){if(src==='h')HR=roll(HR,sx,sy);else if(world)WR=roll(WR,sx,sy);else KR=roll(KR,sx,sy)}const f=MODE==='a'?.95:.92;sx*=f;sy*=f}else{sx*=.8;sy*=.8}
+ if(home){HR=back(HR,.86);if(home===true){KR=back(KR,.86);WR=back(WR,.86);ORB=back(ORB,.86)}const done=M=>M[0][0]+M[1][1]+M[2][2]>2.99999;if(done(HR)&&(home!==true||done(KR)&&done(WR)&&done(ORB)))home=false}
+ if(lx===null){/* 놓은 뒤 관성 */if(Math.abs(sx)+Math.abs(sy)>.0005){if(src==='o')ORB=roll(ORB,sx,sy);else if(src==='h')HR=roll(HR,sx,sy);else if(world)WR=roll(WR,sx,sy);else KR=roll(KR,sx,sy)}const f=MODE==='a'?.95:.92;sx*=f;sy*=f}else{sx*=.8;sy*=.8}
  const Y=yaw;CUR=qmesh();yaw+=mx*2.4+SPIN;pitch=.22+my*.6;
  c.clearRect(0,0,W,H);hits=[];const w=scene();w.filter(x=>x.z>0).forEach(x=>x.d());king();w.filter(x=>x.z<=0).forEach(x=>x.d());
  yaw=Y;const h=hit(px,py);hov=h?h.i:-1;cv.style.cursor=h&&h.i===KEY?'var(--curp)':'var(--cur)';const m=h||((over||pin)&&hits.find(b=>b.i===KEY));if(m)memo(m);else if(sel>=0)SP&&SP.i===sel&&memo(SP,true);requestAnimationFrame(draw)}
