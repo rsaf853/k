@@ -1620,12 +1620,12 @@ cv.onpointerdown=e=>{touch=e.pointerType!=='mouse';
  if(touch){if(e.isPrimary){pts.clear();multi=false}pts.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);
   if(pts.size>1){multi=true;moved=99;sx=sy=0;[lx,ly]=mid();return}}
  lx=px=e.clientX;ly=py=e.clientY;moved=0;sx=sy=0;cv.setPointerCapture(e.pointerId)};
-cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);lx=null;hx=null};
+let fl=null;cv.onpointerup=cv.onpointercancel=e=>{if(fl&&!multi&&performance.now()-fl[1]<80)vel=Math.max(-.05,Math.min(.05,fl[0]*.0008));fl=null;pts.delete(e.pointerId);lx=null;hx=null};
 cv.onpointermove=e=>{let X=e.clientX,Y=e.clientY;const t=e.pointerType!=='mouse';
  if(t){if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[X,Y]);
   if(multi){if(lx===null||pts.size<2)return;[X,Y]=mid()}}
  world=MODE==='b'&&lx!==null&&(!t||multi);src=t&&!multi?'o':lx!==null?'d':'h';px=X;py=Y;let dx=0,dy=0,k=0;
- if(lx!==null){dx=px-lx;dy=py-ly;lx=px;ly=py;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){k=.013;home=false}}
+ if(lx!==null){dx=px-lx;dy=py-ly;lx=px;ly=py;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){k=.013;home=false;/* 한 손가락: 궤도 결을 따라 좌우로만 */if(t&&!multi){orbit+=dx*.005;fl=[dx,performance.now()];k=0;pin=false}}}
  else if(MODE!=='a'&&e.pointerType==='mouse'){if(hx!==null){dx=px-hx;dy=py-hy;k=hov===KEY?0:.009}hx=px;hy=py;
   if(k&&!home){const lim=v=>Math.max(-.035,Math.min(.035,v));sx=lim(sx+dx*.00035);sy=lim(sy+dy*.00035);k=0}}
  if(k){sx=Math.max(-.25,Math.min(.25,dx*k));sy=Math.max(-.25,Math.min(.25,dy*k));
