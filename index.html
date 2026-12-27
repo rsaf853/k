@@ -201,12 +201,12 @@ h1{font-size:24px;font-weight:900;margin:0;letter-spacing:-.055em}.sub{color:var
 .ar .bk2{margin:0 max(0px,calc(var(--tm) - 28px))}
 .ar .pg{max-width:46em;transition:none}
 .ar.paged .pg{max-width:none;transition:transform .25s;will-change:transform}.ar.paged .bk2{overflow:hidden;position:relative}
-.ar .br2{display:none}.ar.paged .br2{display:flex;justify-content:space-between;align-items:center;padding-top:14px;margin:0 max(0px,calc(var(--tm) - 28px))}
+.ar .br2{display:none}.ar.paged .br2{display:flex;justify-content:space-between;align-items:center;padding-top:3px;margin:0 max(0px,calc(var(--tm) - 28px))}
 .br2 #pi2{font:500 11px var(--sans);color:var(--mut);font-variant-numeric:tabular-nums}.pn:not(.prw *){color:var(--mut);opacity:.7;padding:2px 8px;font-size:15px;line-height:1;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;touch-action:manipulation}.pn:hover{opacity:1;color:var(--fg)}.pn:disabled{opacity:.2;cursor:var(--cur)}.br2 .pn{visibility:hidden;pointer-events:none}
 .ar .br2,.zn,.pn:not(.prw *){-webkit-user-select:none;user-select:none}.ar.paged img{-webkit-user-drag:none}
 .zn{position:absolute;top:0;bottom:0;width:18%;display:flex;align-items:center;font:300 34px var(--sans);color:var(--fg);opacity:0;transition:opacity .15s;pointer-events:none;z-index:2}.zn.l{left:0}.zn.r{right:0;justify-content:flex-end}.zn.on{opacity:.22}.zn.off{opacity:0!important}.ar:not(.paged) .zn{display:none}
 #lst>.row:first-child,#lst>div>.ln:first-child{border-top:0}
-body.pgd main{padding-bottom:16px}
+body.pgd main{padding-bottom:0}
 #sq{display:block;margin-bottom:14px}#sq+.bar{margin-top:0}#sq+.lq{margin-top:0}
 .lq input[type=datetime-local]{width:auto;flex:none;padding:9px 8px}
 @media(max-width:720px){.lq{flex-wrap:wrap}.lq textarea{flex:1 1 100%}}
@@ -2744,6 +2744,7 @@ const FF={sans:{n:'sans-serif',tf:'"Pretendard Variable",Pretendard,sans-serif',
 const TWOP=()=>matchMedia('(min-width:900px) and (orientation:landscape)').matches,ffD=c=>'sans',ffo=c=>FF.sans;/* one font everywhere: no picker */
 const SZ=Array.from({length:23},(_,k)=>13+k*.5),GAP=48;
 let RS={th:'auto',ff:'',sz:2,l:1.8,c:-.03,m:28};try{Object.assign(RS,JSON.parse(localStorage.getItem('rs6')||'{}'))}catch(e){}if(!RS.v7){RS.sz=Math.max(0,SZ.indexOf([13,14,15,16,17,18,20,22,24][RS.sz]||15));RS.v7=1}
+if(matchMedia('(max-width:720px)').matches&&!RS.m145){if(RS.sz===SZ.indexOf(15))RS.sz=SZ.indexOf(14.5);RS.m145=1} /* mobile default 14.5px */
 let pI=0,pN=1;
 const sg=(k,o)=>`<div class="sg">${o.map(x=>`<button data-r="${k}" data-v="${x[0]}" class="${String(RS[k])===String(x[0])?'on':''}">${x[1]}</button>`).join('')}</div>`;
 const LN=[1.4,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2,2.4],TR=[-.06,-.05,-.04,-.03,-.02,-.01,0,.01,.02,.04],MG=[16,22,28,36,44,56,72,96,120],STEPS={l:LN,c:TR,m:MG};
@@ -2802,9 +2803,10 @@ function layout2(){const a=$('#ar');if(!a){document.body.classList.remove('pgd')
  const b=$('#bk2'),p=$('#pg2'),two=matchMedia('(min-width:900px) and (orientation:landscape)').matches;
  a.classList.toggle('paged',two);document.body.classList.toggle('pgd',two);
  if(!two){p.style.width=p.style.height=p.style.columnCount=p.style.columnGap=p.style.transform=b.style.height='';return}
- const br=a.querySelector('.br2'),h=Math.max(240,innerHeight-(b.getBoundingClientRect().top+scrollY)-(br?br.offsetHeight:24)-$('footer').offsetHeight-16);
+ const br=a.querySelector('.br2'),h=Math.max(240,innerHeight-(b.getBoundingClientRect().top+scrollY)-(br?br.offsetHeight:24)-$('footer').offsetHeight);
  b.style.height=h+'px';p.style.columnCount=2;p.style.columnGap=GAP+'px';p.style.width=pgW(b)+'px';p.style.height=h+'px';
- p2N=pgPages(b,p);go2(p2I)}
+ p2N=pgPages(b,p);go2(p2I);
+ const pi=$('#pi2');if(pi){pi.style.position='relative';pi.style.top='0px';const f=$('footer').getBoundingClientRect(),q=pi.getBoundingClientRect();pi.style.top=(f.top+f.height/2-q.top-q.height/2)+'px'}}
 function pgW(b){const w=Math.floor(b.getBoundingClientRect().width);return w-(w%2)}
 function pgPages(b,p){let r=p.scrollWidth;const o=p.getBoundingClientRect().left;[...p.children].slice(-8).forEach(c=>[...c.getClientRects()].forEach(q=>{if(q.width||q.height)r=Math.max(r,q.right-o)}));return Math.max(1,Math.ceil((r+GAP)/(pgW(b)+GAP)-.02))}
 function go2(i){const b=$('#bk2'),p=$('#pg2');if(!p||!$('#ar.paged'))return;p2I=Math.max(0,Math.min(p2N-1,i));p.style.transform=`translateX(${-p2I*(pgW(b)+GAP)}px)`;upd2()}
