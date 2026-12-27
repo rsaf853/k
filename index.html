@@ -2817,7 +2817,7 @@ function layout2(){const a=$('#ar');if(!a){document.body.classList.remove('pgd')
  const br=a.querySelector('.br2'),h=Math.max(240,innerHeight-(b.getBoundingClientRect().top+scrollY)-(br?br.offsetHeight:24)-$('footer').offsetHeight);
  b.style.height=h+'px';p.style.columnCount=2;p.style.columnGap=GAP+'px';p.style.width=pgW(b)+'px';p.style.height=h+'px';
  p2N=pgPages(b,p);go2(p2I);
- const pi=$('#pi2');if(pi){pi.style.position='relative';pi.style.top='0px';const f=$('footer').getBoundingClientRect(),q=pi.getBoundingClientRect();pi.style.top=(f.top+f.height/2-q.top-q.height/2)+'px'}}
+ const pi=$('#pi2');if(pi){pi.style.position='relative';pi.style.top='0px';const f=$('footer').getBoundingClientRect(),q=pi.getBoundingClientRect();pi.style.top=(f.top+f.height/2-q.top-q.height/2-10)+'px'}}
 function pgW(b){const w=Math.floor(b.getBoundingClientRect().width);return w-(w%2)}
 function pgPages(b,p){let r=p.scrollWidth;const o=p.getBoundingClientRect().left;[...p.children].slice(-8).forEach(c=>[...c.getClientRects()].forEach(q=>{if(q.width||q.height)r=Math.max(r,q.right-o)}));return Math.max(1,Math.ceil((r+GAP)/(pgW(b)+GAP)-.02))}
 function go2(i){const b=$('#bk2'),p=$('#pg2');if(!p||!$('#ar.paged'))return;p2I=Math.max(0,Math.min(p2N-1,i));p.style.transform=`translateX(${-p2I*(pgW(b)+GAP)}px)`;upd2()}
