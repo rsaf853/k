@@ -1631,10 +1631,16 @@ cv.onpointermove=e=>{let X=e.clientX,Y=e.clientY;const t=e.pointerType!=='mouse'
  if(k){sx=Math.max(-.25,Math.min(.25,dx*k));sy=Math.max(-.25,Math.min(.25,dy*k));
   if(src==='o')ORB=roll(ORB,sx,sy);else if(src==='h')HR=roll(HR,sx,sy);else if(world)WR=roll(WR,sx,sy);else KR=roll(KR,sx,sy)}};
 cv.addEventListener('wheel',e=>{e.preventDefault();vel=Math.max(-.12,Math.min(.12,vel+(e.deltaY+e.deltaX)*.0002))},{passive:false});cv.onpointerleave=()=>{px=py=-99};
-cv.onclick=e=>{if(moved>6)return;const h=hit(e.clientX,e.clientY);if(!h||h.i!==KEY)pin=false;if(h&&touch&&cmt(h.i))sel=h.i;if(h&&h.i===KEY)enter();else if(Math.hypot(e.clientX-W/2,e.clientY-CY)<150*S){home=true;sx=sy=0;/* 두 번 누르면 킹↔퀸 */const n=performance.now();if(el.classList.contains('q')){if(wait){clearTimeout(wait);wait=0;const u='https://체스.online';location.assign(u)}else wait=setTimeout(()=>{wait=0;el.classList.remove('q')},350);tap=-999}else if(n-tap<400){el.classList.add('q');tap=-999}else tap=n}};
+let OX=null,OY=null,MB=null,KH=[];
+/* 킹 실루엣 안을 눌렀는지 */
+const onKing=(x,y)=>KH.some(p=>{let n=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])n=!n}return n});
+cv.onclick=e=>{if(moved>6)return;const x=e.clientX,y=e.clientY;if(touch&&pin&&(onKing(x,y)||MB&&x>=MB.x&&x<=MB.x+MB.w&&y>=MB.y&&y<=MB.y+MB.h)){OX=x;OY=y;enter();return}const h=hit(x,y);if(!h||h.i!==KEY)pin=false;if(h&&touch&&cmt(h.i))sel=h.i===KEY?-1:h.i;if(h&&h.i===KEY){if(touch&&!pin)pin=true;else{if(touch){OX=x;OY=y}enter()}}else if(Math.hypot(e.clientX-W/2,e.clientY-CY)<150*S){home=true;sx=sy=0;/* 두 번 누르면 킹↔퀸 */const n=performance.now();if(el.classList.contains('q')){if(wait){clearTimeout(wait);wait=0;const u='https://체스.online';location.assign(u)}else wait=setTimeout(()=>{wait=0;el.classList.remove('q')},350);tap=-999}else if(n-tap<400){el.classList.add('q');tap=-999}else tap=n}};
 acc.onpointerenter=acc.onfocus=()=>over=true;acc.onpointerleave=acc.onblur=()=>over=false;
 let ptype='';acc.onpointerdown=e=>ptype=e.pointerType;acc.onclick=()=>{const mouse=ptype==='mouse';ptype='';if(mouse||pin){pin=over=false;enter()}else pin=true};let gone=false;function enter(){if(gone)return;gone=true;try{sessionStorage.setItem('e4intro','1')}catch(e){}
- el.style.pointerEvents='none';const end=()=>{el.remove();removeEventListener('resize',size)};if(el.animate)el.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'}).onfinish=end;else end()}
+ el.style.pointerEvents='none';const end=()=>{el.remove();removeEventListener('resize',size)};if(!el.animate){end();return}
+ /* 원형 반전 */const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:100000;pointer-events:none;background:#fff;mix-blend-mode:difference';document.body.append(o);
+ const at=OX===null?'50% 50%':OX+'px '+OY+'px';o.animate([{clipPath:'circle(0px at '+at+')'},{clipPath:'circle('+Math.hypot(innerWidth,innerHeight)*(OX===null?.53:1)+'px at '+at+')'}],{duration:950,fill:'forwards',easing:'cubic-bezier(.7,0,.2,1)'}).onfinish=()=>{
+  el.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).onfinish=end;o.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).onfinish=()=>o.remove()}}
 /* 플랫 3D 킹 */
 let mx=0,my=0,yaw=.4,pitch=.22;
 const PR=[[0,0],[92,0],[96,8],[92,18],[78,22],[80,32],[72,40],[52,52],[40,80],[31,130],[27,185],[28,200],[50,208],[52,216],[46,222],[30,228],[25,240],[30,262],[44,292],[56,312],[52,320],[36,328],[18,338],[0,340]],
@@ -1649,7 +1655,7 @@ const turn=([x,y,z])=>view(mul(HR,mul(KR,[x*Math.cos(yaw)-z*Math.sin(yaw),y,x*Ma
 function king(){const vis=[];for(const f of CUR){const m=turn(f.n),q=f.p.map(p=>turn([p[0],p[1]-200,p[2]])),x=(q[0][0]+q[2][0])/2,y=(q[0][1]+q[2][1])/2,z=(q[0][2]+q[1][2]+q[2][2]+q[3][2])/4;
   if(!f.two&&m[0]*x+m[1]*y+m[2]*(z+900)>=0)continue;const lit=-.55*m[0]+.62*m[1]-.56*m[2];
   const fill=v===1?BG:v===2?(f.half?FG:BG):v===3?(lit>.6?BG:lit>.2?'#888':FG):(lit>.55?'#2c2c2c':'#000');vis.push({z,p:q.map(scr),ln:f.ln,fill})}
- vis.sort((a,b)=>b.z-a.z);const path=p=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath()};c.lineJoin='round';
+ vis.sort((a,b)=>b.z-a.z);KH=vis.map(f=>f.p);const path=p=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath()};c.lineJoin='round';
  if(v===1||v===2){c.strokeStyle=FG;c.lineWidth=2.6;vis.forEach(f=>{path(f.p);c.stroke()})}
  vis.forEach(f=>{path(f.p);c.fillStyle=c.strokeStyle=f.fill;c.lineWidth=.8;c.fill();c.stroke();if(f.ln){c.strokeStyle=v===1||v===2?'#888':'#fff';c.lineWidth=1;c.beginPath();c.moveTo(f.p[0][0],f.p[0][1]);c.lineTo(f.p[1][0],f.p[1][1]);c.stroke()}})}
 /* 궤도 */
@@ -1670,7 +1676,7 @@ const scr=([x,y,z])=>{const k=S*900/(900+z);return[W/2+x*k,CY-y*k,k]};
 function item(i,pos,right){pos=mul(ORB,pos);right=mul(ORB,right);const at=(a,b)=>scr(view([pos[0]+right[0]*a,pos[1]+right[1]*a+b,pos[2]+right[2]*a])),o=at(0,0),z=view(pos)[2];let r=at(20,0),u=at(0,20);
  if(r[0]<o[0])r=at(-20,0);if(u[1]>o[1])u=at(0,-20);/* 뒤집혀도 글자는 바로 */
  return{z,d(){const key=i===KEY,on=!!cmt(i)&&(hov===i||sel===i||(key&&(over||pin)));c.save();c.transform((r[0]-o[0])/20,(r[1]-o[1])/20,(o[0]-u[0])/20,(o[1]-u[1])/20,o[0],o[1]);
-  c.font=`${key?500:on?500:300} 18px "Pretendard Variable",Pretendard,system-ui`;c.letterSpacing='-0.72px';c.textAlign='center';c.textBaseline='middle';const t=MV[i].t,w=c.measureText(t).width;
+  c.font=`${key?500:on?500:300} 18px "Pretendard Variable",Pretendard,system-ui`;c.letterSpacing='-0.72px';c.textAlign='center';c.textBaseline='middle';const t=key&&touch&&pin?'exf4?':MV[i].t,w=c.measureText(t).width;
   c.fillStyle=key||on||z<=0?FG:MU;
   /* exf4 강조: 나머지는 연하게, exf4는 크게 + 얇은 배경색 테두리 */
   if(!key&&(over||pin||hov===KEY))c.fillStyle=MU;
@@ -1687,7 +1693,7 @@ function memo(h,low){const t=cmt(h.i);if(!t)return;const p=MV[h.i].k?[t]:['',t],
  const BH=items.reduce((a,o)=>a+o.h+4,-4),x=nar?32:right?W-BW-32:32,T=el.querySelector('h1 .k').getBoundingClientRect(),G=el.querySelector('h1 .g').getBoundingClientRect(),B={left:-99,right:-99,top:H-24,bottom:CY+200*S+24},end=x<B.right+24&&x+BW>B.left-24?B.top-24:H-24,top=x<T.right+24?T.bottom+24:24;let y=W<=720?B.bottom+20:nar?B.top-BH-20:Math.max(24,Math.min(Math.max(h.y,top),end-BH));if(!nar&&x+BW>G.left-24&&y<G.bottom+16&&y+BH>G.top-16)y=Math.min(G.bottom+16,end-BH);
  /* 모바일: 누른 수를 따라다님 */let bx=x;if(nar){const cx=h.x+h.w/2,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),below=h.y+h.h+14+BH<H-16;bx=cl(cx-BW/2,16,W-BW-16);y=cl(below?h.y+h.h+14:h.y-BH-14,16,H-BH-16)}
  c.strokeStyle=FG;c.lineWidth=.8;c.beginPath();if(nar){const cx=h.x+h.w/2,under=y>h.y;c.moveTo(cx,under?h.y+h.h-4:h.y+4);c.lineTo(Math.max(bx+8,Math.min(bx+BW-8,cx)),under?y-2:y+BH+2)}else{c.moveTo(right?h.x+h.w-6:h.x+6,h.y+h.h/2);c.lineTo(right?x:x+BW,y+P+LH/2)}c.stroke();
- c.fillStyle=BG;c.fillRect(bx,y,BW,BH);
+ if(h.i===KEY)MB={x:bx,y,w:BW,h:BH};c.fillStyle=BG;c.fillRect(bx,y,BW,BH);
  let by=y;items.forEach(o=>{const mid=by+P+LH/2;c.fillStyle=FG;if(o.k)c.strokeRect(bx+P+.5,mid-2.5,5,5);else c.fillRect(bx+P,mid-3,6,6);o.L.forEach((l,i)=>c.fillText(l,bx+P+IND,mid+i*LH));by+=o.h+4})}
 const O={m:0,q:1};
 /* King’s → serif, 킹 → 퀸 */
