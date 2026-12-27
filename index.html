@@ -2854,13 +2854,17 @@ function article(it){const i=G(it);closeReader();p2I=0;
 /* desktop: two pages side by side inside the page; small screens: normal scrolling */
 function layout2(){const a=$('#ar');if(!a){document.body.classList.remove('pgd');return}
  a.style.setProperty('--tf',ffo('ar').tf);a.style.setProperty('--tk',ffo('ar').tk);
- const b=$('#bk2'),p=$('#pg2'),two=matchMedia('(min-width:900px) and (orientation:landscape)').matches;
+ const b=$('#bk2'),p=$('#pg2'),two=matchMedia('(min-width:900px) and (orientation:landscape)').matches,rl=a.parentNode.querySelector(':scope>.rel');
+ /* Variations: left out while measuring, so the page number lands where it does without them */
+ if(rl){rl.style.marginTop='';rl.style.display=two?'none':''}
  a.classList.toggle('paged',two);document.body.classList.toggle('pgd',two);
  if(!two){p.style.width=p.style.height=p.style.columnCount=p.style.columnGap=p.style.transform=b.style.height='';return}
  const br=a.querySelector('.br2'),h=Math.max(240,innerHeight-(b.getBoundingClientRect().top+scrollY)-(br?br.offsetHeight:24)-$('footer').offsetHeight);
  b.style.height=h+'px';p.style.columnCount=2;p.style.columnGap=GAP+'px';p.style.width=pgW(b)+'px';p.style.height=h+'px';
  p2N=pgPages(b,p);go2(p2I);
- const pi=$('#pi2');if(pi){pi.style.position='relative';pi.style.top='0px';const f=$('footer').getBoundingClientRect(),q=pi.getBoundingClientRect();pi.style.top=(f.top+f.height/2-q.top-q.height/2-10)+'px'}}
+ const pi=$('#pi2');if(pi){pi.style.position='relative';pi.style.top='0px';const f=$('footer').getBoundingClientRect(),q=pi.getBoundingClientRect();pi.style.top=(f.top+f.height/2-q.top-q.height/2-10)+'px'}
+ /* then put them back below the first screen */
+ if(rl){rl.style.display='';rl.style.marginTop=$('footer').offsetHeight+'px'}}
 function pgW(b){const w=Math.floor(b.getBoundingClientRect().width);return w-(w%2)}
 function pgPages(b,p){let r=p.scrollWidth;const o=p.getBoundingClientRect().left;[...p.children].slice(-8).forEach(c=>[...c.getClientRects()].forEach(q=>{if(q.width||q.height)r=Math.max(r,q.right-o)}));return Math.max(1,Math.ceil((r+GAP)/(pgW(b)+GAP)-.02))}
 function go2(i){const b=$('#bk2'),p=$('#pg2');if(!p||!$('#ar.paged'))return;p2I=Math.max(0,Math.min(p2N-1,i));p.style.transform=`translateX(${-p2I*(pgW(b)+GAP)}px)`;upd2()}
