@@ -2491,13 +2491,13 @@ const keep=()=>{try{localStorage.setItem('pf_spot',JSON.stringify(mine))}catch(e
 /* ── 팝업·코멘트 창 위치 ──
    편집 모드에서 끌면 S.pos / S.sayPos (SAVE 하면 모두의 첫 위치)
    방문자가 끌면 자기 브라우저에만 기억, 더블클릭하면 첫 위치로 */
-function place(d,key,field,i){const q=(!edit&&mine[key])||(S[field]&&S[field][i]);d.style.left=q?`clamp(8px - var(--hl,0px),${q[0]/14.4}%,calc(100% - ${d.offsetWidth||260}px - 8px))`:'';d.style.top=q?q[1]/8.1+'%':''}
+function place(d,key,field,i){const q=(!edit&&mine[key])||(S[field]&&S[field][i]);d.style.left=q?`clamp(8px - var(--hl,0px),${q[0]/14.4}%,calc(100% + var(--hr,0px) - ${d.offsetWidth||260}px - 8px))`:'';d.style.top=q?q[1]/8.1+'%':''}
 let zTop=5;
 function draggable(d,key,field,i,onMove){
 d.onpointerdown=e=>{if(e.button||e.target.isContentEditable||((e.target===d||e.target.classList.contains('pbody'))&&e.offsetX>e.target.clientWidth)||getComputedStyle(d).position==='static')return;
 const st=$('#stage'),W=st.clientWidth,H=st.clientHeight,x=d.offsetLeft,y=d.offsetTop,cx=e.clientX,cy=e.clientY;let moved=false;e.preventDefault();d.style.zIndex=d.classList.contains('pop')?100+ ++zTop:Math.min(90,++zTop);d.setPointerCapture(e.pointerId);
 d.onpointermove=m=>{const dx=m.clientX-cx,dy=m.clientY-cy;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;
-const l=Math.max(-(parseFloat(document.documentElement.style.getPropertyValue('--hl'))||0),Math.min(W-d.offsetWidth,x+dx)),t=Math.max(0,Math.min(H-40,y+dy)),q=[Math.round(l/W*1440),Math.round(t/H*810)];d.style.left=l+'px';d.style.top=t+'px';
+const l=Math.max(-(parseFloat(document.documentElement.style.getPropertyValue('--hl'))||0),Math.min(W+(parseFloat(document.documentElement.style.getPropertyValue('--hr'))||0)-d.offsetWidth,x+dx)),t=Math.max(0,Math.min(H-40,y+dy)),q=[Math.round(l/W*1440),Math.round(t/H*810)];d.style.left=l+'px';d.style.top=t+'px';
 if(edit){(S[field]=S[field]||[])[i]=q;dirty=true}else mine[key]=q;if(onMove)onMove()};
 d.onpointerup=d.onpointercancel=()=>{d.onpointermove=null;keep()}};
 d.ondblclick=()=>{if(edit)return;delete mine[key];keep();place(d,key,field,i);lines()}}
@@ -2580,7 +2580,7 @@ edit=false;dirty=false;msg('');load();paint()};
 addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
 let raf;addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{fit();names();lines()})});
 /* e4e5가 이 페이지를 보여줄 때마다 호출 */
-window.pfShow=()=>{window.pfTheme();fit();if(!dirty){load();ply=null;edit=PF.em()}else if(!PF.em())edit=false;paint();names();lines();document.body.classList.remove('wait');requestAnimationFrame(snapMv)};
+window.pfShow=()=>{window.pfTheme();fit();if(!dirty){load();ply=null}edit=PF.em();document.body.classList.remove('pnl-min');{const b=[...document.querySelectorAll('#pnl .ph button')].pop();if(b)b.textContent='접기'}paint();names();lines();document.body.classList.remove('wait');requestAnimationFrame(snapMv)};
 window.pfHide=()=>stop();
 document.fonts.ready.then(()=>{names();lines()});
 <\/script><style>
@@ -2674,10 +2674,13 @@ document.querySelectorAll('[data-king]').forEach(k=>k.setAttribute('aria-pressed
 <script>
 /* 왼쪽 이름: 글자 자체의 여백까지 빼고 위 선 시작점에 딱 맞춤 (PC) */
 {const mob=matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)'),g=document.createElement('canvas').getContext('2d');
-const flush=()=>{const e=document.querySelector('#n0');if(mob.matches){e.style.left='';return}
+const flush=()=>{const e=document.querySelector('#n0');if(mob.matches){e.style.left=document.querySelector('#n1').style.right='';return}
 const s=getComputedStyle(e);g.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
 const gap=Math.min(...e.textContent.split('\n').filter(Boolean).map(t=>-g.measureText(t[0]).actualBoundingBoxLeft));
-e.style.left=isFinite(gap)?-(gap-(parseFloat(s.webkitTextStrokeWidth)||0)/2)+'px':''};
+e.style.left=isFinite(gap)?-(gap-(parseFloat(s.webkitTextStrokeWidth)||0)/2)+'px':'';
+const r=document.querySelector('#n1'),t=getComputedStyle(r);g.font=`${t.fontWeight} ${t.fontSize} ${t.fontFamily}`;
+const rg=Math.min(...r.textContent.split('\n').filter(Boolean).map(x=>{const m=g.measureText(x.slice(-1));return m.width-m.actualBoundingBoxRight}));
+r.style.right=isFinite(rg)?-(rg+(parseFloat(t.letterSpacing)||0)-(parseFloat(t.webkitTextStrokeWidth)||0)/2)+'px':''};
 const old=names;names=function(){document.querySelectorAll('.nm').forEach(e=>e.style.removeProperty('font-size'));old();const k=(((S.nameUI||{})[mob.matches?'mo':'pc'])||100)/100;document.querySelectorAll('.nm').forEach(e=>{if(k!==1)e.style.setProperty('font-size',parseFloat(getComputedStyle(e).fontSize)*k+'px','important');});flush()};document.fonts.addEventListener('loadingdone',flush);flush()}
 <\/script>
 <style>html,body{overscroll-behavior:none}</style>
@@ -2807,16 +2810,16 @@ body.edit #bar{flex-wrap:wrap;justify-content:center;width:max-content;max-width
 {const mob=matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)');
 const mode=()=>mob.matches?'mo':'pc';
 const make=(text,min,max)=>{const l=document.createElement('label'),r=document.createElement('input'),o=document.createElement('span');l.className='ed rng';r.type='range';r.min=min;r.max=max;l.append(text,r,o);document.querySelector('#pv').before(l);return{r,o}};
-const fs=make('팝업 글자',60,170),wd=make('팝업 폭',60,170),cf=make('코멘트 글자',70,170);[fs,wd,cf].forEach(c=>c.r.step=5);
+const fs=make('팝업 글자',60,170),wd=make('팝업 폭',60,170),cf=make('코멘트 글자',70,170),cw=make('코멘트 폭',60,180);[fs,wd,cf,cw].forEach(c=>c.r.step=5);
 const pct=(v,k,old,base)=>v[k]||(v[old]?Math.round(v[old]/base*20)*5:100);
 const apply=()=>{const m=mob.matches,v=(S.popUI||{})[mode()]||{},st=document.querySelector('#stage').style;
 const a=pct(v,'fsk','fs',13),b=pct(v,'wk','w',m?100:400),c=pct(v,'cfk','cfs',13.5);
-st.setProperty('--popk',a/100);st.setProperty('--popwk',b/100);st.setProperty('--cmk',c/100);
+st.setProperty('--popk',a/100);st.setProperty('--popwk',b/100);st.setProperty('--cmk',c/100);const e=v.cwk||100;st.setProperty('--cmwk',e/100);cw.r.max=m?100:180;
 wd.r.max=m?100:170;
-[[fs,a],[wd,b],[cf,c]].forEach(([x,n])=>{x.r.value=n;x.o.textContent=x.r.value+'%'})};
+[[fs,a],[wd,b],[cf,c],[cw,e]].forEach(([x,n])=>{x.r.value=n;x.o.textContent=x.r.value+'%'})};
 const put=(k,val)=>{S.popUI=S.popUI||{};(S.popUI[mode()]=S.popUI[mode()]||{})[k]=+val;dirty=true;apply();[0,1].forEach(i=>place(document.querySelector('#p'+i),i,'pos',i));document.querySelectorAll('.say').forEach((d,k)=>place(d,'s'+k,'sayPos',k));lines()};
 cf.r.oninput=()=>put('cfk',cf.r.value);
-fs.r.oninput=()=>put('fsk',fs.r.value);wd.r.oninput=()=>put('wk',wd.r.value);
+cw.r.oninput=()=>put('cwk',cw.r.value);fs.r.oninput=()=>put('fsk',fs.r.value);wd.r.oninput=()=>put('wk',wd.r.value);
 const b=document.createElement('button');b.type='button';b.className='ed';b.textContent='글자·크기 초기화';
 b.onclick=()=>{if(S.popUI)delete S.popUI[mode()];dirty=true;paint()};document.querySelector('#pv').before(b);
 const old=paint;paint=function(){apply();old()};
@@ -2893,7 +2896,7 @@ body.edit.pnl-min #pnl .pb,body.edit.pnl-min #pnl .pf{display:none}
 {const q=s=>document.querySelector(s),bar=q('#bar'),mob=matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)');
 const mk=(t,c,x)=>{const e=el(t,c,x);if(t==='button')e.type='button';return e};
 const rng=[...bar.querySelectorAll('label.rng')],plain=[...bar.querySelectorAll('button.ed:not([id])')],pics=[...bar.querySelectorAll('[data-img]')].map(i=>i.parentNode);
-const [fs,wd,cf]=rng,[tp,tc,reset]=plain;
+const [fs,wd,cf,cw]=rng,[tp,tc,reset]=plain;
 const size=mk('label','ed rng'),sr=mk('input'),so=mk('span');sr.type='range';sr.min=40;sr.max=200;sr.step=5;size.append('이름 크기',sr,so);
 const key=d=>d?'frontDark':'frontLight';
 const front=[false,true].map(d=>{const b=mk('button','ed');b.onclick=()=>{S.nameUI=S.nameUI||{};S.nameUI[key(d)]=!S.nameUI[key(d)];dirty=true;sync()};return b});
@@ -2908,7 +2911,7 @@ side.onclick=()=>document.body.classList.toggle('pnl-l');min.onclick=()=>min.tex
 head.append(mk('b','','수정'),side,min);
 const sec=(t,...rows)=>{body.append(mk('h4','',t));rows.forEach(r=>{const d=mk('div',r.length>1||!r[0].classList.contains('rng')?'row':'');d.append(...r);body.append(d)})};
 sec('이름',[size],front);
-sec('팝업 · 코멘트',[fs],[wd],[cf],[tp,tc]);
+sec('팝업 · 코멘트',[fs],[wd],[cf],[cw],[tp,tc]);
 sec('그림',pics,[q('#sw')]);
 const rs=q('#rs');rs.textContent='위치';sec('초기화',[rs,reset]);
 reset.textContent='글자·크기';
@@ -2923,15 +2926,24 @@ if(ply!==null)paint()}
 @media (min-width:701px),(min-aspect-ratio:1001/1000){
 .pop{--popf:calc(clamp(11px,.9cqw,18px) * var(--popk,1));--popw:min(48cqw,clamp(220px,var(--side) - 24px,28cqw) * var(--popwk,1))}
 .pop h2{font-size:calc(clamp(18px,2.1cqw,36px) * var(--popk,1))}
-.say{--cmf:calc(clamp(11px,.94cqw,19px) * var(--cmk,1));width:calc(clamp(180px,14.7cqw,320px) * var(--cmk,1))}
+.say{--cmf:calc(clamp(11px,.94cqw,19px) * var(--cmk,1));--sw:calc(clamp(180px,14.7cqw,320px) * var(--cmwk,1));width:var(--sw)}
+#say1{left:min(100cqw - var(--sw) - 8px,var(--side) + var(--b) - 12px)}
 }
-@media (max-aspect-ratio:1/1) and (max-width:700px){.pop{--popw:calc(100% * var(--popwk,1))}}
+@media (max-aspect-ratio:1/1) and (max-width:700px){.pop{--popw:calc(100% * var(--popwk,1))}.say{width:calc(100% * var(--cmwk,1));justify-self:center}}
 </style>
 <style>/* 팝업: 이름 위 여백·이름 크기 줄임 */
 .pop .pbody{padding-top:16px}.pop h2{font-size:calc(20px * var(--popk,1));line-height:1.2}
 @media (min-width:701px),(min-aspect-ratio:1001/1000){.pop h2{font-size:calc(clamp(18px,1.65cqw + 2px,30px) * var(--popk,1))}}
 </style>
 <style>.pop .spec{display:none}.pop h2{margin-bottom:12px}</style>
+<style>@media (min-width:701px),(min-aspect-ratio:1001/1000){
+#wrap{width:calc(100% - var(--hl,0px) - var(--hr,0px))}
+#p1{left:auto;right:max(8px - var(--hr,0px),min(2cqw,var(--side) - var(--popw) - 8px))}
+}</style>
+<style>/* 제목: 배너 페이지 제목과 같은 크기·굵기·자간 */
+#head h1{font-size:34px!important;font-weight:900;letter-spacing:-.055em;line-height:1}
+#head #meta{margin-top:8px}
+</style>
 </body></html>
 </script>
 <style>#pffr{position:fixed;left:0;right:0;width:100%;border:0;z-index:6;background:var(--bg)}#pffr[hidden]{display:none}
@@ -2940,8 +2952,8 @@ body.pfpg footer{position:fixed;left:16px;right:16px;bottom:0;z-index:6}html:has
 (()=>{let f=null,ready=false,on=false;
 window.PF={get:()=>HOME.pf,save:async d=>{HOME.pf=d;return(await sb.from('settings').upsert({key:'home',value:HOME})).error},
  upload:x=>upload(x),em:()=>admin&&EM,dark:()=>isDark(),toggle:()=>$('#theme').click()};
-const size=()=>{if(!on)return;const t=Math.max(0,document.querySelector('header').getBoundingClientRect().bottom),b=document.querySelector('footer').offsetHeight;const m=document.querySelector('main').getBoundingClientRect();{const ft=document.querySelector('footer');ft.style.left=m.left+'px';ft.style.right=(document.documentElement.clientWidth-m.right)+'px'}const h=Math.max(240,innerHeight-t-b),over=m.width>t+h,hd=over?t:0,hl=document.body.classList.contains('fp')||innerWidth<=720?0:m.left;f.style.left='0px';f.style.width=document.documentElement.clientWidth+'px';f.dataset.l=hl;f.style.top=(t-hd)+'px';f.style.height=(h+hd)+'px';f.dataset.t=hd;
-if(ready){f.contentDocument.documentElement.style.setProperty('--hd',hd+'px');f.contentDocument.documentElement.style.setProperty('--hl',hl+'px');f.contentWindow.dispatchEvent(new Event('resize'))}};
+const size=()=>{if(!on)return;const t=Math.max(0,document.querySelector('header').getBoundingClientRect().bottom),b=document.querySelector('footer').offsetHeight;const m=document.querySelector('main').getBoundingClientRect();{const ft=document.querySelector('footer');ft.style.left=m.left+'px';ft.style.right=(document.documentElement.clientWidth-m.right)+'px'}const h=Math.max(240,innerHeight-t-b),over=m.width>t+h,hd=over?t:0,hl=innerWidth<=720?0:Math.max(0,m.left),hr=innerWidth<=720?0:Math.max(0,document.documentElement.clientWidth-m.right);f.style.left='0px';f.style.width=document.documentElement.clientWidth+'px';f.dataset.l=hl;f.style.top=(t-hd)+'px';f.style.height=(h+hd)+'px';f.dataset.t=hd;
+if(ready){f.contentDocument.documentElement.style.setProperty('--hd',hd+'px');f.contentDocument.documentElement.style.setProperty('--hl',hl+'px');f.contentDocument.documentElement.style.setProperty('--hr',hr+'px');f.contentWindow.dispatchEvent(new Event('resize'))}};
 /* 헤더 자리는 잘라내고, 열린 팝업만 남김 */
 let cut='',raf=0;
 const clip=()=>{const d=f.contentDocument,t=+f.dataset.t||0;let c='';
