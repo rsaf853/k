@@ -2211,11 +2211,11 @@ const PRL=new Map();
 function preloadImgs(){
  const urls=new Set(),isImg=u=>/\/storage\/v1\/object\/public\//.test(u)||/\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(u);
  const walk=o=>{if(!o)return;if(typeof o==='string'){if(/^(https?:)?\/\//i.test(o)&&isImg(o))urls.add(o);return}if(typeof o==='object')for(const k in o)walk(o[k])};
- walk(S.au);
+ walk(S.au[Math.max(0,cur)]||S.au[0]);
  urls.forEach(u=>{if(PRL.has(u))return;const im=new Image();im.decoding='async';im.src=u;PRL.set(u,im);if(im.decode)im.decode().catch(()=>{})})}
 async function load(){
  S=DEF();try{const d=await P.get();if(d&&Object.keys(d).length)S=upgrade(d)}catch(err){console.error(err)}
- setTimeout(preloadImgs,300)
+ (window.requestIdleCallback||(f=>setTimeout(f,300)))(preloadImgs)
 }
 async function save(){
  if(!P.admin()){flash('LOG IN ON THE SITE FIRST',4000);return}
