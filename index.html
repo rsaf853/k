@@ -2534,7 +2534,7 @@ function snapMv(){const b=$('#mv');b.style.height='';if(edit||!b.clientHeight)re
 {let t;$('#mv').addEventListener('scroll',e=>{clearTimeout(t);const b=e.currentTarget;t=setTimeout(()=>{if(!edit&&b.scrollTop%20)b.scrollTo({top:Math.round(b.scrollTop/20)*20,behavior:'smooth'})},120)});addEventListener('resize',()=>requestAnimationFrame(snapMv))}
 function go(n){n=Math.max(0,Math.min(hist.length,n));if(n===ply)return;const step=n===ply+1;ply=n;draw(step);note();lines()}
 function stop(){clearTimeout(timer);timer=0;const b=$('#play');b.textContent='▶';b.setAttribute('aria-label','재생')}
-function tick(){const i=ply-1,row=ply?comments()[i>>1]:null,talk=row&&row.join('').length,wait=ply&&talk&&i%2?Math.min(6000,1400+talk*35):900;
+function tick(){const i=ply-1,row=ply?comments()[i>>1]:null,talk=row&&(row[i%2?1-white():white()]||'').length,wait=talk?Math.min(6000,1400+talk*35):900;
 timer=setTimeout(()=>{if(ply>=hist.length)return stop();go(ply+1);ply>=hist.length?stop():tick()},wait)}
 $('#play').onclick=()=>{if(timer)return stop();if(ply>=hist.length)go(0);$('#play').textContent='❚❚';$('#play').setAttribute('aria-label','일시정지');tick()};
 document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{stop();const k=b.dataset.rp;go(k==='start'?0:k==='end'?hist.length:ply+ +k)});
@@ -2614,7 +2614,7 @@ seek.oninput=()=>{stop();go(+seek.value)};
 const who=k=>S.c[k].say??S.c[k].name.split(/\s+/)[0];
 const bubbles=()=>{seek.max=hist.length;seek.value=ply;seek.style.setProperty('--p',(hist.length?ply/hist.length*100:0)+'%');
 const pair=ply?(ply-1)>>1:-1,row=comments()[pair]||[];
-say.forEach((d,k)=>{place(d,'s'+k,'sayPos',k);const t=row[k]||'',key=[flip,edit,pair,who(k),t].join('|');d.classList.toggle('on',edit||!!t);if(d.dataset.key===key)return;d.dataset.key=key;
+say.forEach((d,k)=>{place(d,'s'+k,'sayPos',k);const wait=!edit&&k!==white()&&ply%2===1,t=wait?'':row[k]||'',key=[flip,edit,pair,who(k),t].join('|');d.classList.toggle('on',edit||!!t);if(d.dataset.key===key)return;d.dataset.key=key;
 const b=el('b','',who(k)),x=el('span','',t);d.replaceChildren(b);if(edit||t)d.append(x);if(!edit)return;
 b.contentEditable=x.contentEditable='plaintext-only';x.dataset.ph=(pair+1)+'수 코멘트';if(pair<0)x.remove();
 b.oninput=()=>{S.c[k].say=b.textContent;dirty=true};
@@ -2670,6 +2670,22 @@ b.type='button';b.className='ed';set(true);b.onclick=()=>set(b.getAttribute('ari
 addEventListener('pointerdown',e=>{if(edit||matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)').matches||e.target.closest('.pop,[data-king],.fig,.nm'))return;
 [0,1].forEach(i=>{pin[i]=false;clearTimeout(htm[i]);document.querySelector('#p'+i).classList.remove('hv')});
 document.querySelectorAll('[data-king]').forEach(k=>k.setAttribute('aria-pressed','false'));show()},true)}
+<\/script>
+<script>
+/* 왼쪽 이름: 글자 자체의 여백까지 빼고 위 선 시작점에 딱 맞춤 (PC) */
+{const mob=matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)'),g=document.createElement('canvas').getContext('2d');
+const flush=()=>{const e=document.querySelector('#n0');if(mob.matches){e.style.left='';return}
+const s=getComputedStyle(e);g.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+const gap=Math.min(...e.textContent.split('\n').filter(Boolean).map(t=>-g.measureText(t[0]).actualBoundingBoxLeft));
+e.style.left=isFinite(gap)?-(gap-(parseFloat(s.webkitTextStrokeWidth)||0)/2)+'px':''};
+const old=names;names=function(){document.querySelectorAll('.nm').forEach(e=>e.style.removeProperty('font-size'));old();const k=(((S.nameUI||{})[mob.matches?'mo':'pc'])||100)/100;document.querySelectorAll('.nm').forEach(e=>{if(k!==1)e.style.setProperty('font-size',parseFloat(getComputedStyle(e).fontSize)*k+'px','important');});flush()};document.fonts.addEventListener('loadingdone',flush);flush()}
+<\/script>
+<style>html,body{overscroll-behavior:none}</style>
+<script>
+/* 안에서 더 스크롤할 게 없으면 바깥 페이지로 휠이 넘어가지 않게 */
+addEventListener('wheel',e=>{if(e.ctrlKey||matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)').matches)return;
+for(let n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){if(n.scrollHeight-n.clientHeight>1&&/auto|scroll/.test(getComputedStyle(n).overflowY)&&(e.deltaY<0?n.scrollTop>0:n.scrollTop+n.clientHeight<n.scrollHeight-1))return}
+e.preventDefault()},{passive:false});
 <\/script>
 <script>window.parent.pfReady()<\/script>
 <style>/* 작은 제목을 큰 제목 아래로 */
@@ -2733,7 +2749,7 @@ document.querySelectorAll('[data-king]').forEach(k=>k.setAttribute('aria-pressed
 @media (max-aspect-ratio:1/1) and (max-width:700px){
 .fig{order:6;width:114%;height:auto;aspect-ratio:400/800;object-fit:contain;object-position:center bottom}
 #f1{margin-left:-14%}
-#n0,#n1{order:7;top:0;left:0;right:0;bottom:auto;position:relative;z-index:2;margin-top:-44px;align-self:start}
+#n0,#n1{order:7;top:0;left:0;right:0;bottom:auto;position:relative;z-index:0;margin-top:-44px;align-self:start}
 #mv{order:8}
 }
 </style>
@@ -2791,17 +2807,16 @@ body.edit #bar{flex-wrap:wrap;justify-content:center;width:max-content;max-width
 {const mob=matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)');
 const mode=()=>mob.matches?'mo':'pc';
 const make=(text,min,max)=>{const l=document.createElement('label'),r=document.createElement('input'),o=document.createElement('span');l.className='ed rng';r.type='range';r.min=min;r.max=max;l.append(text,r,o);document.querySelector('#pv').before(l);return{r,o}};
-const fs=make('팝업 글자',11,22),wd=make('팝업 폭',220,640),cf=make('코멘트 글자',11,22);cf.r.step=.5;
+const fs=make('팝업 글자',60,170),wd=make('팝업 폭',60,170),cf=make('코멘트 글자',70,170);[fs,wd,cf].forEach(c=>c.r.step=5);
+const pct=(v,k,old,base)=>v[k]||(v[old]?Math.round(v[old]/base*20)*5:100);
 const apply=()=>{const m=mob.matches,v=(S.popUI||{})[mode()]||{},st=document.querySelector('#stage').style;
-v.fs?(st.setProperty('--popf',v.fs+'px'),st.setProperty('--popz',v.fs/13)):(st.removeProperty('--popf'),st.removeProperty('--popz'));
-v.w?st.setProperty('--popw',v.w+(m?'%':'px')):st.removeProperty('--popw');
-v.cfs?st.setProperty('--cmf',v.cfs+'px'):st.removeProperty('--cmf');cf.r.value=v.cfs||13.5;cf.o.textContent=cf.r.value+'px';
-wd.r.min=m?60:220;wd.r.max=m?100:640;
-fs.r.value=v.fs||13;fs.o.textContent=fs.r.value+'px';
-wd.r.value=v.w||(m?100:400);wd.o.textContent=v.w?v.w+(m?'%':'px'):'자동'};
-const put=(k,val)=>{S.popUI=S.popUI||{};(S.popUI[mode()]=S.popUI[mode()]||{})[k]=+val;dirty=true;apply();[0,1].forEach(i=>place(document.querySelector('#p'+i),i,'pos',i));lines()};
-cf.r.oninput=()=>{put('cfs',cf.r.value);document.querySelectorAll('.say').forEach((d,k)=>place(d,'s'+k,'sayPos',k))};
-fs.r.oninput=()=>put('fs',fs.r.value);wd.r.oninput=()=>put('w',wd.r.value);
+const a=pct(v,'fsk','fs',13),b=pct(v,'wk','w',m?100:400),c=pct(v,'cfk','cfs',13.5);
+st.setProperty('--popk',a/100);st.setProperty('--popwk',b/100);st.setProperty('--cmk',c/100);
+wd.r.max=m?100:170;
+[[fs,a],[wd,b],[cf,c]].forEach(([x,n])=>{x.r.value=n;x.o.textContent=x.r.value+'%'})};
+const put=(k,val)=>{S.popUI=S.popUI||{};(S.popUI[mode()]=S.popUI[mode()]||{})[k]=+val;dirty=true;apply();[0,1].forEach(i=>place(document.querySelector('#p'+i),i,'pos',i));document.querySelectorAll('.say').forEach((d,k)=>place(d,'s'+k,'sayPos',k));lines()};
+cf.r.oninput=()=>put('cfk',cf.r.value);
+fs.r.oninput=()=>put('fsk',fs.r.value);wd.r.oninput=()=>put('wk',wd.r.value);
 const b=document.createElement('button');b.type='button';b.className='ed';b.textContent='글자·크기 초기화';
 b.onclick=()=>{if(S.popUI)delete S.popUI[mode()];dirty=true;paint()};document.querySelector('#pv').before(b);
 const old=paint;paint=function(){apply();old()};
@@ -2822,7 +2837,7 @@ body.edit .say{padding-top:14px}
 @media (min-width:701px),(min-aspect-ratio:1001/1000){
 .fig{top:9cqh;height:91cqh;width:calc(var(--side) + 16px);pointer-events:auto;cursor:pointer}
 #f0{object-position:left top}#f1{object-position:right top}
-.nm{cursor:pointer;z-index:2}body.edit .nm{cursor:text}
+.nm{cursor:pointer;z-index:0}body.edit .nm{cursor:text}body.edit .fig{pointer-events:none}
 }
 @media (max-aspect-ratio:1/1) and (max-width:700px){
 #stage{padding:8px 0 60px;column-gap:0}
@@ -2841,12 +2856,7 @@ body.edit .say{padding-top:14px}
 st.addEventListener('click',e=>{if(edit||mob.matches)return;const t=e.target.closest('.fig,.nm');if(!t)return;
 const i=+t.id.slice(1);pin[i]=!pin[i];clearTimeout(htm[i]);document.querySelector('#p'+i).classList.remove('hv');
 document.querySelectorAll('[data-king]').forEach(k=>k.setAttribute('aria-pressed',pin[+k.dataset.king]));show()});
-/* 팝업에 걸치는 코멘트는 잠깐 숨김 → 팝업 밖으로 모서리·그림자가 삐져나오지 않게 */
-const tuck=()=>{const pops=[...document.querySelectorAll('.pop.on,.pop.hv')].map(p=>p.getBoundingClientRect());
-document.querySelectorAll('.say').forEach(d=>{let hide=false;if(!edit&&!mob.matches&&d.classList.contains('on')){const r=d.getBoundingClientRect();hide=pops.some(p=>p.left<r.right+4&&p.right>r.left&&p.top<r.bottom+4&&p.bottom>r.top-10)}
-d.style.visibility=hide?'hidden':''})};
-const oldLines=lines;lines=function(){oldLines();tuck()};
-const oldNote=note;note=function(){oldNote();tuck()};
+/* 팝업은 코멘트 위에 겹쳐 뜨고, 코멘트는 그대로 둠 */
 if(ply!==null)lines()}
 /* 사이트와 같은 얇은 스크롤바 */
 {let t=0,act=0,pend=null,raf=0;const m=document.createElement('i');m.id='sbi';m.setAttribute('aria-hidden','true');m.innerHTML='<b></b>';document.body.appendChild(m);const th=m.firstChild;
@@ -2858,10 +2868,74 @@ const tr=Math.max(0,r.height-12),len=Math.max(18,tr*view/full);m.style.height=tr
 m.classList.add('on');clearTimeout(t);t=setTimeout(()=>m.classList.remove('on'),900)};
 addEventListener('scroll',e=>{if(Date.now()-act>1200)return;pend=e.target;if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw(pend)})},{capture:true,passive:true})}
 <\/script>
+<style>
+body.nmfront .nm{z-index:3!important}body.nmfront .say{z-index:4}
+body:not(.edit) #pnl{display:none}
+body.edit #bar#bar{left:auto;right:10px;top:calc(var(--hd,0px) + 10px);bottom:10px;transform:none;display:block;width:248px;max-width:calc(100vw - 20px);padding:0;border:0;background:none;overflow:visible;pointer-events:none;white-space:normal}
+body.edit.pnl-l #bar#bar{right:auto;left:calc(var(--hl,0px) + 10px)}
+#pnl{pointer-events:auto;display:flex;flex-direction:column;max-height:100%;background:var(--bg);color:var(--fg);border:2px solid var(--fg);box-shadow:4px 4px 0 var(--fg);font-size:12px}
+#pnl .ph,#pnl .pf{display:flex;gap:4px;align-items:center;padding:6px 8px;flex:none}
+#pnl .ph{border-bottom:1px solid var(--fg)}#pnl .ph b{flex:1}#pnl .pf{border-top:1px solid var(--fg)}
+#pnl .pb{overflow:auto;min-height:0;padding:2px 8px 8px}
+#pnl h4{margin:10px 0 5px;font-size:11px;color:var(--sub)}
+#pnl .row{display:flex;gap:4px;margin-bottom:4px}
+body.edit #pnl .ed{display:block!important}
+body.edit #pnl .row>*,body.edit #pnl .pf>*{flex:1;text-align:center;min-width:0}
+body.edit #pnl label.rng{display:grid!important;grid-template-columns:66px 1fr 40px;gap:6px;align-items:center;border:0;padding:2px 0}
+body.edit #pnl label.rng input{width:100%;min-width:0;padding:0;border:0}
+#pnl label.rng span{text-align:right}
+#pnl #msg:empty{display:none}#pnl #msg{padding:4px 8px}
+body.edit.pnl-min #pnl .pb,body.edit.pnl-min #pnl .pf{display:none}
+@media (max-aspect-ratio:1/1) and (max-width:700px){body.edit #bar#bar,body.edit.pnl-l #bar#bar{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:55%;display:flex;flex-direction:column;justify-content:flex-end}}
+</style>
+<script>
+/* 수정 창 정리 + 이름 크기 · 테마별 이름 앞/뒤 */
+{const q=s=>document.querySelector(s),bar=q('#bar'),mob=matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)');
+const mk=(t,c,x)=>{const e=el(t,c,x);if(t==='button')e.type='button';return e};
+const rng=[...bar.querySelectorAll('label.rng')],plain=[...bar.querySelectorAll('button.ed:not([id])')],pics=[...bar.querySelectorAll('[data-img]')].map(i=>i.parentNode);
+const [fs,wd,cf]=rng,[tp,tc,reset]=plain;
+const size=mk('label','ed rng'),sr=mk('input'),so=mk('span');sr.type='range';sr.min=40;sr.max=200;sr.step=5;size.append('이름 크기',sr,so);
+const key=d=>d?'frontDark':'frontLight';
+const front=[false,true].map(d=>{const b=mk('button','ed');b.onclick=()=>{S.nameUI=S.nameUI||{};S.nameUI[key(d)]=!S.nameUI[key(d)];dirty=true;sync()};return b});
+function sync(){const u=S.nameUI||{};document.body.classList.toggle('nmfront',!!u[key(flip)]);
+front.forEach((b,i)=>{b.textContent=(i?'어두운':'밝은')+' 테마: '+(u[key(!!i)]?'앞':'뒤');b.style.fontWeight=!!i===!!flip?'800':''});
+sr.value=u[mob.matches?'mo':'pc']||100;so.textContent=sr.value+'%'}
+sr.oninput=()=>{S.nameUI=S.nameUI||{};S.nameUI[mob.matches?'mo':'pc']=+sr.value;dirty=true;sync();names()};
+const oldReset=reset.onclick;reset.onclick=()=>{if(S.nameUI)delete S.nameUI[mob.matches?'mo':'pc'];oldReset()};
+const pnl=mk('div');pnl.id='pnl';const head=mk('div','ph'),body=mk('div','pb'),foot=mk('div','pf');
+const side=mk('button','ed','⇄'),min=mk('button','ed','접기');side.title='반대쪽으로 옮기기';
+side.onclick=()=>document.body.classList.toggle('pnl-l');min.onclick=()=>min.textContent=document.body.classList.toggle('pnl-min')?'펴기':'접기';
+head.append(mk('b','','수정'),side,min);
+const sec=(t,...rows)=>{body.append(mk('h4','',t));rows.forEach(r=>{const d=mk('div',r.length>1||!r[0].classList.contains('rng')?'row':'');d.append(...r);body.append(d)})};
+sec('이름',[size],front);
+sec('팝업 · 코멘트',[fs],[wd],[cf],[tp,tc]);
+sec('그림',pics,[q('#sw')]);
+const rs=q('#rs');rs.textContent='위치';sec('초기화',[rs,reset]);
+reset.textContent='글자·크기';
+foot.append(q('#pv'),q('#sv'),q('#ex'));
+pnl.append(head,q('#msg'),body,foot);bar.prepend(pnl);
+const old=paint;paint=function(){sync();old()};
+if(ply!==null)paint()}
+<\/script>
+<style>
+.pop{--popf:calc(13px * var(--popk,1))}.pop h2{font-size:calc(22px * var(--popk,1))}
+.say{--cmf:calc(13.5px * var(--cmk,1))}
+@media (min-width:701px),(min-aspect-ratio:1001/1000){
+.pop{--popf:calc(clamp(11px,.9cqw,18px) * var(--popk,1));--popw:min(48cqw,clamp(220px,var(--side) - 24px,28cqw) * var(--popwk,1))}
+.pop h2{font-size:calc(clamp(18px,2.1cqw,36px) * var(--popk,1))}
+.say{--cmf:calc(clamp(11px,.94cqw,19px) * var(--cmk,1));width:calc(clamp(180px,14.7cqw,320px) * var(--cmk,1))}
+}
+@media (max-aspect-ratio:1/1) and (max-width:700px){.pop{--popw:calc(100% * var(--popwk,1))}}
+</style>
+<style>/* 팝업: 이름 위 여백·이름 크기 줄임 */
+.pop .pbody{padding-top:16px}.pop h2{font-size:calc(20px * var(--popk,1));line-height:1.2}
+@media (min-width:701px),(min-aspect-ratio:1001/1000){.pop h2{font-size:calc(clamp(18px,1.65cqw + 2px,30px) * var(--popk,1))}}
+</style>
+<style>.pop .spec{display:none}.pop h2{margin-bottom:12px}</style>
 </body></html>
 </script>
 <style>#pffr{position:fixed;left:0;right:0;width:100%;border:0;z-index:6;background:var(--bg)}#pffr[hidden]{display:none}
-body.pfpg footer{position:fixed;left:16px;right:16px;bottom:0;z-index:6}</style>
+body.pfpg footer{position:fixed;left:16px;right:16px;bottom:0;z-index:6}html:has(body.pfpg),body.pfpg{overflow:hidden!important;overscroll-behavior:none}</style>
 <script>/* ---------- !! (#/pf) — f4exf4 프로필 페이지. 데이터는 HOME.pf ---------- */
 (()=>{let f=null,ready=false,on=false;
 window.PF={get:()=>HOME.pf,save:async d=>{HOME.pf=d;return(await sb.from('settings').upsert({key:'home',value:HOME})).error},
