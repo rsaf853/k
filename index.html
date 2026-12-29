@@ -1057,7 +1057,7 @@ p.tsub{font-size:.8em;line-height:1.45;color:var(--tmu,var(--mut));margin-top:.2
 }
 @media(prefers-reduced-motion:reduce){.bnmb .bmd,.bnmb .bmc{transition:none}}
 /* ---------- FULL PAGE (owner only, switched from the LIVE chip on the home page; applies to every page) ---------- */
-.shell{transition:grid-template-columns .5s cubic-bezier(.3,.8,.2,1),column-gap .5s cubic-bezier(.3,.8,.2,1),padding .5s cubic-bezier(.3,.8,.2,1)}
+html.fpanim .shell{transition:grid-template-columns .5s cubic-bezier(.3,.8,.2,1),column-gap .5s cubic-bezier(.3,.8,.2,1),padding .5s cubic-bezier(.3,.8,.2,1)}
 .side:not(.prw *){transition:transform .5s cubic-bezier(.3,.8,.2,1),opacity .4s}
 @media(min-width:721px){
  body.fp .shell{grid-template-columns:0 minmax(0,1fr);column-gap:0;padding:0 11vw}
@@ -1793,7 +1793,7 @@ document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType===
 <div class="shell">
 <aside class="side"><div class="im" id="im"></div></aside>
 <div class="col">
-<header><nav><a href="#/" data-n="">check</a><a href="#/pair" data-n="pair">e4</a><a href="#/pf" data-n="pf">!!</a><a href="#/posts" data-n="posts">e5</a><a href="#/log" data-n="log">f4</a><a href="#/memo" data-n="memo">exf4</a><a href="#/gallery" data-n="gallery">?!</a><a href="#/lines" data-n="lines">+</a></nav><script>if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');</script><script>try{var NC=JSON.parse(localStorage.getItem('e4nav')||'null'),KEY={'':'home',pair:'pair',pf:'pf',posts:'post',log:'log',memo:'memo',gallery:'gallery',lines:'line'},nav=document.querySelector('header nav');if(Array.isArray(NC)&&nav){var by={};document.querySelectorAll('nav a').forEach(function(a){by[KEY[a.dataset.n]]=a});NC.forEach(function(x){var a=x&&by[x.k];if(a){var t=String(x.label||'').trim();if(t)a.textContent=t;nav.appendChild(a);delete by[x.k]}});Object.keys(by).forEach(function(k){nav.appendChild(by[k])})}}catch(e){}document.querySelectorAll('nav a').forEach(function(a){a.dataset.t=a.textContent});try{var LM=JSON.parse(localStorage.getItem('e4lkm')||'{}'),SC={'':'home',pair:'pair',pf:'pf',posts:'post',log:'log',memo:'memo',lines:'line',gallery:'gallery'};document.querySelectorAll('nav a').forEach(function(a){if(LM[SC[a.dataset.n]]==='private')a.hidden=true});if(!localStorage.getItem('e4lkm'))document.documentElement.classList.add('lkw')}catch(e){document.documentElement.classList.add('lkw')}</script><span class="hr"><span class="hcap"><span data-k="mate">mate</span><span data-k="puzzle">puzzle</span><span data-k="juke">jukebox</span></span><span class="hpcs"><button class="hp" id="mateNav" data-k="mate" aria-label="Mate" title="Mate">#</button><button class="hp" id="puzzleNav" data-k="puzzle" aria-label="Puzzle" title="Puzzle"><svg class="bolt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.8 1.2L3.6 8.8h3.9l-1 5.8 5.9-7.7H8.6z"/></svg></button><button class="hp" id="jkNav" type="button" data-k="juke" aria-label="Jukebox" aria-expanded="false"><svg class="bolt" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.2L14 1v10.3a2.4 2.1 0 1 1-1.5-1.95V4.5L7.5 5.25v7.95A2.4 2.1 0 1 1 6 11.25z"/></svg></button></span><button class="ib" id="theme" aria-label="Toggle theme"></button></span><script>try{var PV=JSON.parse(localStorage.getItem('e4pgvis')||'{}');if(PV.ban)document.getElementById('mateNav').hidden=true;if(PV.puz)document.getElementById('puzzleNav').hidden=true}catch(e){}</script></header>
+<header><nav><a href="#/" data-n="">check</a><a href="#/posts" data-n="posts">e4</a><a href="#/log" data-n="log">e5</a><a href="#/memo" data-n="memo">f4</a><a href="#/gallery" data-n="gallery">exf4</a><a href="#/pair" data-n="pair">?!</a><a href="#/pf" data-n="pf">!!</a><a href="#/lines" data-n="lines">+</a></nav><script>if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');</script><script>try{var NC=JSON.parse(localStorage.getItem('e4nav2')||'null'),KEY={'':'home',pair:'pair',pf:'pf',posts:'post',log:'log',memo:'memo',gallery:'gallery',lines:'line'},nav=document.querySelector('header nav');if(Array.isArray(NC)&&nav){var by={};document.querySelectorAll('nav a').forEach(function(a){by[KEY[a.dataset.n]]=a});NC.forEach(function(x){var a=x&&by[x.k];if(a){var t=String(x.label||'').trim();if(t)a.textContent=t;nav.appendChild(a);delete by[x.k]}});Object.keys(by).forEach(function(k){nav.appendChild(by[k])})}}catch(e){}document.querySelectorAll('nav a').forEach(function(a){a.dataset.t=a.textContent});try{var LM=JSON.parse(localStorage.getItem('e4lkm')||'{}'),SC={'':'home',pair:'pair',pf:'pf',posts:'post',log:'log',memo:'memo',lines:'line',gallery:'gallery'};document.querySelectorAll('nav a').forEach(function(a){if(LM[SC[a.dataset.n]]==='private')a.hidden=true});if(!localStorage.getItem('e4lkm'))document.documentElement.classList.add('lkw')}catch(e){document.documentElement.classList.add('lkw')}</script><span class="hr"><span class="hcap"><span data-k="mate">mate</span><span data-k="puzzle">puzzle</span><span data-k="juke">jukebox</span></span><span class="hpcs"><button class="hp" id="mateNav" data-k="mate" aria-label="Mate" title="Mate">#</button><button class="hp" id="puzzleNav" data-k="puzzle" aria-label="Puzzle" title="Puzzle"><svg class="bolt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.8 1.2L3.6 8.8h3.9l-1 5.8 5.9-7.7H8.6z"/></svg></button><button class="hp" id="jkNav" type="button" data-k="juke" aria-label="Jukebox" aria-expanded="false"><svg class="bolt" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.2L14 1v10.3a2.4 2.1 0 1 1-1.5-1.95V4.5L7.5 5.25v7.95A2.4 2.1 0 1 1 6 11.25z"/></svg></button></span><button class="ib" id="theme" aria-label="Toggle theme"></button></span><script>try{var PV=JSON.parse(localStorage.getItem('e4pgvis')||'{}');if(PV.ban)document.getElementById('mateNav').hidden=true;if(PV.puz)document.getElementById('puzzleNav').hidden=true}catch(e){}</script></header>
 <main id="app"></main>
 <footer><button id="fpb" class="fpb" type="button" aria-pressed="false">↙</button><button id="lkset" class="lkset" type="button" aria-label="Settings" title="Settings" hidden><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><path d="M14 4v6M6 14v6"/></svg></button><button id="mode" class="mode" type="button" hidden>checkmate</button><button id="adm" aria-label="Admin" title="Admin"><i></i></button></footer>
 </div></div>
@@ -2485,7 +2485,7 @@ const get=k=>side(k).split('.').reduce((o,p)=>o[p],S);
 const set=(k,v)=>{const a=side(k).split('.'),l=a.pop();a.reduce((o,p)=>o[p],S)[l]=v};
 function field(t,c,k){const e=el(t,c,get(k));e.dataset.k=k;if(edit)e.contentEditable='plaintext-only';return e}
 function cards(){[0,1].forEach(i=>{const p=$('#p'+i),h=field('h2','',`c.${i}.name`);h.textContent=h.textContent.replace(/\s*\n\s*/g,' ');h.id='h'+i;
-p.replaceChildren(h,field('div','spec',`c.${i}.spec`),el('div','lb','FAVOURITE OPENING'),field('div','op',`c.${i}.op`),field('div','bio',`c.${i}.bio`));place(p,i,'pos',i)})}
+const w=el('div','pbody');w.append(h,field('div','spec',`c.${i}.spec`),el('div','lb','FAVOURITE OPENING'),field('div','op',`c.${i}.op`),field('div','bio',`c.${i}.bio`));p.replaceChildren(w);place(p,i,'pos',i)})}
 let mine={};try{mine=JSON.parse(localStorage.getItem('pf_spot'))||{}}catch(e){}
 const keep=()=>{try{localStorage.setItem('pf_spot',JSON.stringify(mine))}catch(e){}};
 /* ── 팝업·코멘트 창 위치 ──
@@ -2494,7 +2494,7 @@ const keep=()=>{try{localStorage.setItem('pf_spot',JSON.stringify(mine))}catch(e
 function place(d,key,field,i){const q=(!edit&&mine[key])||(S[field]&&S[field][i]);d.style.left=q?`clamp(8px - var(--hl,0px),${q[0]/14.4}%,calc(100% - ${d.offsetWidth||260}px - 8px))`:'';d.style.top=q?q[1]/8.1+'%':''}
 let zTop=5;
 function draggable(d,key,field,i,onMove){
-d.onpointerdown=e=>{if(e.button||e.target.isContentEditable||(e.target===d&&e.offsetX>d.clientWidth)||getComputedStyle(d).position==='static')return;
+d.onpointerdown=e=>{if(e.button||e.target.isContentEditable||((e.target===d||e.target.classList.contains('pbody'))&&e.offsetX>e.target.clientWidth)||getComputedStyle(d).position==='static')return;
 const st=$('#stage'),W=st.clientWidth,H=st.clientHeight,x=d.offsetLeft,y=d.offsetTop,cx=e.clientX,cy=e.clientY;let moved=false;e.preventDefault();d.style.zIndex=++zTop;d.setPointerCapture(e.pointerId);
 d.onpointermove=m=>{const dx=m.clientX-cx,dy=m.clientY-cy;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;
 const l=Math.max(-(parseFloat(document.documentElement.style.getPropertyValue('--hl'))||0),Math.min(W-d.offsetWidth,x+dx)),t=Math.max(0,Math.min(H-40,y+dy)),q=[Math.round(l/W*1440),Math.round(t/H*810)];d.style.left=l+'px';d.style.top=t+'px';
@@ -2667,7 +2667,7 @@ body.edit.nopop .pop,body.edit.nopop #ln,body.edit.nocm .say{display:none!import
 {[['nopop','캐릭터 팝업'],['nocm','코멘트']].forEach(([k,t])=>{const b=document.createElement('button'),set=on=>{b.setAttribute('aria-pressed',on);b.textContent=t+(on?' 켬':' 끔');document.body.classList.toggle(k,!on)};
 b.type='button';b.className='ed';set(true);b.onclick=()=>set(b.getAttribute('aria-pressed')!=='true');document.querySelector('#pv').before(b)});
 /* 바깥을 누르면 팝업 닫기 */
-addEventListener('pointerdown',e=>{if(edit||e.target.closest('.pop,[data-king]'))return;
+addEventListener('pointerdown',e=>{if(edit||matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)').matches||e.target.closest('.pop,[data-king]'))return;
 [0,1].forEach(i=>{pin[i]=false;clearTimeout(htm[i]);document.querySelector('#p'+i).classList.remove('hv')});
 document.querySelectorAll('[data-king]').forEach(k=>k.setAttribute('aria-pressed','false'));show()},true)}
 <\/script>
@@ -2744,6 +2744,66 @@ document.querySelectorAll('[data-king]').forEach(k=>k.setAttribute('aria-pressed
 }
 @media (max-aspect-ratio:1/1) and (max-width:700px){#head{margin-bottom:12px}}
 </style>
+<style>/* 모바일 순서: 캐릭터 → 팝업 → 제목 → 체스판 → 코멘트 → 기보 */
+@media (max-aspect-ratio:1/1) and (max-width:700px){
+.fig{order:1;pointer-events:auto;cursor:pointer}
+#n0,#n1{order:2;cursor:pointer}
+.pop{order:3;touch-action:auto;cursor:auto;scroll-margin:8px}
+#head{order:4;margin:8px 0 4px}
+#bd{order:5}
+#rp{order:6}
+.say{order:7}
+#mv{order:8}
+}
+</style>
+<script>
+/* 모바일: 캐릭터 사진(이름)을 누르면 아래에 팝업, 다시 누르면 접힘 */
+{const mob=matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)');
+const sync=()=>{document.querySelectorAll('[data-king]').forEach(k=>k.setAttribute('aria-pressed',pin[+k.dataset.king]));show()};
+document.querySelector('#stage').addEventListener('click',e=>{if(edit||!mob.matches)return;
+const k=e.target.closest('[data-king]');
+if(k){const i=+k.dataset.king;if(pin[i]){pin[1-i]=false;sync();document.querySelector('#p'+i).scrollIntoView({block:'nearest',behavior:'smooth'})}return}
+if(!e.target.closest('.fig,.nm'))return;
+/* 두 그림이 겹쳐 있어서 누른 쪽(왼쪽/오른쪽)으로 판단 */
+const r=document.querySelector('#stage').getBoundingClientRect(),i=e.clientX<r.left+r.width/2?0:1,on=!pin[i];
+pin[0]=pin[1]=false;pin[i]=on;sync()})}
+<\/script>
+<style>/* 팝업: 바깥 상자는 테두리, 안쪽만 스크롤 → 테두리 밖으로 안 튀어나옴 */
+.pop{padding:0;overflow:hidden}
+.pop .pbody{padding:22px 16px}
+.pop h2{font-size:calc(clamp(18px,2.8vw,30px) * var(--popz,1))}
+.pop .spec,.pop .bio{font-size:var(--popf,13px)}
+.pop .op{font-size:calc(var(--popf,13px) + 1px)}
+.pop .lb{font-size:calc(var(--popf,13px) - 2px)}
+@media (min-width:701px),(min-aspect-ratio:1001/1000){
+.pop{display:flex;flex-direction:column;width:var(--popw,clamp(220px,var(--side) - 24px,400px))}
+.pop .pbody{flex:1 1 auto;min-height:0;overflow:auto}
+#p0{left:max(8px - var(--hl,0px),min(2cqw,var(--side) - var(--popw,clamp(220px,var(--side) - 24px,400px)) - 8px))}
+}
+@media (max-aspect-ratio:1/1) and (max-width:700px){.pop{width:var(--popw,100%);justify-self:center}}
+body.edit #bar label.rng{display:inline-flex!important;align-items:center;gap:6px;cursor:default}
+body.edit #bar{flex-wrap:wrap;justify-content:center;width:max-content;max-width:96vw;overflow:visible}
+#bar .rng input{width:90px;padding:0;border:0;accent-color:var(--fg)}
+</style>
+<script>
+/* 수정 창: 팝업 글자 크기·폭 (PC와 모바일 따로 저장, SAVE 하면 모두에게 적용) */
+{const mob=matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)');
+const mode=()=>mob.matches?'mo':'pc';
+const make=(text,min,max)=>{const l=document.createElement('label'),r=document.createElement('input'),o=document.createElement('span');l.className='ed rng';r.type='range';r.min=min;r.max=max;l.append(text,r,o);document.querySelector('#pv').before(l);return{r,o}};
+const fs=make('팝업 글자',11,22),wd=make('팝업 폭',220,640);
+const apply=()=>{const m=mob.matches,v=(S.popUI||{})[mode()]||{},st=document.querySelector('#stage').style;
+v.fs?(st.setProperty('--popf',v.fs+'px'),st.setProperty('--popz',v.fs/13)):(st.removeProperty('--popf'),st.removeProperty('--popz'));
+v.w?st.setProperty('--popw',v.w+(m?'%':'px')):st.removeProperty('--popw');
+wd.r.min=m?60:220;wd.r.max=m?100:640;
+fs.r.value=v.fs||13;fs.o.textContent=fs.r.value+'px';
+wd.r.value=v.w||(m?100:400);wd.o.textContent=v.w?v.w+(m?'%':'px'):'자동'};
+const put=(k,val)=>{S.popUI=S.popUI||{};(S.popUI[mode()]=S.popUI[mode()]||{})[k]=+val;dirty=true;apply();[0,1].forEach(i=>place(document.querySelector('#p'+i),i,'pos',i));lines()};
+fs.r.oninput=()=>put('fs',fs.r.value);wd.r.oninput=()=>put('w',wd.r.value);
+const b=document.createElement('button');b.type='button';b.className='ed';b.textContent='팝업 크기 초기화';
+b.onclick=()=>{if(S.popUI)delete S.popUI[mode()];dirty=true;paint()};document.querySelector('#pv').before(b);
+const old=paint;paint=function(){apply();old()};
+mob.addEventListener('change',()=>paint())}
+<\/script>
 </body></html>
 </script>
 <style>#pffr{position:fixed;left:0;right:0;width:100%;border:0;z-index:6;background:var(--bg)}#pffr[hidden]{display:none}
@@ -2793,7 +2853,7 @@ document.documentElement.classList.add('fpinit');if(document.body)document.body.
 const fpLock=()=>!admin&&typeof HOME!=='undefined'&&HOME&&HOME.fpDef==='locked';
 function applyLayout(){const d=HOME&&HOME.fpDef;if(fpLock())FP=true;else if(!FPSET)FP=d==='paused'||d==='locked';document.body.classList.remove('noside');document.documentElement.classList.toggle('nomside',!!(HOME&&HOME.mside===false));applyFP();try{localStorage.setItem('e4fpd',d||'live');localStorage.setItem('e4ms',HOME&&HOME.mside===false?'0':'1')}catch(e){}
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('fpwait','fpinit')))}
-document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#fpb')||fpLock())return;FP=!FP;FPSET=true;try{localStorage.setItem('e4fp',FP?'1':'0')}catch(z){}applyFP();setTimeout(()=>dispatchEvent(new Event('resize')),540)});
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#fpb')||fpLock())return;FP=!FP;FPSET=true;try{localStorage.setItem('e4fp',FP?'1':'0')}catch(z){}{const h=document.documentElement;h.classList.add('fpanim');clearTimeout(h.fpT);h.fpT=setTimeout(()=>h.classList.remove('fpanim'),600)}applyFP();setTimeout(()=>dispatchEvent(new Event('resize')),540)});
 function applyFP(){document.body.classList.toggle('fp',!!FP);{const f=document.getElementById('fpb');if(f){f.setAttribute('aria-pressed',!!FP);f.textContent=FP?'↗':'↙';f.setAttribute('aria-label',FP?'Back to normal':'Full page')}}document.body.classList.toggle('fplock',fpLock());const m=document.getElementById('jkmini');if(m){m.dataset.k='';m.removeAttribute('style');if(typeof jkMini==='function'){jkMini();setTimeout(jkMini,560)}}} /* full-page layout: anybody can switch it from the chip on the home page */
 let OPENLK=null,PEND='',admin=false,EM=false,ITEMS=[],PLANS=[],HOME={img:'',blocks:[]},HOMEOK=false,TAG='',Q='',UNL={},EDITM=false,AK='todo',ADJ=null,FS=false;
 const now=new Date(),TODAY=ymd(now.getFullYear(),now.getMonth(),now.getDate()),CAL={y:now.getFullYear(),m:now.getMonth(),sel:TODAY};
@@ -2893,12 +2953,12 @@ function imgAdjustPhone(){const hasD=!!(HOME.imgD||HOME.imgMD),dk=ADJTM==='dark'
 let LOCK={},LKP={},LKOK={};
 try{LKP=JSON.parse(sessionStorage.getItem('e4lk')||'{}')||{}}catch(e){LKP={}}
 /* categories: the menu name and position of each page, editable in settings (HOME.nav, cached as e4nav for the first paint and the intro). Addresses never change. */
-const NAVDEF=[['home','check','home'],['pair','e4','pair'],['pf','!!','profile'],['post','e5','archive'],['log','f4','log'],['memo','exf4','memo'],['gallery','?!','img'],['line','+','txt']];
-const navCfg=()=>{const seen=new Set(),out=[];(Array.isArray(HOME.nav)?HOME.nav:[]).forEach(x=>{const d=NAVDEF.find(y=>y[0]===(x&&x.k));if(d&&!seen.has(d[0])){seen.add(d[0]);out.push({k:d[0],label:String(x.label||'').trim().slice(0,24)||d[1]})}});NAVDEF.forEach(d=>{if(!seen.has(d[0]))out.push({k:d[0],label:d[1]})});return out};
+const NAVDEF=[['home','check','home'],['post','e4','archive'],['log','e5','log'],['memo','f4','memo'],['gallery','exf4','img'],['pair','?!','pair'],['pf','!!','profile'],['line','+','txt']];
+const navCfg=()=>{const seen=new Set(),out=[];(HOME.navV===2&&Array.isArray(HOME.nav)?HOME.nav:NAVDEF.map(d=>(Array.isArray(HOME.nav)&&HOME.nav.find(x=>x&&x.k===d[0]))||{k:d[0]})).forEach(x=>{const d=NAVDEF.find(y=>y[0]===(x&&x.k));if(d&&!seen.has(d[0])){seen.add(d[0]);out.push({k:d[0],label:String(x.label||'').trim().slice(0,24)||d[1]})}});NAVDEF.forEach(d=>{if(!seen.has(d[0]))out.push({k:d[0],label:d[1]})});return out};
 const navLabel=k=>(navCfg().find(x=>x.k===k)||{}).label||k;
 const NAVKEY={'':'home',pair:'pair',pf:'pf',posts:'post',log:'log',memo:'memo',gallery:'gallery',lines:'line'};
-function applyNav(){const cfg=navCfg(),nav=document.querySelector('header nav');if(!nav)return;const by={};nav.querySelectorAll('a').forEach(a=>by[NAVKEY[a.dataset.n]]=a);cfg.forEach(x=>{const a=by[x.k];if(a){a.textContent=x.label;a.dataset.t=x.label;nav.appendChild(a)}});try{localStorage.setItem('e4nav',JSON.stringify(cfg))}catch(e){}lkNav()}
-const LKS=[['site','SITE','the whole site'],['home','check','home'],['pair','e4','pair'],['pf','!!','profile'],['post','e5','archive'],['log','f4','log'],['memo','exf4','memo'],['gallery','?!','img'],['line','+','txt']];
+function applyNav(){const cfg=navCfg(),nav=document.querySelector('header nav');if(!nav)return;const by={};nav.querySelectorAll('a').forEach(a=>by[NAVKEY[a.dataset.n]]=a);cfg.forEach(x=>{const a=by[x.k];if(a){a.textContent=x.label;a.dataset.t=x.label;nav.appendChild(a)}});try{localStorage.setItem('e4nav2',JSON.stringify(cfg))}catch(e){}lkNav()}
+const LKS=[['site','SITE','the whole site'],['home','check','home'],['post','e4','archive'],['log','e5','log'],['memo','f4','memo'],['gallery','exf4','img'],['pair','?!','pair'],['pf','!!','profile'],['line','+','txt']];
 const lkLabel=k=>k==='site'?'SITE':navLabel(k);
 const lkMode=k=>LOCK[k]||'open';
 const lkSave=()=>{try{sessionStorage.setItem('e4lk',JSON.stringify(LKP))}catch(e){}};
@@ -2925,7 +2985,7 @@ function lkSettings(){const row=([k,n,d])=>`<div class="lkr"><div><b>${esc(lkLab
  const navBox=$('#mb').querySelector('#navrows'),navFix=()=>{const rows=[...navBox.querySelectorAll('[data-navrow]')];rows.forEach((r,i)=>{r.querySelector('[data-navmv="-1"]').disabled=i===0;r.querySelector('[data-navmv="1"]').disabled=i===rows.length-1})};
  navBox.onclick=e=>{const b=e.target.closest('[data-navmv]');if(!b||b.disabled)return;const r=b.closest('[data-navrow]'),up=+b.dataset.navmv<0,s=up?r.previousElementSibling:r.nextElementSibling;if(!s)return;if(up)navBox.insertBefore(r,s);else navBox.insertBefore(s,r);navFix()};
  $('#mb').querySelector('#navreset').onclick=()=>{navBox.innerHTML=navRows(NAVDEF.map(d=>({k:d[0],label:d[1]})))};
- $('#lksave').onclick=async()=>{msg('Saving…');{const fd=$('#mb').querySelector('[data-lay="fpDef"] .on').dataset.v,ms=$('#mb').querySelector('[data-lay="mside"] .on').dataset.v==='on',hb=$('#mb').querySelector('[data-lay="banVis"] .on').dataset.v==='off',hp=$('#mb').querySelector('[data-lay="puzVis"] .on').dataset.v==='off',nav=[...$('#mb').querySelectorAll('[data-navrow]')].map(r=>{const k=r.dataset.navrow,d=NAVDEF.find(y=>y[0]===k);return{k,label:r.querySelector('[data-navlabel]').value.trim().slice(0,24)||d[1]}}),navChanged=JSON.stringify(nav)!==JSON.stringify(navCfg());if(fd!==(HOME.fpDef||'live')||ms!==(HOME.mside!==false)||hb!==!!HOME.hideBan||hp!==!!HOME.hidePuz||'side' in HOME||navChanged){HOME.fpDef=fd;HOME.mside=ms;HOME.hideBan=hb;HOME.hidePuz=hp;delete HOME.side;if(navChanged)HOME.nav=nav;await saveHome();applyLayout();applyNav();pgVis()}}for(const [k] of LKS){const m=$('#mb').querySelector(`[data-lkm="${k}"]`).value,pw=$('#mb').querySelector(`[data-lkp="${k}"]`).value;
+ $('#lksave').onclick=async()=>{msg('Saving…');{const fd=$('#mb').querySelector('[data-lay="fpDef"] .on').dataset.v,ms=$('#mb').querySelector('[data-lay="mside"] .on').dataset.v==='on',hb=$('#mb').querySelector('[data-lay="banVis"] .on').dataset.v==='off',hp=$('#mb').querySelector('[data-lay="puzVis"] .on').dataset.v==='off',nav=[...$('#mb').querySelectorAll('[data-navrow]')].map(r=>{const k=r.dataset.navrow,d=NAVDEF.find(y=>y[0]===k);return{k,label:r.querySelector('[data-navlabel]').value.trim().slice(0,24)||d[1]}}),navChanged=JSON.stringify(nav)!==JSON.stringify(navCfg());if(fd!==(HOME.fpDef||'live')||ms!==(HOME.mside!==false)||hb!==!!HOME.hideBan||hp!==!!HOME.hidePuz||'side' in HOME||navChanged){HOME.fpDef=fd;HOME.mside=ms;HOME.hideBan=hb;HOME.hidePuz=hp;delete HOME.side;if(navChanged){HOME.nav=nav;HOME.navV=2}await saveHome();applyLayout();applyNav();pgVis()}}for(const [k] of LKS){const m=$('#mb').querySelector(`[data-lkm="${k}"]`).value,pw=$('#mb').querySelector(`[data-lkp="${k}"]`).value;
    if(m===lkMode(k)&&!(m==='password'&&pw))continue;if(m==='password'&&lkMode(k)!=='password'&&!pw)return msg(`${lkLabel(k)}: 비밀번호를 넣어 주세요`);
    const r=await sb.rpc('lock_set',{p_scope:k,p_mode:m,p_pw:pw||null});if(r.error)return msg('Save failed: '+r.error.message+(/lock_set/.test(r.error.message)?' — run sql/lock.sql in Supabase first':''))}
   closeM();if(await load())route()}}
@@ -3856,7 +3916,7 @@ function pageBreak(eb,mk){const sel=getSelection();let r=sel&&sel.rangeCount?sel
  const nr=document.createRange();nr.setStart(nx,0);nr.collapse(true);sel.removeAllRanges();sel.addRange(nr);eb.dispatchEvent(new Event('input',{bubbles:true}))}
 
 /* ---------- related entries ("variations"): chosen in the editor, stored in meta.rel, shown both ways ---------- */
-const KCODE={post:'E5',log:'F4',memo:'EXF4',line:'+',gallery:'?!'},KNAME={post:'POST',log:'LOG',memo:'MEMO',line:'TXT',gallery:'IMG'};
+const KCODE={post:'E4',log:'E5',memo:'F4',line:'+',gallery:'EXF4'},KNAME={post:'POST',log:'LOG',memo:'MEMO',line:'TXT',gallery:'IMG'};
 const relName=r=>{const g=G(r);return g.title||(g.kind==='gallery'?(g.body||'Image'):plain(g.body||'').slice(0,34))||('#'+g.id)};
 const relOf=it=>{const own=Array.isArray(it.meta&&it.meta.rel)?it.meta.rel:[],back=ITEMS.filter(x=>x.id!==it.id&&Array.isArray(x.meta&&x.meta.rel)&&x.meta.rel.includes(it.id)).map(x=>x.id);return[...new Set([...own,...back])].map(id=>ITEMS.find(x=>x.id===id)).filter(Boolean)};
 const relBlock=it=>{const L=relOf(it);if(!L.length)return'';return`<div class="rel"><div class="rl"><span>Variations</span><span>${L.length}</span></div><div class="rpg">${L.map((r,j)=>`<a class="rit ${j?'var':'main'}" data-rel="${r.id}" href="${r.kind==='post'?'#/post/'+r.id:r.kind==='log'?'#/log/'+r.id:'#/'}"><span class="mn">${j?'(1…'+j:'1.'}</span>${esc(relName(r))}<span class="rsrc">${KNAME[r.kind]}${j?')':''}</span></a>`).join('')}</div></div>`};
@@ -4503,6 +4563,7 @@ let GLT=0;const gLaySoon=()=>{cancelAnimationFrame(GLT);GLT=requestAnimationFram
 document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.closest||!im.closest('.ggr')||im.classList.contains('as')||im.closest('.sbp'))return;if(im.naturalWidth&&im.naturalHeight){const r=im.naturalWidth+'/'+im.naturalHeight;GAR.set(im.getAttribute('src'),r);im.style.setProperty('--ar',r)}gLaySoon()},true);
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.closest&&e.target.closest('.ggr'))gLaySoon()},true);
 addEventListener('resize',gLaySoon);
+if(window.ResizeObserver){const m=document.querySelector('main');let w=0;if(m)new ResizeObserver(e=>{const n=Math.round(e[0].contentRect.width);if(n!==w){w=n;gLaySoon()}}).observe(m)}
 new MutationObserver(()=>{if(document.querySelector('.ggr:not(.gon)'))gLaySoon()}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let x;
  if(MPBUSY)return;
