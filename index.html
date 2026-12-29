@@ -2381,7 +2381,7 @@ window.pairPage=async s=>{PRS=String(s||'').replace(/[^A-Za-z0-9_-]/g,'');const 
 .a{position:absolute}
 .nm{font-size:100px;font-weight:800;line-height:.92;letter-spacing:-.065em;white-space:pre;color:var(--bg);-webkit-text-stroke:4px var(--fg);paint-order:stroke fill;outline:0}
 #n0{left:28px;top:30px}#n1{right:28px;top:560px;text-align:right}
-.fig{top:58px;width:400px;height:716px;object-fit:contain;object-position:center bottom;pointer-events:none}#f0{left:40px}#f1{left:1000px}
+.fig{top:58px;width:400px;height:716px;object-fit:contain;object-position:center bottom;pointer-events:none}#f0{left:100px}#f1{left:940px}
 #head{left:450px;top:26px;width:540px;text-align:center}#meta{font-size:13px;font-weight:600}h1{margin:4px 0 0;font-size:52px;letter-spacing:-.05em;line-height:1.15}
 #bd{left:455px;top:125px;width:530px;height:530px;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);box-shadow:0 0 0 3px var(--fg)}
 .co{position:absolute;font-size:10px;font-weight:700;line-height:1;color:var(--fg);opacity:.6;pointer-events:none}.co.r{left:3px;top:3px}.co.f{right:3px;bottom:3px}
@@ -2491,13 +2491,14 @@ const keep=()=>{try{localStorage.setItem('pf_spot',JSON.stringify(mine))}catch(e
 /* ── 팝업·코멘트 창 위치 ──
    편집 모드에서 끌면 S.pos / S.sayPos (SAVE 하면 모두의 첫 위치)
    방문자가 끌면 자기 브라우저에만 기억, 더블클릭하면 첫 위치로 */
-function place(d,key,field,i){const q=(!edit&&mine[key])||(S[field]&&S[field][i]);d.style.left=q?q[0]+'px':'';d.style.top=q?q[1]+'px':''}
+function place(d,key,field,i){const q=(!edit&&mine[key])||(S[field]&&S[field][i]);d.style.left=q?q[0]+'px':'';d.style.top=q?q[1]+'px':'';
+if(d.classList.contains('pop'))d.style.left=Math.max(100,Math.min(940,q?q[0]:[70,970][i]))+'px'}
 let zTop=5;
 function draggable(d,key,field,i,onMove){
 d.onpointerdown=e=>{if(e.button||e.target.isContentEditable||(e.target===d&&e.offsetX>d.clientWidth)||getComputedStyle(d).position==='static')return;
 const k=$('#stage').getBoundingClientRect().width/1440,x=d.offsetLeft,y=d.offsetTop,cx=e.clientX,cy=e.clientY;let moved=false;e.preventDefault();d.style.zIndex=++zTop;d.setPointerCapture(e.pointerId);
 d.onpointermove=m=>{const dx=(m.clientX-cx)/k,dy=(m.clientY-cy)/k;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;
-const q=[Math.round(Math.max(0,Math.min(1440-d.offsetWidth,x+dx))),Math.round(Math.max(0,Math.min(760,y+dy)))];d.style.left=q[0]+'px';d.style.top=q[1]+'px';
+const q=[Math.round(Math.max(100,Math.min(1340-d.offsetWidth,x+dx))),Math.round(Math.max(0,Math.min(760,y+dy)))];d.style.left=q[0]+'px';d.style.top=q[1]+'px';
 if(edit){(S[field]=S[field]||[])[i]=q;dirty=true}else mine[key]=q;if(onMove)onMove()};
 d.onpointerup=d.onpointercancel=()=>{d.onpointermove=null;keep()}};
 d.ondblclick=()=>{if(edit)return;delete mine[key];keep();place(d,key,field,i);lines()}}
@@ -2557,7 +2558,7 @@ document.querySelectorAll('[data-img]').forEach(n=>n.parentNode.firstChild.textC
 document.querySelectorAll('#stage>[data-k],#head [data-k]').forEach(e=>{e.textContent=get(e.dataset.k);edit?e.contentEditable='plaintext-only':e.removeAttribute('contenteditable')});
 [0,1].forEach(i=>{const f=$('#f'+i);if(f.dataset.src!==pic(i)){f.dataset.src=pic(i);f.decoding='async';f.onerror=()=>{f.onerror=null;f.src=blank(i)};f.src=pic(i)}else if(f.src.startsWith('data:'))f.src=blank(i)});$('#pgn').value=get('pgn');cards();board();names();show()}
 let dirty=false,pt,exArm=0;
-function fit(){const k=Math.min(innerWidth/1384,innerHeight/810),x=(innerWidth/k-1440)/2;$('#stage').style.transform=`scale(${k})`;$('#n0').style.left=$('#n1').style.right=-x+'px'}
+function fit(){const k=Math.min(innerWidth/1240,innerHeight/790),x=(innerWidth/k-1440)/2;$('#stage').style.transform=`scale(${k})`;$('#n0').style.left=$('#n1').style.right=-x+'px'}
 const msg=t=>$('#msg').textContent=t;
 $('#stage').addEventListener('input',e=>{const k=e.target.dataset.k;
 dirty=true;if(e.target.id==='pgn'){stop();ply=null;set('pgn',e.target.value);clearTimeout(pt);pt=setTimeout(()=>{board();lines()},250);return}
