@@ -2383,7 +2383,7 @@ window.pairPage=async s=>{PRS=String(s||'').replace(/[^A-Za-z0-9_-]/g,'');const 
 #n0{left:28px;top:30px}#n1{right:28px;top:560px;text-align:right}
 .fig{top:58px;width:400px;height:716px;object-fit:contain;object-position:center bottom;pointer-events:none}#f0{left:100px}#f1{left:940px}
 #head{left:450px;top:26px;width:540px;text-align:center}#meta{font-size:13px;font-weight:600}h1{margin:4px 0 0;font-size:52px;letter-spacing:-.05em;line-height:1.15}
-#bd{left:455px;top:125px;width:530px;height:530px;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);box-shadow:0 0 0 3px var(--fg)}
+#bd{left:455px;top:125px;width:530px;height:530px;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);box-shadow:0 0 0 1px var(--fg)}
 .co{position:absolute;font-size:10px;font-weight:700;line-height:1;color:var(--fg);opacity:.6;pointer-events:none}.co.r{left:3px;top:3px}.co.f{right:3px;bottom:3px}
 .sq{display:flex;align-items:center;justify-content:center;border:0;padding:0;background:var(--sql);min-width:0;min-height:0}.sq.d{background:var(--sqd)}
 button.sq{cursor:pointer}button.sq:hover{outline:3px solid var(--fg);outline-offset:-3px}
@@ -2495,7 +2495,7 @@ function place(d,key,field,i){const q=(!edit&&mine[key])||(S[field]&&S[field][i]
 let zTop=5;
 function draggable(d,key,field,i,onMove){
 d.onpointerdown=e=>{if(e.button||e.target.isContentEditable||((e.target===d||e.target.classList.contains('pbody'))&&e.offsetX>e.target.clientWidth)||getComputedStyle(d).position==='static')return;
-const st=$('#stage'),W=st.clientWidth,H=st.clientHeight,x=d.offsetLeft,y=d.offsetTop,cx=e.clientX,cy=e.clientY;let moved=false;e.preventDefault();d.style.zIndex=++zTop;d.setPointerCapture(e.pointerId);
+const st=$('#stage'),W=st.clientWidth,H=st.clientHeight,x=d.offsetLeft,y=d.offsetTop,cx=e.clientX,cy=e.clientY;let moved=false;e.preventDefault();d.style.zIndex=d.classList.contains('pop')?100+ ++zTop:Math.min(90,++zTop);d.setPointerCapture(e.pointerId);
 d.onpointermove=m=>{const dx=m.clientX-cx,dy=m.clientY-cy;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;
 const l=Math.max(-(parseFloat(document.documentElement.style.getPropertyValue('--hl'))||0),Math.min(W-d.offsetWidth,x+dx)),t=Math.max(0,Math.min(H-40,y+dy)),q=[Math.round(l/W*1440),Math.round(t/H*810)];d.style.left=l+'px';d.style.top=t+'px';
 if(edit){(S[field]=S[field]||[])[i]=q;dirty=true}else mine[key]=q;if(onMove)onMove()};
@@ -2549,7 +2549,7 @@ const left=b.offsetLeft+k.offsetLeft+k.offsetWidth/2>=p.offsetLeft+p.offsetWidth
 const svg=(t,o)=>{const a=document.createElementNS('http://www.w3.org/2000/svg',t);Object.entries(o).forEach(([n,v])=>a.setAttribute(n,v));l.append(a)};
 svg('polyline',{points:`${x},${y} ${(x+ex)/2},${y} ${ex},${ey}`,style:'fill:none;stroke:var(--fg);stroke-width:1.5'});
 svg('path',{d:`M${x} ${y-5}l5 5-5 5-5-5z`,style:'fill:var(--fg)'})})}
-function names(){[0,1].forEach(i=>{const e=$('#n'+i);e.style.color=i===white()?'#fff':'#000';e.style.webkitTextStrokeWidth=flip===(i===white())?'0px':'';e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>innerWidth*.28&&f>28){e.style.fontSize=(f-=4)+'px'}})}
+function names(){[0,1].forEach(i=>{const e=$('#n'+i);e.style.color=i===white()?'#fff':'#000';e.style.webkitTextStrokeWidth=flip===(i===white())?'0px':'';e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);const st=$('#stage'),wide=!matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)').matches,max=wide?Math.min(innerWidth*.28,(st.clientWidth-$('#bd').offsetWidth)/2-st.clientWidth*.02-8):innerWidth*.28;while(e.scrollWidth>max&&f>28){e.style.fontSize=(f-=4)+'px'}})}
 /* 그림 파일이 없을 때만 보이는 임시 실루엣 */
 const blank=i=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="716"><g fill="${flip?'#777':'#bbb'}"><circle cx="200" cy="170" r="78"/><path d="M70 716V390q0-120 130-120t130 120v326z"/></g><text x="200" y="500" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="${flip?'#111':'#fff'}">${flip?'B':'A'}면 그림</text></svg>`);
 function paint(){S.c.forEach(c=>c.big??=c.name);if(edit){mine={};keep()}stop();delete $('#cm').dataset.key;document.body.classList.toggle('flip',flip);$('#flip').setAttribute('aria-pressed',flip);document.body.classList.toggle('edit',edit);
@@ -2667,7 +2667,7 @@ body.edit.nopop .pop,body.edit.nopop #ln,body.edit.nocm .say{display:none!import
 {[['nopop','캐릭터 팝업'],['nocm','코멘트']].forEach(([k,t])=>{const b=document.createElement('button'),set=on=>{b.setAttribute('aria-pressed',on);b.textContent=t+(on?' 켬':' 끔');document.body.classList.toggle(k,!on)};
 b.type='button';b.className='ed';set(true);b.onclick=()=>set(b.getAttribute('aria-pressed')!=='true');document.querySelector('#pv').before(b)});
 /* 바깥을 누르면 팝업 닫기 */
-addEventListener('pointerdown',e=>{if(edit||matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)').matches||e.target.closest('.pop,[data-king]'))return;
+addEventListener('pointerdown',e=>{if(edit||matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)').matches||e.target.closest('.pop,[data-king],.fig,.nm'))return;
 [0,1].forEach(i=>{pin[i]=false;clearTimeout(htm[i]);document.querySelector('#p'+i).classList.remove('hv')});
 document.querySelectorAll('[data-king]').forEach(k=>k.setAttribute('aria-pressed','false'));show()},true)}
 <\/script>
@@ -2807,6 +2807,57 @@ b.onclick=()=>{if(S.popUI)delete S.popUI[mode()];dirty=true;paint()};document.qu
 const old=paint;paint=function(){apply();old()};
 mob.addEventListener('change',()=>paint())}
 <\/script>
+<style>/* ── 수정: 팝업 우선 · 코멘트 A안 · 그림 크기 · 모바일 순서 · 스크롤바 ── */
+.pop{z-index:100}#bar{z-index:300}
+.say{padding:12px 12px 8px;line-height:1.5}
+.say b{position:absolute;top:-9px;left:9px;margin:0;padding:0 7px;line-height:17px;background:var(--fg);color:var(--bg);white-space:nowrap}
+#say1 b{left:auto;right:9px}
+body.edit .say{padding-top:14px}
+*{scrollbar-width:none}::-webkit-scrollbar{display:none;width:0;height:0}
+#sbi{position:fixed;left:0;top:0;z-index:99998;width:1px;height:0;background:var(--line);pointer-events:none;opacity:0;transition:opacity .35s}
+#sbi b{position:absolute;left:-1px;top:0;width:3px;height:0;background:var(--fg)}
+#sbi.h{height:1px}#sbi.h b{left:0;top:-1px;width:0;height:3px}
+#sbi.on{opacity:1;transition:none}
+@media (max-width:720px),(hover:none){#sbi{display:none!important}}
+@media (min-width:701px),(min-aspect-ratio:1001/1000){
+.fig{top:9cqh;height:91cqh;width:calc(var(--side) + 16px);pointer-events:auto;cursor:pointer}
+#f0{object-position:left top}#f1{object-position:right top}
+.nm{cursor:pointer;z-index:2}body.edit .nm{cursor:text}
+}
+@media (max-aspect-ratio:1/1) and (max-width:700px){
+#stage{padding:8px 0 60px;column-gap:0}
+#head{order:1;margin:0 0 4px;padding:0 10px}
+.fig{order:2}#f0{object-position:left bottom}#f1{object-position:right bottom}
+#n0,#n1{order:3;padding-left:8px;padding-right:8px}
+.pop{order:4}
+.say{order:5;width:100%;margin-top:9px;padding-left:14px;padding-right:14px;border-left:0;border-right:0;box-shadow:0 3px 0 var(--fg)}
+.say b,#say1 b{position:static;display:table;margin:-22px 0 5px}#say1 b{margin-left:auto}
+#bd{order:6}#rp{order:7;padding:0 8px}#mv{order:8;padding-left:10px;padding-right:10px}
+}
+</style>
+<script>
+/* 데스크탑: 캐릭터 사진(이름)을 눌러도 팝업 열고 닫기 */
+{const mob=matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)'),st=document.querySelector('#stage');
+st.addEventListener('click',e=>{if(edit||mob.matches)return;const t=e.target.closest('.fig,.nm');if(!t)return;
+const i=+t.id.slice(1);pin[i]=!pin[i];clearTimeout(htm[i]);document.querySelector('#p'+i).classList.remove('hv');
+document.querySelectorAll('[data-king]').forEach(k=>k.setAttribute('aria-pressed',pin[+k.dataset.king]));show()});
+/* 팝업에 걸치는 코멘트는 잠깐 숨김 → 팝업 밖으로 모서리·그림자가 삐져나오지 않게 */
+const tuck=()=>{const pops=[...document.querySelectorAll('.pop.on,.pop.hv')].map(p=>p.getBoundingClientRect());
+document.querySelectorAll('.say').forEach(d=>{let hide=false;if(!edit&&!mob.matches&&d.classList.contains('on')){const r=d.getBoundingClientRect();hide=pops.some(p=>p.left<r.right+4&&p.right>r.left&&p.top<r.bottom+4&&p.bottom>r.top-10)}
+d.style.visibility=hide?'hidden':''})};
+const oldLines=lines;lines=function(){oldLines();tuck()};
+const oldNote=note;note=function(){oldNote();tuck()};
+if(ply!==null)lines()}
+/* 사이트와 같은 얇은 스크롤바 */
+{let t=0,act=0,pend=null,raf=0;const m=document.createElement('i');m.id='sbi';m.setAttribute('aria-hidden','true');m.innerHTML='<b></b>';document.body.appendChild(m);const th=m.firstChild;
+['wheel','touchmove','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>{act=Date.now()},{capture:true,passive:true}));
+const draw=tg=>{let el=tg,r,f,view,full;
+if(el===document||el===document.documentElement||el===document.body){el=document.scrollingElement;full=el.scrollHeight;view=innerHeight;if(full<=view)return;f=el.scrollTop/(full-view);r={top:0,right:innerWidth,height:innerHeight}}
+else{if(!el.getBoundingClientRect||el.scrollHeight-el.clientHeight<2)return;r=el.getBoundingClientRect();f=el.scrollTop/(el.scrollHeight-el.clientHeight);full=el.scrollHeight;view=el.clientHeight}
+const tr=Math.max(0,r.height-12),len=Math.max(18,tr*view/full);m.style.height=tr+'px';m.style.transform=`translate(${Math.round(r.right-4)}px,${Math.round(r.top+6)}px)`;th.style.height=len+'px';th.style.transform=`translateY(${Math.round(Math.max(0,Math.min(1,f))*(tr-len))}px)`;
+m.classList.add('on');clearTimeout(t);t=setTimeout(()=>m.classList.remove('on'),900)};
+addEventListener('scroll',e=>{if(Date.now()-act>1200)return;pend=e.target;if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw(pend)})},{capture:true,passive:true})}
+<\/script>
 </body></html>
 </script>
 <style>#pffr{position:fixed;left:0;right:0;width:100%;border:0;z-index:6;background:var(--bg)}#pffr[hidden]{display:none}
@@ -2815,13 +2866,13 @@ body.pfpg footer{position:fixed;left:16px;right:16px;bottom:0;z-index:6}</style>
 (()=>{let f=null,ready=false,on=false;
 window.PF={get:()=>HOME.pf,save:async d=>{HOME.pf=d;return(await sb.from('settings').upsert({key:'home',value:HOME})).error},
  upload:x=>upload(x),em:()=>admin&&EM,dark:()=>isDark(),toggle:()=>$('#theme').click()};
-const size=()=>{if(!on)return;const t=Math.max(0,document.querySelector('header').getBoundingClientRect().bottom),b=document.querySelector('footer').offsetHeight;const m=document.querySelector('main').getBoundingClientRect();{const ft=document.querySelector('footer');ft.style.left=m.left+'px';ft.style.right=(document.documentElement.clientWidth-m.right)+'px'}const h=Math.max(240,innerHeight-t-b),over=m.width>t+h,hd=over?t:0,hl=m.left>100?m.left:0;f.style.left=(m.left-hl)+'px';f.style.width=(m.width+hl)+'px';f.dataset.l=hl;f.style.top=(t-hd)+'px';f.style.height=(h+hd)+'px';f.dataset.t=hd;
+const size=()=>{if(!on)return;const t=Math.max(0,document.querySelector('header').getBoundingClientRect().bottom),b=document.querySelector('footer').offsetHeight;const m=document.querySelector('main').getBoundingClientRect();{const ft=document.querySelector('footer');ft.style.left=m.left+'px';ft.style.right=(document.documentElement.clientWidth-m.right)+'px'}const h=Math.max(240,innerHeight-t-b),over=m.width>t+h,hd=over?t:0,hl=document.body.classList.contains('fp')||innerWidth<=720?0:m.left;f.style.left='0px';f.style.width=document.documentElement.clientWidth+'px';f.dataset.l=hl;f.style.top=(t-hd)+'px';f.style.height=(h+hd)+'px';f.dataset.t=hd;
 if(ready){f.contentDocument.documentElement.style.setProperty('--hd',hd+'px');f.contentDocument.documentElement.style.setProperty('--hl',hl+'px');f.contentWindow.dispatchEvent(new Event('resize'))}};
 /* 헤더 자리는 잘라내고, 열린 팝업만 남김 */
 let cut='',raf=0;
 const clip=()=>{const d=f.contentDocument,t=+f.dataset.t||0;let c='';
  const L=+f.dataset.l||0;if((t||L)&&ready&&d){const W=f.clientWidth,H=f.clientHeight;c=`M${L} ${t}H${W}V${H}H${L}Z`;
-  d.querySelectorAll('.pop.on,.pop.hv,.say.on').forEach(e=>{const r=e.getBoundingClientRect();c+=`M${r.left} ${r.top}H${r.right+6}V${r.bottom+6}H${r.left}Z`});c=`path('${c}')`}
+  d.querySelectorAll('.pop.on,.pop.hv,.say.on').forEach(e=>{if(e.style.visibility==='hidden')return;const r=e.getBoundingClientRect(),say=e.classList.contains('say'),x=say?4:0,up=say?10:0;c+=`M${r.left} ${r.top-up}H${r.right+x}V${r.bottom+x}H${r.left}Z`});c=`path('${c}')`}
  if(c!==cut)f.style.clipPath=cut=c};
 const loop=()=>{clip();raf=on?requestAnimationFrame(loop):0};
 window.pfReady=()=>{ready=true;if(on){size();f.contentWindow.pfShow()}};
