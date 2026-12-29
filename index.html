@@ -2781,6 +2781,7 @@ pin[0]=pin[1]=false;pin[i]=on;sync()})}
 #p0{left:max(8px - var(--hl,0px),min(2cqw,var(--side) - var(--popw,clamp(220px,var(--side) - 24px,400px)) - 8px))}
 }
 @media (max-aspect-ratio:1/1) and (max-width:700px){.pop{width:var(--popw,100%);justify-self:center}}
+.say{font-size:var(--cmf,13.5px)}.say b{font-size:calc(var(--cmf,13.5px) - 1.5px)}
 body.edit #bar label.rng{display:inline-flex!important;align-items:center;gap:6px;cursor:default}
 body.edit #bar{flex-wrap:wrap;justify-content:center;width:max-content;max-width:96vw;overflow:visible}
 #bar .rng input{width:90px;padding:0;border:0;accent-color:var(--fg)}
@@ -2790,16 +2791,18 @@ body.edit #bar{flex-wrap:wrap;justify-content:center;width:max-content;max-width
 {const mob=matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)');
 const mode=()=>mob.matches?'mo':'pc';
 const make=(text,min,max)=>{const l=document.createElement('label'),r=document.createElement('input'),o=document.createElement('span');l.className='ed rng';r.type='range';r.min=min;r.max=max;l.append(text,r,o);document.querySelector('#pv').before(l);return{r,o}};
-const fs=make('팝업 글자',11,22),wd=make('팝업 폭',220,640);
+const fs=make('팝업 글자',11,22),wd=make('팝업 폭',220,640),cf=make('코멘트 글자',11,22);cf.r.step=.5;
 const apply=()=>{const m=mob.matches,v=(S.popUI||{})[mode()]||{},st=document.querySelector('#stage').style;
 v.fs?(st.setProperty('--popf',v.fs+'px'),st.setProperty('--popz',v.fs/13)):(st.removeProperty('--popf'),st.removeProperty('--popz'));
 v.w?st.setProperty('--popw',v.w+(m?'%':'px')):st.removeProperty('--popw');
+v.cfs?st.setProperty('--cmf',v.cfs+'px'):st.removeProperty('--cmf');cf.r.value=v.cfs||13.5;cf.o.textContent=cf.r.value+'px';
 wd.r.min=m?60:220;wd.r.max=m?100:640;
 fs.r.value=v.fs||13;fs.o.textContent=fs.r.value+'px';
 wd.r.value=v.w||(m?100:400);wd.o.textContent=v.w?v.w+(m?'%':'px'):'자동'};
 const put=(k,val)=>{S.popUI=S.popUI||{};(S.popUI[mode()]=S.popUI[mode()]||{})[k]=+val;dirty=true;apply();[0,1].forEach(i=>place(document.querySelector('#p'+i),i,'pos',i));lines()};
+cf.r.oninput=()=>{put('cfs',cf.r.value);document.querySelectorAll('.say').forEach((d,k)=>place(d,'s'+k,'sayPos',k))};
 fs.r.oninput=()=>put('fs',fs.r.value);wd.r.oninput=()=>put('w',wd.r.value);
-const b=document.createElement('button');b.type='button';b.className='ed';b.textContent='팝업 크기 초기화';
+const b=document.createElement('button');b.type='button';b.className='ed';b.textContent='글자·크기 초기화';
 b.onclick=()=>{if(S.popUI)delete S.popUI[mode()];dirty=true;paint()};document.querySelector('#pv').before(b);
 const old=paint;paint=function(){apply();old()};
 mob.addEventListener('change',()=>paint())}
