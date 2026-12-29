@@ -2944,6 +2944,20 @@ if(ply!==null)paint()}
 #head h1{font-size:34px!important;font-weight:900;letter-spacing:-.055em;line-height:1}
 #head #meta{margin-top:8px}
 </style>
+<style>/* 팝업·코멘트가 화면 아래로 잘리지 않게 */
+@media (min-width:701px),(min-aspect-ratio:1001/1000){.pop{max-height:calc(100cqh - 16px)}}
+</style>
+<script>
+{const mob=matchMedia('(max-aspect-ratio:1/1) and (max-width:700px)'),st=document.querySelector('#stage');
+const keepIn=()=>{if(mob.matches)return;const H=st.clientHeight;if(!H)return;
+[['#p0','pos',0,0],['#p1','pos',1,1],['#say0','sayPos',0,'s0'],['#say1','sayPos',1,'s1']].forEach(([id,field,i,key])=>{const d=document.querySelector(id);if(!d||!d.offsetHeight)return;place(d,key,field,i);
+const max=H-d.offsetHeight-10;if(d.offsetTop>max)d.style.top=Math.max(id[1]==='s'?12:8,max)+'px'})};
+const oldLines=lines;lines=function(){keepIn();oldLines()};
+const oldNote=note;note=function(){oldNote();keepIn()};
+new ResizeObserver(()=>lines()).observe(st);
+document.querySelectorAll('.pop').forEach(p=>new ResizeObserver(()=>lines()).observe(p));
+if(ply!==null)lines()}
+<\/script>
 </body></html>
 </script>
 <style>#pffr{position:fixed;left:0;right:0;width:100%;border:0;z-index:6;background:var(--bg)}#pffr[hidden]{display:none}
@@ -2958,7 +2972,7 @@ if(ready){f.contentDocument.documentElement.style.setProperty('--hd',hd+'px');f.
 let cut='',raf=0;
 const clip=()=>{const d=f.contentDocument,t=+f.dataset.t||0;let c='';
  const L=+f.dataset.l||0;if((t||L)&&ready&&d){const W=f.clientWidth,H=f.clientHeight;c=`M${L} ${t}H${W}V${H}H${L}Z`;
-  d.querySelectorAll('.pop.on,.pop.hv,.say.on').forEach(e=>{if(e.style.visibility==='hidden')return;const r=e.getBoundingClientRect(),say=e.classList.contains('say'),x=say?4:0,up=say?10:0;c+=`M${r.left} ${r.top-up}H${r.right+x}V${r.bottom+x}H${r.left}Z`});c=`path('${c}')`}
+  d.querySelectorAll('.pop.on,.pop.hv,.say.on').forEach(e=>{if(e.style.visibility==='hidden')return;const r=e.getBoundingClientRect(),say=e.classList.contains('say'),x=say?4:0,up=say?10:0;c+=`M${r.left} ${r.top-up}H${r.right+x}V${r.bottom+x}H${r.left}Z`});const ln=d.querySelector('#ln');if(ln&&c){const o=ln.getBoundingClientRect();ln.querySelectorAll('polyline').forEach(pl=>{const q=[...pl.points].map(v=>[v.x+o.left,v.y+o.top]);for(let i=1;i<q.length;i++){const [a,b]=[q[i-1],q[i]],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy);if(!n)continue;const x=-dy/n*2,y=dx/n*2;c+=`M${a[0]-x} ${a[1]-y}L${b[0]-x} ${b[1]-y}L${b[0]+x} ${b[1]+y}L${a[0]+x} ${a[1]+y}Z`}})}c=`path('${c}')`}
  if(c!==cut)f.style.clipPath=cut=c};
 const loop=()=>{clip();raf=on?requestAnimationFrame(loop):0};
 window.pfReady=()=>{ready=true;if(on){size();f.contentWindow.pfShow()}};
