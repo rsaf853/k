@@ -1795,7 +1795,7 @@ document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType===
 <div class="col">
 <header><nav><a href="#/" data-n="">check</a><a href="#/posts" data-n="posts">e4</a><a href="#/log" data-n="log">e5</a><a href="#/memo" data-n="memo">f4</a><a href="#/gallery" data-n="gallery">exf4</a><a href="#/pair" data-n="pair">?!</a><a href="#/pf" data-n="pf">!!</a><a href="#/lines" data-n="lines">+</a></nav><script>if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');</script><script>try{var NC=JSON.parse(localStorage.getItem('e4nav2')||'null'),KEY={'':'home',pair:'pair',pf:'pf',posts:'post',log:'log',memo:'memo',gallery:'gallery',lines:'line'},nav=document.querySelector('header nav');if(Array.isArray(NC)&&nav){var by={};document.querySelectorAll('nav a').forEach(function(a){by[KEY[a.dataset.n]]=a});NC.forEach(function(x){var a=x&&by[x.k];if(a){var t=String(x.label||'').trim();if(t)a.textContent=t;nav.appendChild(a);delete by[x.k]}});Object.keys(by).forEach(function(k){nav.appendChild(by[k])})}}catch(e){}document.querySelectorAll('nav a').forEach(function(a){a.dataset.t=a.textContent});try{var LM=JSON.parse(localStorage.getItem('e4lkm')||'{}'),SC={'':'home',pair:'pair',pf:'pf',posts:'post',log:'log',memo:'memo',lines:'line',gallery:'gallery'};document.querySelectorAll('nav a').forEach(function(a){if(LM[SC[a.dataset.n]]==='private')a.hidden=true});if(!localStorage.getItem('e4lkm'))document.documentElement.classList.add('lkw')}catch(e){document.documentElement.classList.add('lkw')}</script><span class="hr"><span class="hcap"><span data-k="mate">mate</span><span data-k="puzzle">puzzle</span><span data-k="juke">jukebox</span></span><span class="hpcs"><button class="hp" id="mateNav" data-k="mate" aria-label="Mate" title="Mate">#</button><button class="hp" id="puzzleNav" data-k="puzzle" aria-label="Puzzle" title="Puzzle"><svg class="bolt" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.8 1.2L3.6 8.8h3.9l-1 5.8 5.9-7.7H8.6z"/></svg></button><button class="hp" id="jkNav" type="button" data-k="juke" aria-label="Jukebox" aria-expanded="false"><svg class="bolt" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.2L14 1v10.3a2.4 2.1 0 1 1-1.5-1.95V4.5L7.5 5.25v7.95A2.4 2.1 0 1 1 6 11.25z"/></svg></button></span><button class="ib" id="theme" aria-label="Toggle theme"></button></span><script>try{var PV=JSON.parse(localStorage.getItem('e4pgvis')||'{}');if(PV.ban)document.getElementById('mateNav').hidden=true;if(PV.puz)document.getElementById('puzzleNav').hidden=true}catch(e){}</script></header>
 <main id="app"></main>
-<footer><button id="fpb" class="fpb" type="button" aria-pressed="false">↙</button><button id="lkset" class="lkset" type="button" aria-label="Settings" title="Settings" hidden><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><path d="M14 4v6M6 14v6"/></svg></button><button id="mode" class="mode" type="button" hidden>checkmate</button><button id="adm" aria-label="Admin" title="Admin"><i></i></button></footer>
+<footer><button id="fpb" class="fpb" type="button" aria-pressed="false">↙</button><button id="lkset" class="lkset" type="button" aria-label="Settings" title="Settings" hidden><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><path d="M14 4v6M6 14v6"/></svg></button><button id="webptmp" class="mode" type="button" hidden>WebP 변환 (임시)</button><button id="mode" class="mode" type="button" hidden>checkmate</button><button id="adm" aria-label="Admin" title="Admin"><i></i></button></footer>
 </div></div>
 <div id="rd" hidden></div><div id="ed" hidden></div><div id="md" hidden><div class="mb" id="mb"></div></div><div id="lb" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -4861,9 +4861,62 @@ document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let x;
 
 addEventListener('hashchange',()=>{TAG=PEND;PEND='';Q='';FS=false;if(!(/^#\/(log|e5)\b/.test(location.hash)&&$('#e5r')))scrollTo(0,0);route()});
 document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.ia;if(!k)return;if(/D$/.test(k)&&HOME.ixD===undefined){HOME.ixD=HOME.ix??50;HOME.iyD=HOME.iy??50;HOME.izD=HOME.iz||100}HOME[k]=+t.value;$('#v_'+k).textContent=t.value+IU[k];paintVars()});
+
+/* TEMP: one-off WebP conversion for egress reduction. Admin-only button; remove after use. Originals are kept. */
+let WEBP_RUN=false;
+async function webpTmp(){
+ if(WEBP_RUN||!admin)return;WEBP_RUN=true;
+ const btn=$('#webptmp');btn.disabled=true;
+ const mb=v=>(v/1048576).toFixed(2)+' MiB';
+ openM(`<h3>WebP 변환 (임시)</h3><p class="st" id="webpSt" style="white-space:pre-wrap">설정을 읽는 중…</p><div class="acts"><button type="button" class="btn" data-x>닫기</button></div>`);
+ const st=t=>{const e=$('#webpSt');if(e)e.textContent=t};
+ try{
+  const r=await sb.from('settings').select('value').eq('key','home').maybeSingle();
+  if(r.error||!r.data?.value)throw new Error('설정을 읽지 못했어요'+(r.error?': '+r.error.message:''));
+  const val=JSON.parse(JSON.stringify(r.data.value));
+  const urls=new Set();
+  const collect=o=>{if(typeof o==='string'){if(/\.supabase\.co\/storage\/v1\/object\/public\/img\//.test(o))urls.add(o)}else if(Array.isArray(o))o.forEach(collect);else if(o&&typeof o==='object')Object.values(o).forEach(collect)};
+  collect(val);
+  const list=[...urls].filter(u=>!/\.webp(\?|$)/i.test(u));
+  if(!list.length){st('변환할 이미지가 없어요. 이미 WebP이거나 대상이 없습니다.');return}
+  const map=new Map(),fails=[];let before=0,after=0,done=0;
+  for(const u of list){
+   done++;st(`변환 중… ${done} / ${list.length}`);
+   try{
+    const res=await fetch(u);if(!res.ok)throw new Error('HTTP '+res.status);
+    const blob=await res.blob();
+    if(!/^image\/(jpeg|png|webp)$/.test(blob.type))throw new Error('이미지 형식이 아니에요 ('+blob.type+')');
+    if(/acTL|ANIM/.test(await blob.slice(0,4096).text()))throw new Error('움직이는 이미지라 건너뜀');
+    const im=await createImageBitmap(blob,{imageOrientation:'from-image'});
+    const c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+    const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0);im.close();
+    const out=await new Promise(ok=>c.toBlob(ok,'image/webp',.82));
+    if(!out||out.type!=='image/webp')throw new Error('WebP 변환 실패');
+    const name=decodeURIComponent(u.split('/').pop().split('?')[0]).replace(/\.[^.]+$/,'').replace(/[^A-Za-z0-9._-]/g,'_')||'img';
+    const dig=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u));
+    const hash=[...new Uint8Array(dig)].slice(0,4).map(b=>b.toString(16).padStart(2,'0')).join('');
+    const path='webp/'+name+'-'+hash+'.webp';
+    const up=await sb.storage.from('img').upload(path,out,{contentType:'image/webp',cacheControl:'31536000',upsert:true});
+    if(up.error)throw up.error;
+    map.set(u,sb.storage.from('img').getPublicUrl(path).data.publicUrl);
+    before+=blob.size;after+=out.size;
+   }catch(e){fails.push(u.split('/').pop()+': '+(e.message||e))}
+  }
+  if(!map.size){st('변환에 성공한 이미지가 없어 설정을 바꾸지 않았어요.\n실패 '+fails.length+'개:\n'+fails.join('\n'));return}
+  const swap=o=>{if(typeof o==='string')return map.get(o)||o;if(Array.isArray(o))return o.map(swap);if(o&&typeof o==='object'){for(const k of Object.keys(o))o[k]=swap(o[k]);return o}return o};
+  const next=swap(val);
+  st('설정을 저장하는 중…');
+  const sv=await sb.from('settings').upsert({key:'home',value:next});
+  if(sv.error)throw new Error('설정 저장 실패: '+sv.error.message+' (변환된 파일은 올라가 있고 원본 주소가 그대로예요)');
+  HOME=next;paintImg();route();
+  st(`완료했어요.\n변환 ${map.size}개 · ${mb(before)} → ${mb(after)} (${before?Math.round((1-after/before)*100):0}% 감소)\n원본 파일은 지우지 않았어요.`+(fails.length?`\n실패 ${fails.length}개 (원본 주소 유지):\n`+fails.join('\n'):'\n실패 없음'));
+ }catch(e){st('중단했어요: '+(e.message||e))}
+ finally{WEBP_RUN=false;btn.disabled=false}
+}
+$('#webptmp').onclick=webpTmp;
 /* auth */
 $('#lkset').onclick=()=>lkSettings();
-const sync=()=>{if(typeof lkNav==='function')lkNav();$('#adm').classList.toggle('on',admin);$('#lkset').hidden=!(admin&&EM);const m=$('#mode');m.hidden=!admin;m.textContent=EM?'stalemate':'checkmate';m.classList.toggle('ok',admin);m.classList.toggle('on',admin&&EM)};
+const sync=()=>{if(typeof lkNav==='function')lkNav();$('#adm').classList.toggle('on',admin);$('#lkset').hidden=!(admin&&EM);$('#webptmp').hidden=!admin;const m=$('#mode');m.hidden=!admin;m.textContent=EM?'stalemate':'checkmate';m.classList.toggle('ok',admin);m.classList.toggle('on',admin&&EM)};
 $('#mode').onclick=()=>{if(!admin)return;EM=!EM;if(!EM)EDITM=false;sync();paintImg();route()};
 $('#adm').onclick=async()=>{if(admin){await sb.auth.signOut();return}
  openM(`<h3>ADMIN LOGIN</h3><form id="f"><label>Email</label><input type="email" name="email" required autocomplete="username"><label>Password</label><input type="password" name="pw" required autocomplete="current-password"><p id="st" class="st"></p><div class="acts"><button type="button" class="btn" data-x>CANCEL</button><button class="btn">LOGIN</button></div></form>`);
