@@ -5238,33 +5238,22 @@ footer #nbtn{border-right:1px solid var(--fg)}
 #xopen figure.s img{max-height:30vh}#xopen figure.l img{max-height:82vh}
 #xed select{font:13px var(--sans);width:100%;padding:6px;border:1px solid var(--fg);background:var(--bg);color:var(--fg)}
 #xopen .xmore{display:block;margin:16px 0 0 auto}
-/* EXTRA 디자인 B~F */
-.xtra.x-band{border:0;border-bottom:14px solid var(--fg);padding-top:0}
-.xtra.x-band .xb{background:var(--fg);color:var(--bg);border:0;margin:0 -20px 4px;padding:12px 8px;font-family:Pretendard,system-ui,sans-serif;letter-spacing:.3em;text-indent:.3em}
-.xtra.x-band h2{font-family:Pretendard,system-ui,sans-serif;letter-spacing:-.04em}
+/* EXTRA 디자인 C, E (A는 기본) */
 .xtra.x-tab{border:2px solid var(--fg);border-top-width:16px;text-align:left}
-.xtra.x-tab .xb{font:900 clamp(22px,2.4vw,32px)/1.2 Pretendard,system-ui,sans-serif;letter-spacing:.02em;align-self:flex-start;background:var(--fg);color:var(--bg);border:0;padding:4px 14px}
+.xtra.x-tab .xb{font:900 clamp(22px,2.4vw,32px)/1.2 Anton,Pretendard,system-ui,sans-serif;font-synthesis:none;letter-spacing:.02em;align-self:flex-start;background:var(--fg);color:var(--bg);border:0;padding:4px 14px}
 .xtra.x-tab h2{font:900 clamp(38px,5.4vw,86px)/1.02 Pretendard,system-ui,sans-serif;letter-spacing:-.06em;text-transform:uppercase;word-break:keep-all;overflow-wrap:anywhere;margin:12px 0 8px}
 .xtra.x-tab .xs{font:700 16px/22px Pretendard,system-ui,sans-serif;border-bottom-width:4px}
 .xtra.x-gothic{border:3px solid var(--fg);outline:1px solid var(--fg);outline-offset:-9px;padding:22px 26px}
-.xtra.x-gothic .xb{font-family:'Manufacturing Consent','UnifrakturMaguntia',serif;font-weight:400;letter-spacing:0;border-bottom:6px double var(--fg)}
+.xtra.x-gothic .xb{font-family:'Alfa Slab One','Noto Serif KR',serif;font-synthesis:none;letter-spacing:0;border-bottom:6px double var(--fg)}
 .xtra.x-gothic h2{text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--fg);padding-bottom:8px}
-.xtra.x-vert{position:relative;padding-left:118px;text-align:left;border:2px solid var(--fg)}
-.xtra.x-vert .xb{position:absolute;left:0;top:0;bottom:0;width:100px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);background:var(--fg);color:var(--bg);border:0;padding:0;font-size:clamp(48px,6vw,84px);white-space:nowrap;overflow:hidden}
-.xtra.x-stamp{border:1px solid var(--fg);padding-top:24px}
-.xtra.x-stamp .xb{align-self:center;display:inline-block;border:5px solid var(--fg);outline:2px solid var(--fg);outline-offset:4px;border-radius:10px;padding:6px 26px;margin:4px 0 16px;transform:rotate(-5deg)}
-.xtra.x-tele{border:1px solid var(--fg);outline:1px dashed var(--fg);outline-offset:-9px;padding:26px 30px;text-align:left;font-family:'Courier Prime','Courier New','Noto Serif KR',monospace}
-.xtra.x-tele .xb{font-size:clamp(34px,4.4vw,62px);border-bottom:2px dashed var(--fg);padding-bottom:10px}
-.xtra.x-tele h2{font:700 clamp(22px,2.2vw,32px)/1.25 'Courier Prime','Courier New',monospace;text-transform:uppercase}
-.xtra.x-tele .xs{font-style:normal;border-bottom:2px dashed var(--fg)}.xtra.x-tele .xt{columns:1;text-align:left}
-.xtra.x-check{border:2px solid var(--fg);padding:40px 22px;background:repeating-conic-gradient(var(--fg) 0 25%,var(--bg) 0 50%) 0 0/24px 24px repeat-x,repeating-conic-gradient(var(--fg) 0 25%,var(--bg) 0 50%) 0 100%/24px 24px repeat-x,var(--bg)}
-.xtra.x-burst{border:3px solid var(--fg);padding-top:0}
-.xtra.x-burst .xb{margin:0 -20px 4px;padding:40px 8px 10px;border-bottom:8px solid var(--fg);background:repeating-conic-gradient(from -90deg at 50% 100%,transparent 0 5deg,rgba(128,128,128,.28) 5deg 10deg)}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Manufacturing+Consent&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
 <script>/* EXTRA 호외: 정한 날짜에는 신문 대신 직접 꾸민 지면 */
 (()=>{const day=()=>{const t=new Date(),z=n=>String(n).padStart(2,'0');return t.getFullYear()+'-'+z(t.getMonth()+1)+'-'+z(t.getDate())};
 let preview=null,last='';
+/* 제호가 넘치면 글자를 줄여 한 줄에 맞춤 */
+const fitXb=n=>{const x=n.querySelector('.xb');x.style.fontSize='';x.style.whiteSpace='nowrap';const c=getComputedStyle(n),max=n.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
+ const r=document.createRange();r.selectNodeContents(x);for(let i=0;i<40&&r.getBoundingClientRect().width>max;i++)x.style.fontSize=parseFloat(getComputedStyle(x).fontSize)*.94+'px'};
 const trim=p=>{const ps=[...p.children].filter(x=>x.tagName==='P');ps.forEach(x=>{x.style.display='';if(x._t!=null)x.textContent=x._t});const over=()=>p.scrollWidth>p.clientWidth+1;
  for(let i=ps.length-1;i>=0&&over();i--){const x=ps[i];x._t??=x.textContent;const w=x._t.split(/(?<=\s)/);let lo=0,hi=w.length;
   while(lo<hi){const m=(lo+hi+1)>>1;x.textContent=w.slice(0,m).join('').trimEnd()+'…';over()?hi=m-1:lo=m}
@@ -5280,15 +5269,15 @@ const run=()=>{const et=document.getElementById('etools');if(et)et.hidden=!(em()
  if(!o){if(x){x.remove();f.style.visibility=f.style.display='';host.style.position='';last=''}return}
  const phone=innerWidth<=720;f.style.visibility='hidden';f.style.display=phone?'none':'';host.style.position=phone?'':'relative';
  const top=phone?0:f.getBoundingClientRect().top+scrollY,key=JSON.stringify([o,phone,f.offsetLeft,f.offsetTop,f.offsetWidth,innerHeight,document.fonts.status]);
- if(x&&key===last)return;last=key;x?.remove();x=build(o);host.appendChild(x);
- if(!phone){Object.assign(x.style,{position:'absolute',left:f.offsetLeft+'px',top:f.offsetTop+'px',width:f.offsetWidth+'px',height:Math.max(360,innerHeight-top-9)+'px'});const t=x.querySelector('.xt');trim(t);
+ if(x&&key===last)return;last=key;x?.remove();x=build(o);host.appendChild(x);if(phone)fitXb(x);
+ if(!phone){Object.assign(x.style,{position:'absolute',left:f.offsetLeft+'px',top:f.offsetTop+'px',width:f.offsetWidth+'px',height:Math.max(360,innerHeight-top-9)+'px'});fitXb(x);const t=x.querySelector('.xt');trim(t);
   if([...t.children].some(c=>c.style.display==='none'||c._t!=null&&c.textContent!==c._t)){const m=x.appendChild(document.createElement('button'));m.className='xmore';m.textContent='Read more →';m.onclick=()=>unfold(o);trim(t)}}};
 const fold=()=>{document.getElementById('xopen')?.remove();document.removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')fold()};
-const unfold=o=>{fold();const w=document.body.appendChild(document.createElement('div'));w.id='xopen';const n=w.appendChild(build(o));
+const unfold=o=>{fold();const w=document.body.appendChild(document.createElement('div'));w.id='xopen';const n=w.appendChild(build(o));fitXb(n);
  const c=n.appendChild(document.createElement('button'));c.className='xmore';c.textContent='Close ✕';c.onclick=fold;w.onclick=e=>{if(e.target===w)fold()};document.addEventListener('keydown',esc_)};
 addEventListener('hashchange',()=>fold());
 const editor=()=>{if(reshow())return;const w=document.body.appendChild(document.createElement('div'));w.id='xed';
- w.innerHTML=`<div><b>EXTRA edition</b><label>Date <input type="text" name="d" placeholder="DD/MM/YY"></label><input name="ex" placeholder="Masthead (empty = EXTRA)"><input name="h" placeholder="Title"><input name="s" placeholder="Subtitle"><textarea name="body" rows="7" placeholder="Body"></textarea><input name="img" placeholder="Photo URL"><input type="file" accept="image/*"><input name="cap" placeholder="Photo caption"><label>Design <select name="st"><option value="">A Classic</option><option value="band">B Black band</option><option value="tab">C Tabloid</option><option value="gothic">E Gothic</option><option value="vert">G Vertical</option><option value="stamp">H Stamp</option><option value="tele">I Telegram</option><option value="check">J Chessboard</option><option value="burst">K Sunburst</option></select></label><label>Photo size <select name="sz"><option value="s">Small</option><option value="">Medium</option><option value="l">Large</option></select></label><div style="display:flex;gap:6px;flex-wrap:wrap"><button data-a="pv">Preview</button><button data-a="save">Save</button><button data-a="del">Delete this date</button><button data-a="x">Close</button></div><small></small></div>`;
+ w.innerHTML=`<div><b>EXTRA edition</b><label>Date <input type="text" name="d" placeholder="DD/MM/YY"></label><input name="ex" placeholder="Masthead (empty = EXTRA)"><input name="h" placeholder="Title"><input name="s" placeholder="Subtitle"><textarea name="body" rows="7" placeholder="Body"></textarea><input name="img" placeholder="Photo URL"><input type="file" accept="image/*"><input name="cap" placeholder="Photo caption"><label>Design <select name="st"><option value="">A Classic</option><option value="tab">C Tabloid</option><option value="gothic">E Gothic</option></select></label><label>Photo size <select name="sz"><option value="s">Small</option><option value="">Medium</option><option value="l">Large</option></select></label><div style="display:flex;gap:6px;flex-wrap:wrap"><button data-a="pv">Preview</button><button data-a="save">Save</button><button data-a="del">Delete this date</button><button data-a="x">Close</button></div><small></small></div>`;
  w.dataset.k='extra';const q=n=>w.querySelector(`[name=${n}]`),F=['ex','h','s','body','img','cap','sz','st'],note=t=>w.querySelector('small').textContent=t;
  const fill=()=>{const o=HOME.extra?.[dmyKey(q('d').value)]||{};F.forEach(k=>q(k).value=o[k]||'');note('Saved dates: '+(Object.keys(HOME.extra||{}).sort().map(keyDmy).join(', ')||'none'))};
  const read=()=>Object.fromEntries(F.map(k=>[k,q(k).value]));
