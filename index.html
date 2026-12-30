@@ -4831,7 +4831,7 @@ new MutationObserver(swap).observe(R,{childList:true,subtree:true});
 new MutationObserver(()=>{const f=document.getElementById('npm');f&&theme(f)}).observe(R,{attributes:true,attributeFilter:['data-theme']});
 swap()})();</script>
 <style>
-.pstn{position:absolute;z-index:100001;box-sizing:border-box;display:flex;flex-direction:column;box-shadow:0 1px 2px #0002,3px 10px 14px -6px #0006;border-radius:1px 1px 18px 1px/1px 1px 5px 1px;cursor:grab;touch-action:none}
+.pstn{position:absolute;z-index:4;box-sizing:border-box;display:flex;flex-direction:column;box-shadow:0 1px 2px #0002,3px 10px 14px -6px #0006;border-radius:1px 1px 18px 1px/1px 1px 5px 1px;cursor:grab;touch-action:none}
 .pstn::after{content:'';position:absolute;left:50%;top:-9px;width:56px;height:18px;margin-left:-28px;rotate:-4deg;background:#8888889c;pointer-events:none}
 .pstn>.tx{flex:1;overflow:auto;padding:16px 12px 12px;font-family:Caveat,cursive;line-height:1.25;white-space:pre-wrap;word-break:break-word;outline:0;user-select:none}
 .pstn>.tx:empty::before{content:'write…';opacity:.4}.pstn>.tx:focus{cursor:text;user-select:text}
@@ -4862,7 +4862,8 @@ COL.forEach(c=>{const b=el(add,'button');b.style.background=c;b.onclick=()=>make
 const pick=el(add,'input');pick.type='color';pick.value='#d9d9d9';pick.title='Custom colour';pick.onchange=()=>make(pick.value);
 const mark=()=>els.forEach((n,i)=>n.classList.toggle('on',i===sel));
 const base=()=>document.getElementById('npm').getBoundingClientRect();
-const place=(o,n,l,t)=>{const fr=base();l=Math.max(0,Math.min(document.documentElement.clientWidth-o.w-8,l));t=Math.max(8,t);n.style.left=l+'px';n.style.top=t+'px';return{px:(l-fr.left-scrollX)/fr.width,py:t-fr.top-scrollY}};
+const minTop=()=>(document.querySelector('header')?.offsetHeight||52)+12;
+const place=(o,n,l,t)=>{const fr=base();l=Math.max(0,Math.min(document.documentElement.clientWidth-o.w-8,l));t=Math.max(minTop(),t);n.style.left=l+'px';n.style.top=t+'px';return{px:(l-fr.left-scrollX)/fr.width,py:t-fr.top-scrollY}};
 const drag=(target,o,i,n,t,move,tap,done)=>target.onpointerdown=e=>{if(e.target===t&&document.activeElement===t)return;e.preventDefault();e.stopPropagation();if(editing()){sel=i;mark()}
   target.setPointerCapture(e.pointerId);const s={x:e.pageX,y:e.pageY,l:n.offsetLeft,t:n.offsetTop,w:o.w,h:o.h,r:o.r},box=n.getBoundingClientRect(),cx=box.left+box.width/2+scrollX,cy=box.top+box.height/2+scrollY;let m=false;
   target.onpointermove=v=>{const dx=v.pageX-s.x,dy=v.pageY-s.y;if(!m&&Math.hypot(dx,dy)<4)return;m=true;move(s,dx,dy,v,cx,cy)};
@@ -4888,7 +4889,7 @@ const sync=()=>{const cur=ready()&&Array.isArray(HOME.pstn)?HOME.pstn:list,key=e
  const f=document.getElementById('npm'),doc=f&&f.contentDocument,a=doc&&doc.querySelector('article'),slot=a&&doc.getElementById('k');
  const on=!!(slot&&/^tape/.test(a.dataset.m||'')&&document.querySelector('.lv')&&f.offsetParent);add.style.display=on&&editing()?'flex':'none';
  els.forEach((n,i)=>{n.style.display=on?'flex':'none';if(!on)return;const o=list[i],p=(!editing()&&mine[o.id])||o,fr=f.getBoundingClientRect(),r=slot.getClientRects().length?slot.getBoundingClientRect():{left:fr.width-160,top:200};
-  n.style.left=Math.max(0,Math.min(fr.left+scrollX+(p.px!=null?p.px*fr.width:r.left-4+(i%3)*10),document.documentElement.clientWidth-o.w-8))+'px';n.style.top=fr.top+scrollY+(p.py??r.top+6+i*34)+'px'})};
+  n.style.left=Math.max(0,Math.min(fr.left+scrollX+(p.px!=null?p.px*fr.width:r.left-4+(i%3)*10),document.documentElement.clientWidth-o.w-8))+'px';n.style.top=Math.max(minTop(),fr.top+scrollY+(p.py??r.top+6+i*34))+'px'})};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pstn,#pstn-add')){sel=-1;mark()}});
 addEventListener('blur',()=>{if(document.activeElement?.id==='npm'){sel=-1;mark()}});
 draw();setInterval(()=>{if(!document.querySelector('.pstn:active'))sync()},200);})();
@@ -4971,7 +4972,7 @@ html body[data-u] article{padding-top:14px!important}
 html body[data-u] #p p:first-child::first-letter{font-size:4.1em!important;line-height:.82!important;padding:.05em 7px 0 0!important}
 @supports (initial-letter:3) or (-webkit-initial-letter:3){html body[data-u] #p p:first-child::first-letter{float:none!important;-webkit-initial-letter:3;initial-letter:3;font-size:inherit!important;line-height:inherit!important;padding:0 7px 0 0!important}}
 body[data-u] article .grid{display:grid!important;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)!important;gap:18px}
-body[data-u] #p{columns:2!important;column-gap:22px;column-rule:1px solid var(--fg)!important;text-align:justify!important;hyphens:auto;font:14px/1.65 ${SR}}
+body[data-u] #p{columns:230px 2!important;column-gap:22px;column-rule:1px solid var(--fg)!important;text-align:justify!important;hyphens:auto;font:14px/1.65 ${SR}}
 body[data-u] #p,body[data-u] #p p{font-family:'Libre Caslon Text','Noto Serif KR',Georgia,serif!important}
 body[data-u] #p p{margin:0!important;text-indent:1.2em!important}body[data-u] #p p:first-child{text-indent:0!important}
 body[data-u] #p p:first-child::first-letter{float:left!important;font:900 58px/.88 ${PF}!important;padding:4px 7px 0 0!important}
@@ -4980,8 +4981,8 @@ body[data-u] article h1{font:italic 900 clamp(40px,8.5vw,68px)/1.15 ${PF}!import
 body[data-u] article .line{justify-content:space-between!important;border:0!important;border-bottom:1px solid var(--fg)!important;box-shadow:none!important;font:600 11px/1.6 ${P};padding:2px 0 6px;margin:0}
 body[data-u] article h2{font:900 clamp(36px,7vw,66px)/1.02 ${P}!important;letter-spacing:-.06em;text-align:left!important;text-transform:uppercase!important;border:0!important;border-bottom:6px solid var(--fg)!important;margin:13px 0 10px!important;padding:0 0 14px!important}
 body[data-u] article .sub{font:italic 500 18px ${PF}!important;text-align:left!important;border:0!important;border-bottom:1px solid var(--fg)!important;padding:0 0 12px!important;margin:0 0 16px!important;opacity:1}
-@media(min-width:561px) and (max-width:759px){body[data-u] article .grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important}body[data-u] #p{columns:1!important}}
-@media(min-width:760px){body[data-u] article .grid{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)!important}}
+@media(min-width:561px) and (max-width:759px){body[data-u] article .grid{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)!important}body[data-u] #p{columns:230px 2!important}}
+@media(min-width:760px){body[data-u] article .grid{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)!important}body[data-u] #p{columns:230px 2!important}}
 @media(max-width:560px){body[data-u] article .grid{grid-template-columns:1fr!important}body[data-u] #p{columns:1!important}body[data-u] aside{border:0!important;padding:0!important}}`;
 window.npStyle=d=>{if(!d||!d.head||d.getElementById('us'))return;
  ['https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css','https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&display=swap','https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap'].forEach(h=>{const l=d.createElement('link');l.rel='stylesheet';l.href=h;d.head.appendChild(l)});
@@ -5040,23 +5041,45 @@ setInterval(()=>{const d=document.getElementById('npm')?.contentDocument;if(!d||
  if(a&&a!==art.lastElementChild){art.appendChild(a);a.style.cssText+=';align-self:flex-end;margin-top:auto;flex:none'}
  art.style.display='flex';art.style.flexDirection='column';
  const on=innerWidth>=1100,avail=Math.floor(innerHeight-(f.getBoundingClientRect().top+scrollY)-16);
- const key=[on,avail,f.clientWidth,p.textContent.length,!!a,d.fonts.status,d.getElementById('pzl')?.offsetHeight,art.offsetHeight>Math.floor(avail-(d.body.getBoundingClientRect().height-art.offsetHeight))+1].join();
+ const key=[on,avail,f.clientWidth,p.textContent.length,!!a,d.fonts.status,d.getElementById('pzl')?.offsetHeight,innerWidth>720&&art.offsetHeight>Math.floor(avail-(d.body.getBoundingClientRect().height-art.offsetHeight))+1,innerWidth>720,d.getElementById('h')?.textContent].join();
  if(key===last)return;last=key;
  const side=d.querySelector('aside');
+ if(!d.getElementById('undercss'))d.head.appendChild(Object.assign(d.createElement('style'),{id:'undercss',textContent:
+  'body article[data-under] .grid{grid-template-columns:minmax(0,1fr)!important}'+
+  'body article[data-under][data-under] #p{columns:230px 2!important}'+
+  'body article[data-under] aside{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:repeat(8,auto) 1fr;column-gap:18px;border:0!important;padding:0!important}'+
+  'body article[data-under] aside>*{grid-column:1}'+
+  'body article[data-under] aside>#pzl{grid-column:2;grid-row:1/-1;border-left:1px solid var(--fg);padding-left:18px}'}));
  const size=v=>v?p.style.setProperty('font-size',v+'px','important'):p.style.removeProperty('font-size');
- art.style.minHeight='';size('');p.style.height='';p.style.overflow='';if(side)side.style.zoom='';
+ const reset=()=>{art.style.minHeight='';size('');p.style.height='';p.style.overflow='';p.style.columnFill='';if(side)side.style.zoom=''};
  const ly=document.getElementById('jklyr');if(ly)ly.style.maxHeight=on?Math.max(160,innerHeight-(ly.getBoundingClientRect().top+scrollY)-16)+'px':'';
- if(!on)return;
- const extra=d.body.getBoundingClientRect().height-art.offsetHeight,target=Math.floor(avail-extra);
- /* 제목은 원래 크기 그대로. 옆단(퍼즐)과 본문 글자만 조절 */
- size(12.5);for(let k=.95;side&&k>=.6&&art.offsetHeight>target&&side.getBoundingClientRect().height>p.getBoundingClientRect().height;k-=.05)side.style.zoom=k;
-  /* 기사가 넘치면 14px로 두고 화면에 들어가는 만큼만, 모자라면 15px까지 키움 */
- size(14);
- if(art.offsetHeight>target&&a){const lh=parseFloat(d.defaultView.getComputedStyle(p).lineHeight)||21;p.style.columnFill='auto';p.style.height=Math.max(120,Math.floor((p.offsetHeight-(art.offsetHeight-target))/lh)*lh)+'px';p.style.overflow='hidden'}
- else{let lo=12.5,hi=15;for(let i=0;i<9;i++){const m=(lo+hi)/2;size(m);art.offsetHeight>target?hi=m:lo=m}size(lo)}
- art.style.minHeight=target+'px';
- last=[on,avail,f.clientWidth,p.textContent.length,!!a,d.fonts.status,d.getElementById('pzl')?.offsetHeight,art.offsetHeight>target+1].join();
+ art.removeAttribute('data-under');reset();
+ if(innerWidth>720){
+  const extra=d.body.getBoundingClientRect().height-art.offsetHeight,target=Math.floor(avail-extra),over=()=>art.offsetHeight>target+1;
+  const shrink=min=>{for(let k=+side?.style.zoom||1;side&&k>min&&over();){k-=.05;side.style.zoom=k}};
+  const tune=under=>{
+   size(14);
+   if(under)shrink(.6);else if(over()){size(12.5);shrink(.6)}
+   if(over()){size(under?13:14);
+    if(over()&&a){const lh=parseFloat(d.defaultView.getComputedStyle(p).lineHeight)||21;p.style.columnFill='auto';p.style.height=Math.max(120,Math.floor((p.offsetHeight-(art.offsetHeight-target))/lh)*lh)+'px';p.style.overflow='hidden'}}
+   else{let lo=+parseFloat(p.style.fontSize)||14,hi=15;for(let i=0;i<8;i++){const m=(lo+hi)/2;size(m);over()?hi=m:lo=m}size(lo)}};
+  /* 먼저 퍼즐을 옆에 두고, 그러면 내용이 잘리는 경우에만 본문 아래 2단(Move | 퍼즐) */
+  let under=false;
+  if(!under){tune(false);under=p.style.overflow==='hidden'||over()}
+  if(under){reset();art.setAttribute('data-under','');tune(true)}
+  art.style.minHeight=target+'px';
+ }
+ last=[on,avail,f.clientWidth,p.textContent.length,!!a,d.fonts.status,d.getElementById('pzl')?.offsetHeight,innerWidth>720&&art.offsetHeight>Math.floor(avail-(d.body.getBoundingClientRect().height-art.offsetHeight))+1,innerWidth>720,d.getElementById('h')?.textContent].join();
 },300)})();
+</script>
+<script>/* Read more: 2단일 때 본문 글 바로 아래, 왼쪽 단 오른쪽 끝 */
+setInterval(()=>{const d=document.getElementById('npm')?.contentDocument,p=d?.getElementById('p'),side=d?.querySelector('aside'),a=d?.querySelector('article a[data-rm]');
+ if(!p||!side||!a||!p.lastElementChild)return;
+ const P=p.getBoundingClientRect(),A=a.getBoundingClientRect(),[x=0,y=0]=(a.style.translate||'').split(' ').map(v=>parseFloat(v)||0);
+ let v='';
+ if(side.getBoundingClientRect().left>=P.right-1){const text=Math.min(P.bottom,Math.max(...[...p.children].map(c=>c.getBoundingClientRect().bottom)));
+  const z=+d.querySelector('article').style.zoom||1;v=Math.round((p.lastElementChild.getBoundingClientRect().right-A.right)/z+x)+'px '+Math.round(Math.min(0,(text+16*z-A.top)/z+y))+'px'}
+ if(a.style.translate!==v)a.style.translate=v},300);
 </script>
 <style>/* 대회 이름 위 여백 */
 html body .lv .lvt>*{position:relative;top:5px}</style>
