@@ -2138,7 +2138,7 @@ function route(){const h=PRS;
  let nx=h?S.au.findIndex(v=>v.slug===h):-1;if(nx<0&&S.au.length){nx=0;history.replaceState(null,'','#/pair/'+S.au[0].slug)}
  /* first load: everything rises in. Later page changes play the MOVE: the left column stays, the diagram plays its move,
     the black bands draw in one after another. */
- const show=()=>{const oW=$('#prapp .W'),ow=oW&&getComputedStyle(oW).maxWidth;cur=nx;if(!routed||editing||RM()){paint(!routed)}else{paint(false);moveIn();slideW(ow)}routed=true;window.scrollTo(0,0)};
+ const show=()=>{const oW=$('#prapp .W'),ow=oW&&getComputedStyle(oW).maxWidth;cur=nx;if(editing||RM()){paint(!routed)}else if(!routed){paint(false);if(!window.FXSKIP)moveIn()}else{paint(false);moveIn();slideW(ow)}routed=true;window.scrollTo(0,0)};
  show()}
 let routed=false,mvT=0;
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -4291,7 +4291,7 @@ const fxBusy=()=>!!(app.querySelector('.sk,.lvwait')||document.getElementById('l
 window.fxType=(e,delay,id)=>e&&e.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(-20px)'}],{id,delay,duration:900,easing:'steps(9)',fill:'backwards'});
 window.fxDev=(e,delay,id)=>e&&e.animate([{opacity:0,filter:'brightness(2.2) contrast(.3)',offset:0}],{id,delay,duration:1600,easing:'ease-out',fill:'backwards'});
 function riseA(n,t0){if(n!==window.FXN)return;if((fxBusy()||!app.children.length)&&Date.now()-t0<30000)return void requestAnimationFrame(()=>riseA(n,t0)); /* 내용이 그려진 뒤에 시작 */
- if(fxStill()||document.body.dataset.pg==='pf')return;
+ if(fxStill()||document.body.dataset.pg==='pf'||document.body.dataset.pg==='pair')return;
  let k=0;const walk=e=>{if(e.id==='npm'||e.classList.contains('mhph')||e.classList.contains('mstk'))return;
   if(!e.getClientRects().length){if(getComputedStyle(e).display==='contents')[...e.children].forEach(walk);return} /* 홈의 제목·주크박스 묶음(display:contents) 안까지 */
   const pic=/^(IMG|svg|CANVAS|VIDEO)$/i.test(e.tagName)||e.classList.contains('av')||getComputedStyle(e).backgroundImage.includes('url(');
@@ -4511,15 +4511,17 @@ function deskFit(d){d.querySelectorAll('.msh:not(.big)').forEach(s=>{const m=s.q
  m.style.flex='none';m.style.height=h+'px'})}
 /* ---------- memo stickers: pictures cut out with a white sticker edge, placed freely on the memo desk (HOME.mst = [{u,x,y,w,r}], x and w in % of the desk width, y in px) ---------- */
 let STSEL=-1,STDRAG=0;
-/* 메모를 열면 스티커도 글자처럼 타자기 효과. 그 사이에 다시 그려져도 이어서 재생 */
-const STFX={n:-1,t0:0,wait:0};
+/* 메모가 먼저 써지고, 그 위에 스티커가 딱딱 붙음. 그 사이에 다시 그려져도 이어서 재생 */
+const STFX={n:-1,t0:0,at:0,wait:0};
 function stkFx(d){const n=window.FXN;if(fxStill()||window.FXSKIP||document.body.dataset.pg!=='memo')return;const els=[...d.querySelectorAll('.stk')];if(!els.length)return;
- if(STFX.n!==n){Object.assign(STFX,{n,t0:0,wait:Date.now()})}
- const play=()=>els.forEach((e,i)=>{e.style.clipPath='';const left=200+Math.min(i,14)*110-(performance.now()-STFX.t0);if(left>-900)fxType(e,left)});
+ if(STFX.n!==n){Object.assign(STFX,{n,t0:0,at:0,wait:Date.now()})}
+ const play=()=>els.forEach((e,i)=>{e.style.opacity='';const left=STFX.at+i*260-(performance.now()-STFX.t0);if(left>-240)e.animate([{opacity:0,scale:1.35,offset:0},{opacity:1,scale:1.35,offset:.01},{opacity:1,scale:.9,offset:.4},{opacity:1,scale:1,offset:.75},{opacity:1,scale:1}],{delay:left,duration:240,easing:'steps(4,jump-none)',fill:'backwards'})});
  if(STFX.t0)return play();
- els.forEach(e=>e.style.clipPath='inset(0 0 100% 0)');
+ els.forEach(e=>e.style.opacity=0);
  const go=()=>{if(n!==window.FXN||!els[0].isConnected)return;const busy=fxBusy()||els.some(e=>{const m=e.querySelector('img');return m&&!m.complete});
-  if(busy&&Date.now()-STFX.wait<4000)return void requestAnimationFrame(go);if(!STFX.t0)STFX.t0=performance.now();play()};requestAnimationFrame(go)}
+  if(busy&&Date.now()-STFX.wait<4000)return void requestAnimationFrame(go);
+  if(!STFX.t0){STFX.t0=performance.now(); /* 메모의 타자기 효과가 끝나는 시점 뒤에 */
+   STFX.at=150+Math.max(0,...app.getAnimations({subtree:true}).filter(a=>a.effect.getTiming().duration===900).map(a=>a.effect.getComputedTiming().endTime-(a.currentTime||0)))}play()};requestAnimationFrame(()=>requestAnimationFrame(go))}
 function stkPaint(d){d=d||$('#mdk');if(!d)return;const L=(HOME.mst||[]),ed=em();
  const layer=bk=>{let l=d.querySelector(bk?'.mstk.bk':'.mstk:not(.bk)');if(!l){l=document.createElement('div');l.className='mstk'+(bk?' bk':'');bk?d.prepend(l):d.appendChild(l)}l.classList.toggle('ed',ed);return l};
  if(!ed)STSEL=-1;
