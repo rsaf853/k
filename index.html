@@ -2555,7 +2555,7 @@ let enterN=0;
 async function pfEnter(){const n=++enterN,figs=[$('#f0'),$('#f1')];document.body.classList.add('wait');document.getAnimations().forEach(a=>{if(a.id==='enter')a.cancel()});
  await Promise.race([Promise.all([document.fonts.ready,...figs.map(f=>f.decode().catch(()=>{}))]),new Promise(r=>setTimeout(r,2500))]);
  if(n!==enterN)return;names();lines();document.body.classList.remove('wait');requestAnimationFrame(snapMv);
- if(edit||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ if(edit||window.parent.FXSKIP||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const go=(e,k,delay,duration=600,easing='cubic-bezier(.2,.8,.2,1)')=>e&&e.animate(k,{id:'enter',delay,duration,easing,fill:'backwards'});
  const P=window.parent;
  figs.forEach((f,i)=>P.fxDev(f,i*150,'enter'));
@@ -3939,7 +3939,10 @@ function lvHome(){lvData();LVZ=lvGame();const o=LVZ.o,done=lvLen()>=LVZ.n,vp=Str
  app.innerHTML=`<section class="lv"><div class="lvg"><div class="mhfirst${mph?'':' noph'}">${mph?`<figure class="mhph"><img src="${esc(mph)}" alt=""></figure>`:''}<div class="lvt"><div class="lvt1">${em()?'<button class="btn" id="lvedit">EDIT</button>':''}</div><h3 id="lvh3">${esc(tt)}</h3><p id="lvsub">${esc(ts)}</p></div>
  <div class="lvlft"></div><div class="mhdiv"></div><div class="lvrgt">
  <div class="lvpn on" data-lp="juke"><div id="lvjk"></div></div></div></div></section>`;
+ /* 처음 자리 잡는 동안에는 주크박스 크기가 미끄러지듯 바뀌지 않게 */
+ document.body.classList.add('jkhold');clearTimeout(window.JKHT);window.JKHT=setTimeout(()=>document.body.classList.remove('jkhold'),1500);
  lvJuke();jkAuto();
+ requestAnimationFrame(()=>{window.npTick&&npTick();jkFit();jkReveal()}); /* 신문 옆 배치를 화면에 그려지기 전에 확정 */
  }
 
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.lv'))return;const t=e.target;let x;
@@ -4287,21 +4290,32 @@ const fxStill=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fxBusy=()=>!!(app.querySelector('.sk,.lvwait')||document.getElementById('lp'));
 window.fxType=(e,delay,id)=>e&&e.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(-20px)'}],{id,delay,duration:900,easing:'steps(9)',fill:'backwards'});
 window.fxDev=(e,delay,id)=>e&&e.animate([{opacity:0,filter:'brightness(2.2) contrast(.3)',offset:0}],{id,delay,duration:1600,easing:'ease-out',fill:'backwards'});
-function riseA(n,t0){if(n!==window.FXN)return;if(fxBusy()&&Date.now()-t0<30000)return void requestAnimationFrame(()=>riseA(n,t0));
+function riseA(n,t0){if(n!==window.FXN)return;if((fxBusy()||!app.children.length)&&Date.now()-t0<30000)return void requestAnimationFrame(()=>riseA(n,t0)); /* 내용이 그려진 뒤에 시작 */
  if(fxStill()||document.body.dataset.pg==='pf')return;
- let k=0;const walk=e=>{if(e.id==='npm'||!e.getClientRects().length)return;
+ let k=0;const walk=e=>{if(e.id==='npm'||e.classList.contains('mhph')||e.classList.contains('mstk'))return;
+  if(!e.getClientRects().length){if(getComputedStyle(e).display==='contents')[...e.children].forEach(walk);return} /* 홈의 제목·주크박스 묶음(display:contents) 안까지 */
   const pic=/^(IMG|svg|CANVAS|VIDEO)$/i.test(e.tagName)||e.classList.contains('av')||getComputedStyle(e).backgroundImage.includes('url(');
-  const text=!e.children.length||[...e.childNodes].some(c=>c.nodeType===3&&c.data.trim());
+  const text=e.classList.contains('jklyr')||!e.children.length||[...e.childNodes].some(c=>c.nodeType===3&&c.data.trim());
   if(pic)return void fxDev(e,Math.min(k++,14)*70);if(text)return void fxType(e,Math.min(k++,14)*70);[...e.children].forEach(walk)};
  [...app.children].forEach(walk);const im=document.getElementById('im');if(n===1&&im&&im.getClientRects().length)fxDev(im,0)}
 window.npReveal=f=>{if(!f.isConnected)return;f.style.transition='none';f.style.opacity=1;
- let done;try{done=sessionStorage.getItem('npPrinted')}catch(e){done=window.NPD}
- if(fxStill()||done)return;window.NPD=1;try{sessionStorage.setItem('npPrinted','1')}catch(e){}
- const els=[...f.contentDocument.querySelectorAll('article > :not(.grid), #p > p, article aside > *')];
- els.forEach(e=>e.style.clipPath='inset(0 0 100% 0)');const t0=Date.now();
+ if(fxStill()||window.FXSKIP||window.NPD===window.FXN)return;window.NPD=window.FXN;
+ const D=f.contentDocument,H=D.documentElement,Q='article > :not(.grid), #p > p, article aside > *',more=x=>x.tagName==='A'&&(x.dataset.rm||x.textContent.startsWith('Read more'));
+ /* 뒤늦게 붙는 것(Read more 등)까지 차례가 올 때까지 가려둠 */
+ D.head.appendChild(D.createElement('style')).textContent='html.npwait article>:not(.grid),html.npwait #p>p,html.npwait article aside>*,html.npwait article a{clip-path:inset(0 0 100% 0)!important}';H.classList.add('npwait');
+ const t0=Date.now();
  const go=()=>{if(fxBusy()&&Date.now()-t0<8000)return void requestAnimationFrame(go);
-  setTimeout(()=>{els.forEach((e,i)=>{fxType(e,i*90);e.style.clipPath=''});fxDev(f.contentDocument.querySelector('#pzl .bd'),300)},400)};go()};
-const fade=()=>{window.FXN=(window.FXN||0)+1;sweepImgs();const n=window.FXN;requestAnimationFrame(()=>riseA(n,Date.now()))};
+  setTimeout(()=>{const els=[...D.querySelectorAll(Q)].filter(e=>!more(e)),end=els.length*90,s0=performance.now(),done=new WeakSet();
+   const link=()=>D.querySelectorAll('article a').forEach(x=>{if(!more(x)||done.has(x))return;done.add(x);fxType(x,Math.max(0,end-(performance.now()-s0)))});
+   els.forEach((e,i)=>fxType(e,i*90));link();H.classList.remove('npwait');fxDev(D.querySelector('#pzl .bd'),300);
+   const mo=new MutationObserver(link);mo.observe(D.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),end+900)},400)};go()};
+/* 창 크기를 바꾸는 동안에는 주크박스가 미끄러지듯 움직이지 않게 */
+{let t=0;addEventListener('resize',()=>{const R=document.documentElement;R.classList.add('jkrsz');clearTimeout(t);t=setTimeout(()=>R.classList.remove('jkrsz'),900)})}
+const fade=()=>{window.FXN=(window.FXN||0)+1;sweepImgs();const n=window.FXN;
+ /* 한 탭에서 이미 효과로 열린 페이지는 다시 안 함 */
+ const pg=document.body.dataset.pg||'home';let seen=[];try{seen=JSON.parse(sessionStorage.getItem('fxSeen'))||[]}catch(e){seen=window.FXS||[]}
+ window.FXSKIP=seen.includes(pg);if(!window.FXSKIP){window.FXS=seen.concat(pg);try{sessionStorage.setItem('fxSeen',JSON.stringify(window.FXS))}catch(e){}}
+ if(!window.FXSKIP)requestAnimationFrame(()=>riseA(n,Date.now()))};
 let LASTP=null;
 function route(){const pg=location.hash.replace('#/','').split('/')[0];if(pg!=='pf'||!lkOpen('site')||!lkOpen('pf'))pfPage(false);const first=LASTP===null||LASTP!==pg;LASTP=pg;document.body.dataset.pg=pg;const r=route0();if(first)fade();else sweepImgs();return r}
 ['load','error'].forEach(t=>document.addEventListener(t,e=>{if(e.target&&e.target.tagName==='IMG')e.target.classList.add('ld')},true));
@@ -4497,6 +4511,15 @@ function deskFit(d){d.querySelectorAll('.msh:not(.big)').forEach(s=>{const m=s.q
  m.style.flex='none';m.style.height=h+'px'})}
 /* ---------- memo stickers: pictures cut out with a white sticker edge, placed freely on the memo desk (HOME.mst = [{u,x,y,w,r}], x and w in % of the desk width, y in px) ---------- */
 let STSEL=-1,STDRAG=0;
+/* 메모를 열면 스티커도 글자처럼 타자기 효과. 그 사이에 다시 그려져도 이어서 재생 */
+const STFX={n:-1,t0:0,wait:0};
+function stkFx(d){const n=window.FXN;if(fxStill()||window.FXSKIP||document.body.dataset.pg!=='memo')return;const els=[...d.querySelectorAll('.stk')];if(!els.length)return;
+ if(STFX.n!==n){Object.assign(STFX,{n,t0:0,wait:Date.now()})}
+ const play=()=>els.forEach((e,i)=>{e.style.clipPath='';const left=200+Math.min(i,14)*110-(performance.now()-STFX.t0);if(left>-900)fxType(e,left)});
+ if(STFX.t0)return play();
+ els.forEach(e=>e.style.clipPath='inset(0 0 100% 0)');
+ const go=()=>{if(n!==window.FXN||!els[0].isConnected)return;const busy=fxBusy()||els.some(e=>{const m=e.querySelector('img');return m&&!m.complete});
+  if(busy&&Date.now()-STFX.wait<4000)return void requestAnimationFrame(go);if(!STFX.t0)STFX.t0=performance.now();play()};requestAnimationFrame(go)}
 function stkPaint(d){d=d||$('#mdk');if(!d)return;const L=(HOME.mst||[]),ed=em();
  const layer=bk=>{let l=d.querySelector(bk?'.mstk.bk':'.mstk:not(.bk)');if(!l){l=document.createElement('div');l.className='mstk'+(bk?' bk':'');bk?d.prepend(l):d.appendChild(l)}l.classList.toggle('ed',ed);return l};
  if(!ed)STSEL=-1;
@@ -4505,7 +4528,7 @@ function stkPaint(d){d=d||$('#mdk');if(!d)return;const L=(HOME.mst||[]),ed=em();
   const tools=ed&&k===STSEL?`<i class="sth ro" title="drag to turn"></i><i class="sth sz" title="drag to resize"></i><span class="stkc">${nw?`<button type="button" class="bw" data-sa="bw" title="border width" aria-label="Border width ${bw}">${ic(`<circle cx="7" cy="7" r="5" style="stroke-width:${bw?Math.min(4,.8+bw*.45):1};${bw?'':'stroke-dasharray:1.5 1.5'}"/>`)}${bw}</button><label class="sw" title="border colour"><i style="background:${esc(t.bc||'#ffffff')}"></i><input type="color" data-sc value="${esc(t.bc||'#ffffff')}" aria-label="Border colour"></label>`:''}<button type="button" data-sa="up" title="to the top" aria-label="Bring to the top">${ic('<rect x="1.5" y="1.5" width="7" height="7"/><rect x="5.5" y="5.5" width="7" height="7" fill="currentColor"/>')}</button><button type="button" data-sa="bk"${t.bk?' class="on"':''} title="behind the memos" aria-pressed="${!!t.bk}" aria-label="Behind the memos">${ic('<rect x="1.5" y="1.5" width="7" height="7" fill="currentColor"/><rect x="5.5" y="5.5" width="7" height="7" style="fill:var(--bg)"/>')}</button><button type="button" data-sa="x" title="remove" aria-label="Remove">${ic('<path d="M3 3l8 8M11 3l-8 8"/>')}</button></span>`:'';
   return `<div class="stk${cl}" data-st="${k}" style="left:${t.x}%;top:${t.y}px;width:${t.w}%;--r:${t.r||0}deg;--bw:${bw}px;--bc:${esc(t.bc||'#ffffff')};z-index:${k+1}"><img src="${esc(t.u)}" alt="" draggable="false">${tools}</div>`};
  layer(0).innerHTML=L.map((t,k)=>t.bk?'':one(t,k)).join('');layer(1).innerHTML=L.map((t,k)=>t.bk?one(t,k):'').join('');
- d.querySelectorAll('.stk').forEach(el=>{const t=L[+el.dataset.st];if(t&&t.b)stkCv(el,t)})}
+ d.querySelectorAll('.stk').forEach(el=>{const t=L[+el.dataset.st];if(t&&t.b)stkCv(el,t)});stkFx(d)}
 /* new-style stickers: trim the cut edge by a couple of pixels (drops the dark fringe a background cut leaves) and draw a round, smooth outline on a canvas instead of the blocky 4-way CSS shadow */
 const STI=new Map(),STO=new Map();
 function stkCv(el,t){const img=el.querySelector('img'),bw=t.bw==null?2:+t.bw,bc=t.bc||'#ffffff',dw=el.clientWidth;if(!img||!dw)return;
@@ -4786,7 +4809,7 @@ document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let x;
  const draw=tg=>{
   let el=tg,r,f,v=true,view,full;
   if(el===document||el===document.documentElement||el===document.body){el=document.scrollingElement||document.documentElement;full=el.scrollHeight;view=innerHeight;if(full-view<=0)return;f=el.scrollTop/(full-view);r={left:0,top:0,right:innerWidth,bottom:innerHeight,width:innerWidth,height:innerHeight}}
-  else{if(!el.getBoundingClientRect)return;const H=el.scrollHeight-el.clientHeight,W=el.scrollWidth-el.clientWidth;r=el.getBoundingClientRect();if(!r.width||!r.height)return;if(H>1){f=el.scrollTop/H;full=el.scrollHeight;view=el.clientHeight}else if(W>1){v=false;f=el.scrollLeft/W;full=el.scrollWidth;view=el.clientWidth}else return}
+  else{if(!el.getBoundingClientRect||el.classList.contains('jkrack'))return;const H=el.scrollHeight-el.clientHeight,W=el.scrollWidth-el.clientWidth;r=el.getBoundingClientRect();if(!r.width||!r.height)return;if(H>1){f=el.scrollTop/H;full=el.scrollHeight;view=el.clientHeight}else if(W>1){v=false;f=el.scrollLeft/W;full=el.scrollWidth;view=el.clientWidth}else return}
   f=Math.max(0,Math.min(1,f));m.classList.toggle('h',!v);
   if(v){const tr=Math.max(0,r.height-12),len=Math.max(18,tr*view/full);m.style.height=tr+'px';m.style.width='';m.style.transform=`translate(${Math.round(r.right-4)}px,${Math.round(r.top+6)}px)`;th.style.height=len+'px';th.style.width='';th.style.transform=`translateY(${Math.round(f*(tr-len))}px)`}
   else{const tr=Math.max(0,r.width-12),len=Math.max(18,tr*view/full);m.style.width=tr+'px';m.style.height='';m.style.transform=`translate(${Math.round(r.left+6)}px,${Math.round(r.bottom-4)}px)`;th.style.width=len+'px';th.style.height='';th.style.transform=`translateX(${Math.round(f*(tr-len))}px)`}
@@ -4963,6 +4986,8 @@ html:not(.lvtt) body:has(.lv .lvrgt button) .lv .lvrgt{margin-top:0!important;pa
 html.sj-flush body:has(.lv) header,html.sj-flush:not(.lvtt) body:has(.lv .lvrgt button) header{border-bottom:1px solid transparent!important;background-clip:padding-box}
 html.sj-flush header::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:var(--sjline);background:var(--fg)}
 html.sj-flush.sj-flush.sj-flush body:has(.lv .lvrgt button) .lv .lvlft{margin-top:-15px!important}
+/* 주크박스: 처음 열릴 때·창 크기 조절 때는 움직임 없이 */
+body.jkhold .jkrack,body.jkhold .jkrack *,html.jkrsz .jkrack,html.jkrsz .jkrack *{transition:none!important}
 </style>
 <script>
 (()=>{
@@ -5029,6 +5054,13 @@ html body .lv .lvg.lvg .lvt{grid-column:1!important;grid-row:2!important}
 html body .lv .lvg.lvg .lvrgt{grid-column:1!important;grid-row:3!important}
 }
 </style>
+
+<script>/* 신문(iframe) 안에서도 사이트 커서 */
+(()=>{const put=()=>{const d=document.getElementById('npm')?.contentDocument;if(!d||!d.head)return;const c=getComputedStyle(document.documentElement),a=c.getPropertyValue('--cur').trim(),p=c.getPropertyValue('--curp').trim();if(!a||!p)return;
+ let st=d.getElementById('npcur');if(!st){st=d.createElement('style');st.id='npcur';d.head.appendChild(st)}
+ const t=`html,body{cursor:${a}!important}a[href],a[data-rm],button:not(:disabled),summary,[role=button],input[type=checkbox],input[type=radio],input[type=range],input[type=color],#also p,#pzl .bd,#pzl .bd *{cursor:${p}!important}`;
+ if(st.textContent!==t)st.textContent=t};setInterval(put,300);document.addEventListener('load',e=>{if(e.target.id==='npm')put()},true)})();
+</script>
 
 <script>/* 휴대폰: 겹친 신문 그림자 없이 네모 테두리만 */
 setInterval(()=>{const d=document.getElementById('npm')?.contentDocument;if(!d||!d.body)return;
