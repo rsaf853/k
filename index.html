@@ -1316,7 +1316,7 @@ html.mlock,html.mlock body{overflow:hidden}
 .lgl .nb{width:auto;height:auto;display:block;box-shadow:none;background:none;font:800 17px/1 var(--sans);letter-spacing:-.05em;color:var(--line);text-align:left}
 .lgl a.on .nb{font-size:0;width:11px;height:11px;background:var(--fg);margin-top:3px}
 .lgl .tt small{display:none}
-.lgl .tt{flex-direction:column;align-items:stretch}.lgl .lgtg{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:-2px;font:500 11px/1.3 var(--sans);letter-spacing:-.01em;color:color-mix(in srgb,var(--mut) 60%,var(--bg));min-width:0}.lgl .lgtg span{overflow-wrap:anywhere}
+.lgl .tt{flex-direction:column;align-items:stretch}.lgl .lgtg{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:-2px;font:500 11px/1.3 var(--sans);letter-spacing:-.01em;color:color-mix(in srgb,var(--mut) 60%,var(--bg));min-width:0}.lgl .lgsub{display:block;margin-top:-2px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 11px/1.3 var(--sans);color:color-mix(in srgb,var(--mut) 60%,var(--bg))}.lgl .lgtg span{overflow-wrap:anywhere}
 .arx .ai .at .tg{color:color-mix(in srgb,var(--mut) 60%,var(--bg))}.arx .ai .at .tg:hover{color:var(--fg)}
 .lgl .tt .lt{align-items:baseline;font:600 13px/1.35 var(--sans);letter-spacing:-.03em}
 .lgl a.on .tt .lt{font-weight:800}
@@ -4234,7 +4234,7 @@ const lgMk=i=>{const x=new Date(i.created_at);return x.getFullYear()*12+x.getMon
 const lgMl=k=>LG_MN[k%12];
 function lgGroups(L){const m=new Map();L.forEach(it=>{const k=lgMk(it);if(!m.has(k))m.set(k,[]);m.get(k).push(it)});return[...m]}
 function lgTg(i){const t=(i.tags||[]).filter(t=>!spkTag(t)&&!isRt(t));return t.length?`<span class="lgtg">${t.map(x=>`<span>#${esc(x)}</span>`).join('')}</span>`:''}
-function lgList(arr,cur){const ord=logOrd();return arr.map(it=>{const i=G(it),n=ord.findIndex(x=>x.id===i.id)+1;return`<a href="#/log/${i.id}" class="${i.id===cur?'on':''}" data-le="${i.id}"${i.id===cur?' aria-current="true"':''}><span class="nb">${n}</span><span class="tt"><b class="lt">${vb(i)}<span class="ltx">${rti(i)}${esc(i.title||'untitled')}</span></b><small>${date(i.created_at)}</small>${lgTg(i)}</span></a>`}).join('')}
+function lgList(arr,cur){const ord=logOrd();return arr.map(it=>{const i=G(it),n=ord.findIndex(x=>x.id===i.id)+1;return`<a href="#/log/${i.id}" class="${i.id===cur?'on':''}" data-le="${i.id}"${i.id===cur?' aria-current="true"':''}><span class="nb">${n}</span><span class="tt"><b class="lt">${vb(i)}<span class="ltx">${rti(i)}${esc(i.title||'untitled')}</span></b><small>${date(i.created_at)}</small>${!locked(it)&&i.meta?.sub?`<span class="lgsub">${esc(i.meta.sub)}</span>`:''}</span></a>`}).join('')}
 /* LOG: accordion by month. Spines are months; the open month shows its entries on the left and the reading page on the right (phones: vertical accordion of months). */
 function lgNw(arr){const o=logOrd(),m=Math.max(1,...arr.map(it=>o.findIndex(x=>x.id===G(it).id)+1));return 11+9*(String(m).length-1)}
 function lgaHtml(L,cur){return L.length?lgGroups(L).map(([k,arr])=>{const on=arr.some(it=>it.id===cur),it0=arr.find(it=>it.id===cur);return`<section class="lgp${on?' on':''}" data-lg="${k}" data-first="${arr[0].id}"><button class="lgs" type="button" aria-expanded="${on}"><span class="lgg"><b class="lgt">${lgMl(k)} ${Math.floor(k/12)}</b></span><span class="lgn">${arr.length}</span><small class="lgd">${arr.length} ${arr.length===1?'entry':'entries'}</small></button><div class="lgb"><div class="lgl" style="--nw:${lgNw(arr)}px">${lgList(arr,cur)}</div><div class="lgr">${on?essayBody(it0,true):''}</div></div></section>`}).join(''):'<p class="empty">no entries</p>'}
@@ -4294,7 +4294,7 @@ function riseA(n,t0){if(n!==window.FXN)return;if(fxBusy()&&Date.now()-t0<30000)r
   const pic=/^(IMG|svg|CANVAS|VIDEO)$/i.test(e.tagName)||e.classList.contains('av')||getComputedStyle(e).backgroundImage.includes('url(');
   const text=!e.children.length||[...e.childNodes].some(c=>c.nodeType===3&&c.data.trim());
   if(pic)return void fxDev(e,Math.min(k++,14)*70);if(text)return void fxType(e,Math.min(k++,14)*70);[...e.children].forEach(walk)};
- [...app.children].forEach(walk);const im=document.getElementById('im');if(im&&im.getClientRects().length)fxDev(im,0)}
+ [...app.children].forEach(walk);const im=document.getElementById('im');if(n===1&&im&&im.getClientRects().length)fxDev(im,0)}
 window.npReveal=f=>{if(!f.isConnected)return;f.style.transition='none';f.style.opacity=1;
  let done;try{done=sessionStorage.getItem('npPrinted')}catch(e){done=window.NPD}
  if(fxStill()||done)return;window.NPD=1;try{sessionStorage.setItem('npPrinted','1')}catch(e){}
