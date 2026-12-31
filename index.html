@@ -2957,6 +2957,9 @@ button:disabled,#rp button:disabled{cursor:var(--cur,default)!important}
 #dot{-webkit-tap-highlight-color:transparent}
 @media(hover:none){#dot,#dot:hover,#dot:focus,#dot:focus-visible{opacity:0!important;outline:0}}
 </style>
+<style>/* 모바일 코멘트 창: 좌우 테두리를 살려 잘려 보이지 않게 */
+@media (max-width:700px){#stage .say{border:1.5px solid var(--fg);box-shadow:4px 4px 0 var(--fg);width:calc((100% - 4px) * var(--cmwk,1));justify-self:center}}
+</style>
 </script>
 <style>#pffr{position:fixed;left:0;right:0;width:100%;border:0;z-index:6;background:var(--bg)}#pffr[hidden]{display:none}
 body.pfpg #app{visibility:hidden}@media(min-width:701px){body.pfpg footer{position:fixed;left:16px;right:16px;bottom:0;z-index:6}html:has(body.pfpg),body.pfpg{overflow:hidden!important;overscroll-behavior:none}}
