@@ -2948,18 +2948,29 @@ if(ply!==null)lines()}
 </body></html>
 <style>/* 모바일 좌우 여백: 사이트 헤더와 같은 16px */
 @media (max-width:700px){#stage#stage{padding-top:28px;padding-left:16px;padding-right:16px;box-sizing:border-box;width:100%}#stage #head,#stage #n0,#stage #n1,#stage #rp,#stage #mv{padding-left:0;padding-right:0}#stage #bd{box-sizing:border-box}}</style>
+<style>/* 사이트 커서 */
+html,body{cursor:var(--cur,auto)}
+a[href],button:not(:disabled),label,select,summary,input[type=range],input[type=file],input[type=checkbox],[data-rp],[data-king],[data-ply],#ml span span,.fig,.nm,#n0,#n1,.pop,.pop:active,.say,.say:active,body.edit .pop,body.edit .say,body.edit .pop::before,body.edit .say::before{cursor:var(--curp,pointer)!important}
+button:disabled,#rp button:disabled{cursor:var(--cur,default)!important}
+</style>
 </script>
 <style>#pffr{position:fixed;left:0;right:0;width:100%;border:0;z-index:6;background:var(--bg)}#pffr[hidden]{display:none}
-body.pfpg #app{visibility:hidden}body.pfpg footer{position:fixed;left:16px;right:16px;bottom:0;z-index:6}html:has(body.pfpg),body.pfpg{overflow:hidden!important;overscroll-behavior:none}</style>
+body.pfpg #app{visibility:hidden}body.pfpg footer{position:fixed;left:16px;right:16px;bottom:0;z-index:8}html:has(body.pfpg),body.pfpg{overflow:hidden!important;overscroll-behavior:none}</style>
 <script>/* ---------- !! (#/pf) — f4exf4 프로필 페이지. 데이터는 HOME.pf ---------- */
 (()=>{let f=null,ready=false,on=false;
 window.PF={get:()=>HOME.pf,save:async d=>{HOME.pf=d;return(await sb.from('settings').upsert({key:'home',value:HOME})).error},
  upload:x=>upload(x),em:()=>admin&&EM,dark:()=>isDark(),toggle:()=>$('#theme').click()};
-const size=()=>{if(!on)return;const t=Math.max(0,document.querySelector('header').getBoundingClientRect().bottom),b=document.querySelector('footer').offsetHeight;const m=document.querySelector('main').getBoundingClientRect();{const ft=document.querySelector('footer');ft.style.left=m.left+'px';ft.style.right=(document.documentElement.clientWidth-m.right)+'px'}const h=Math.max(240,innerHeight-t-b),over=m.width>t+h,hd=over?t:0,hl=innerWidth<=720?0:Math.max(0,m.left),hr=innerWidth<=720?0:Math.max(0,document.documentElement.clientWidth-m.right);f.style.left='0px';f.style.width=document.documentElement.clientWidth+'px';f.dataset.l=hl;f.style.top=(t-hd)+'px';f.style.height=(h+hd)+'px';f.dataset.t=hd;
+const size=()=>{if(!on)return;const t=Math.max(0,document.querySelector('header').getBoundingClientRect().bottom),b=document.querySelector('footer').offsetHeight;const m=document.querySelector('main').getBoundingClientRect();{const ft=document.querySelector('footer');ft.style.left=m.left+'px';ft.style.right=(document.documentElement.clientWidth-m.right)+'px'}const h=Math.max(240,innerHeight-t-(innerWidth<=700?0:b)),over=m.width>t+h,hd=over?t:0,hl=innerWidth<=720?0:Math.max(0,m.left),hr=innerWidth<=720?0:Math.max(0,document.documentElement.clientWidth-m.right);f.style.left='0px';f.style.width=document.documentElement.clientWidth+'px';f.dataset.l=hl;f.style.top=(t-hd)+'px';f.style.height=(h+hd)+'px';f.dataset.t=hd;
 if(ready){f.contentDocument.documentElement.style.setProperty('--hd',hd+'px');f.contentDocument.documentElement.style.setProperty('--hl',hl+'px');f.contentDocument.documentElement.style.setProperty('--hr',hr+'px');f.contentWindow.dispatchEvent(new Event('resize'))}};
 /* 헤더 자리는 잘라내고, 열린 팝업만 남김 */
 let cut='',raf=0;
-const clip=()=>{const d=f.contentDocument,t=+f.dataset.t||0;let c='';
+/* 휴대폰: 푸터를 화면에 고정하지 않고 pf 내용 맨 끝에서 따라 올라오게 */
+const foot=()=>{const ft=document.querySelector('footer'),e=ready&&f.contentDocument&&f.contentDocument.scrollingElement;let y='';
+ if(innerWidth<=700){const rest=e&&!f.contentDocument.body.classList.contains('wait')?Math.max(0,e.scrollHeight-e.clientHeight-e.scrollTop):1e4;y=`translateY(${Math.min(rest,ft.offsetHeight+80)}px)`}
+ if(ft.style.transform!==y)ft.style.transform=y};
+/* 사이트 커서를 pf 프레임 안에도 */
+const cur=()=>{if(!ready)return;const c=getComputedStyle(document.documentElement),t=f.contentDocument.documentElement.style;['--cur','--curp'].forEach(k=>t.setProperty(k,c.getPropertyValue(k)))};
+const clip=()=>{foot();const d=f.contentDocument,t=+f.dataset.t||0;let c='';
  const L=+f.dataset.l||0;if((t||L)&&ready&&d){const W=f.clientWidth,H=f.clientHeight;c=`M${L} ${t}H${W}V${H}H${L}Z`;
   d.querySelectorAll('.pop.on,.pop.hv,.say.on').forEach(e=>{if(e.style.visibility==='hidden')return;const r=e.getBoundingClientRect(),say=e.classList.contains('say'),x=say?4:0,up=say?10:0;c+=`M${r.left} ${r.top-up}H${r.right+x}V${r.bottom+x}H${r.left}Z`});const ln=d.querySelector('#ln');if(ln&&c){const o=ln.getBoundingClientRect();ln.querySelectorAll('polyline').forEach(pl=>{const q=[...pl.points].map(v=>[v.x+o.left,v.y+o.top]);for(let i=1;i<q.length;i++){const [a,b]=[q[i-1],q[i]],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy);if(!n)continue;const x=-dy/n*2,y=dx/n*2;c+=`M${a[0]-x} ${a[1]-y}L${b[0]-x} ${b[1]-y}L${b[0]+x} ${b[1]+y}L${a[0]+x} ${a[1]+y}Z`}})}c=`path('${c}')`}
  if(c!==cut)f.style.clipPath=cut=c;
@@ -2967,13 +2978,13 @@ const clip=()=>{const d=f.contentDocument,t=+f.dataset.t||0;let c='';
  const hdr=document.querySelector('header'),hb=hdr.getBoundingClientRect().bottom-f.getBoundingClientRect().top,pop=ready&&d&&[...d.querySelectorAll('.pop.on,.pop.hv,.say.on')].some(e=>e.style.visibility!=='hidden'&&e.getBoundingClientRect().top<hb),z=pop||!on?'':'7';if(hdr.style.zIndex!==z)hdr.style.zIndex=z;
  const v=ready&&d&&d.body&&!d.body.classList.contains('wait')?'':'hidden';if(f.style.visibility!==v)f.style.visibility=v};
 const loop=()=>{clip();raf=on?requestAnimationFrame(loop):0};
-window.pfReady=()=>{ready=true;if(on){size();f.contentWindow.pfShow(true)}};
+window.pfReady=()=>{ready=true;cur();if(on){size();f.contentWindow.pfShow(true)}};
 window.pfPage=show=>{const enter=show&&!on;on=show;document.body.classList.toggle('pfpg',show);
- if(!show){document.querySelector('header').style.zIndex='';{const ft=document.querySelector('footer');ft.style.left=ft.style.right=''}if(f){f.hidden=true;if(ready)f.contentWindow.pfHide()}return}
+ if(!show){document.querySelector('header').style.zIndex='';{const ft=document.querySelector('footer');ft.style.left=ft.style.right=ft.style.transform=''}if(f){f.hidden=true;if(ready)f.contentWindow.pfHide()}return}
  if(!f){f=document.createElement('iframe');f.id='pffr';f.title='profile';f.srcdoc=document.getElementById('pfsrc').textContent.replace(/<\\\/script/g,'</scr'+'ipt');document.body.appendChild(f)}
- if(enter)f.style.visibility='hidden';f.hidden=false;scrollTo(0,0);size();if(ready)f.contentWindow.pfShow(enter);if(!raf)loop()};
+ if(enter)f.style.visibility='hidden';f.hidden=false;scrollTo(0,0);cur();size();if(ready)f.contentWindow.pfShow(enter);if(!raf)loop()};
 addEventListener('resize',size);
-const th=()=>{if(ready)f.contentWindow.pfTheme()};
+const th=()=>{cur();if(ready)f.contentWindow.pfTheme()};
 new MutationObserver(th).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',th);
 })();
