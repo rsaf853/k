@@ -2797,7 +2797,7 @@ const fs=make('Popup text',60,170),wd=make('Popup width',60,170),cf=make('Commen
 const pct=(v,k,old,base)=>v[k]||(v[old]?Math.round(v[old]/base*20)*5:100);
 const apply=()=>{const m=mob.matches,v=(S.popUI||{})[mode()]||{},st=document.querySelector('#stage').style;
 const a=pct(v,'fsk','fs',13),b=pct(v,'wk','w',m?100:400),c=pct(v,'cfk','cfs',13.5);
-st.setProperty('--popk',a/100);st.setProperty('--popwk',b/100);st.setProperty('--cmk',c/100);const e=v.cwk||100;st.setProperty('--cmwk',e/100);cw.r.max=m?100:180;const h=v.h||0;h?st.setProperty('--poph',h+(m?'vh':'cqh')):st.removeProperty('--poph');
+st.setProperty('--popk',a/100);st.setProperty('--popwk',b/100);st.setProperty('--cmk',c/100);const e=v.cwk||100;st.setProperty('--cmwk',e/100);cw.r.max=m?100:180;const h=v.h||0;h?st.setProperty('--poph',m?h*window.parent.innerHeight/100+'px':h+'cqh'):st.removeProperty('--poph');
 wd.r.max=m?100:170;
 [[fs,a],[wd,b],[cf,c],[cw,e]].forEach(([x,n])=>{x.r.value=n;x.o.textContent=x.r.value+'%'});ph.r.value=h||20;ph.o.textContent=h?h+'%':'Auto'};
 const put=(k,val)=>{S.popUI=S.popUI||{};(S.popUI[mode()]=S.popUI[mode()]||{})[k]=+val;dirty=true;apply();[0,1].forEach(i=>place(document.querySelector('#p'+i),i,'pos',i));document.querySelectorAll('.say').forEach((d,k)=>place(d,'s'+k,'sayPos',k));lines()};
@@ -2952,38 +2952,43 @@ if(ply!==null)lines()}
 html,body{cursor:var(--cur,auto)}
 a[href],button:not(:disabled),label,select,summary,input[type=range],input[type=file],input[type=checkbox],[data-rp],[data-king],[data-ply],#ml span span,.fig,.nm,#n0,#n1,.pop,.pop:active,.say,.say:active,body.edit .pop,body.edit .say,body.edit .pop::before,body.edit .say::before{cursor:var(--curp,pointer)!important}
 button:disabled,#rp button:disabled{cursor:var(--cur,default)!important}
+@media(max-width:700px){html,body{overflow:hidden;overscroll-behavior:auto!important}body:not(.edit) #stage#stage{padding-bottom:12px}}
 /* 휴대폰: 탭한 뒤 남는 회색 네모(편집 버튼) 숨김 */
 #dot{-webkit-tap-highlight-color:transparent}
 @media(hover:none){#dot,#dot:hover,#dot:focus,#dot:focus-visible{opacity:0!important;outline:0}}
 </style>
 </script>
 <style>#pffr{position:fixed;left:0;right:0;width:100%;border:0;z-index:6;background:var(--bg)}#pffr[hidden]{display:none}
-body.pfpg #app{visibility:hidden}body.pfpg footer{position:fixed;left:16px;right:16px;bottom:0;z-index:8}html:has(body.pfpg),body.pfpg{overflow:hidden!important;overscroll-behavior:none}</style>
+body.pfpg #app{visibility:hidden}@media(min-width:701px){body.pfpg footer{position:fixed;left:16px;right:16px;bottom:0;z-index:6}html:has(body.pfpg),body.pfpg{overflow:hidden!important;overscroll-behavior:none}}
+@media(max-width:700px){#pffr{position:absolute}body.pfpg #app{display:none}}</style>
 <script>/* ---------- !! (#/pf) — f4exf4 프로필 페이지. 데이터는 HOME.pf ---------- */
 (()=>{let f=null,ready=false,on=false;
 window.PF={get:()=>HOME.pf,save:async d=>{HOME.pf=d;return(await sb.from('settings').upsert({key:'home',value:HOME})).error},
  upload:x=>upload(x),em:()=>admin&&EM,dark:()=>isDark(),toggle:()=>$('#theme').click()};
-const size=()=>{if(!on)return;const t=Math.max(0,document.querySelector('header').getBoundingClientRect().bottom),b=document.querySelector('footer').offsetHeight;const m=document.querySelector('main').getBoundingClientRect();{const ft=document.querySelector('footer');ft.style.left=m.left+'px';ft.style.right=(document.documentElement.clientWidth-m.right)+'px'}const h=Math.max(240,innerHeight-t-(innerWidth<=700?0:b)),over=m.width>t+h,hd=over?t:0,hl=innerWidth<=720?0:Math.max(0,m.left),hr=innerWidth<=720?0:Math.max(0,document.documentElement.clientWidth-m.right);f.style.left='0px';f.style.width=document.documentElement.clientWidth+'px';f.dataset.l=hl;f.style.top=(t-hd)+'px';f.style.height=(h+hd)+'px';f.dataset.t=hd;
+const size=()=>{if(!on)return;if(phone()){const ft=document.querySelector('footer');ft.style.left=ft.style.right='';if(f){flow();if(ready)f.contentWindow.dispatchEvent(new Event('resize'))}return}unflow();const t=Math.max(0,document.querySelector('header').getBoundingClientRect().bottom),b=document.querySelector('footer').offsetHeight;const m=document.querySelector('main').getBoundingClientRect();{const ft=document.querySelector('footer');ft.style.left=m.left+'px';ft.style.right=(document.documentElement.clientWidth-m.right)+'px'}const h=Math.max(240,innerHeight-t-b),over=m.width>t+h,hd=over?t:0,hl=innerWidth<=720?0:Math.max(0,m.left),hr=innerWidth<=720?0:Math.max(0,document.documentElement.clientWidth-m.right);f.style.left='0px';f.style.width=document.documentElement.clientWidth+'px';f.dataset.l=hl;f.style.top=(t-hd)+'px';f.style.height=(h+hd)+'px';f.dataset.t=hd;
 if(ready){f.contentDocument.documentElement.style.setProperty('--hd',hd+'px');f.contentDocument.documentElement.style.setProperty('--hl',hl+'px');f.contentDocument.documentElement.style.setProperty('--hr',hr+'px');f.contentWindow.dispatchEvent(new Event('resize'))}};
 /* 헤더 자리는 잘라내고, 열린 팝업만 남김 */
 let cut='',raf=0;
-/* 휴대폰: 푸터를 화면에 고정하지 않고 pf 내용 맨 끝에서 따라 올라오게 */
-const foot=()=>{const ft=document.querySelector('footer'),e=ready&&f.contentDocument&&f.contentDocument.scrollingElement;let y='';
- if(innerWidth<=700){const rest=e&&!f.contentDocument.body.classList.contains('wait')?Math.max(0,e.scrollHeight-e.clientHeight-e.scrollTop):1e4;y=`translateY(${Math.min(rest,ft.offsetHeight+80)}px)`}
- if(ft.style.transform!==y)ft.style.transform=y};
+/* 휴대폰: 프레임을 내용 높이만큼 늘려 다른 페이지처럼 문서 전체가 스크롤되게 */
+const phone=()=>innerWidth<=700;
+const flow=()=>{const m=document.querySelector('main'),w=ready&&f.contentDocument&&f.contentDocument.getElementById('wrap');
+ const h=Math.ceil((w&&w.offsetHeight)||innerHeight),top=m.getBoundingClientRect().top+scrollY;
+ const set=(el,k,v)=>{if(el.style[k]!==v)el.style[k]=v};
+ set(m,'flex','none');set(m,'padding','0');set(m,'height',h+'px');set(f,'left','0px');set(f,'width',document.documentElement.clientWidth+'px');set(f,'top',top+'px');set(f,'height',h+'px');f.dataset.t=f.dataset.l=0};
+const unflow=()=>{const m=document.querySelector('main');m.style.flex=m.style.padding=m.style.height=''};
 /* 사이트 커서를 pf 프레임 안에도 */
 const cur=()=>{if(!ready)return;const c=getComputedStyle(document.documentElement),t=f.contentDocument.documentElement.style;['--cur','--curp'].forEach(k=>t.setProperty(k,c.getPropertyValue(k)))};
-const clip=()=>{foot();const d=f.contentDocument,t=+f.dataset.t||0;let c='';
+const clip=()=>{if(phone())flow();const d=f.contentDocument,t=+f.dataset.t||0;let c='';
  const L=+f.dataset.l||0;if((t||L)&&ready&&d){const W=f.clientWidth,H=f.clientHeight;c=`M${L} ${t}H${W}V${H}H${L}Z`;
   d.querySelectorAll('.pop.on,.pop.hv,.say.on').forEach(e=>{if(e.style.visibility==='hidden')return;const r=e.getBoundingClientRect(),say=e.classList.contains('say'),x=say?4:0,up=say?10:0;c+=`M${r.left} ${r.top-up}H${r.right+x}V${r.bottom+x}H${r.left}Z`});const ln=d.querySelector('#ln');if(ln&&c){const o=ln.getBoundingClientRect();ln.querySelectorAll('polyline').forEach(pl=>{const q=[...pl.points].map(v=>[v.x+o.left,v.y+o.top]);for(let i=1;i<q.length;i++){const [a,b]=[q[i-1],q[i]],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy);if(!n)continue;const x=-dy/n*2,y=dx/n*2;c+=`M${a[0]-x} ${a[1]-y}L${b[0]-x} ${b[1]-y}L${b[0]+x} ${b[1]+y}L${a[0]+x} ${a[1]+y}Z`}})}c=`path('${c}')`}
  if(c!==cut)f.style.clipPath=cut=c;
  /* 평소엔 헤더가 맨 위(화면이 뚫고 나오지 않게), 팝업이 헤더 자리까지 올라온 때만 팝업이 위 */
- const hdr=document.querySelector('header'),hb=hdr.getBoundingClientRect().bottom-f.getBoundingClientRect().top,pop=ready&&d&&[...d.querySelectorAll('.pop.on,.pop.hv,.say.on')].some(e=>e.style.visibility!=='hidden'&&e.getBoundingClientRect().top<hb),z=pop||!on?'':'7';if(hdr.style.zIndex!==z)hdr.style.zIndex=z;
+ const hdr=document.querySelector('header'),hb=hdr.getBoundingClientRect().bottom-f.getBoundingClientRect().top,pop=ready&&d&&[...d.querySelectorAll('.pop.on,.pop.hv,.say.on')].some(e=>e.style.visibility!=='hidden'&&e.getBoundingClientRect().top<hb),z=!on?'':phone()||!pop?'7':'';if(hdr.style.zIndex!==z)hdr.style.zIndex=z;
  const v=ready&&d&&d.body&&!d.body.classList.contains('wait')?'':'hidden';if(f.style.visibility!==v)f.style.visibility=v};
 const loop=()=>{clip();raf=on?requestAnimationFrame(loop):0};
 window.pfReady=()=>{ready=true;cur();if(on){size();f.contentWindow.pfShow(true)}};
 window.pfPage=show=>{const enter=show&&!on;on=show;document.body.classList.toggle('pfpg',show);
- if(!show){document.querySelector('header').style.zIndex='';{const ft=document.querySelector('footer');ft.style.left=ft.style.right=ft.style.transform=''}if(f){f.hidden=true;if(ready)f.contentWindow.pfHide()}return}
+ if(!show){document.querySelector('header').style.zIndex='';{const ft=document.querySelector('footer');ft.style.left=ft.style.right='';unflow()}if(f){f.hidden=true;if(ready)f.contentWindow.pfHide()}return}
  if(!f){f=document.createElement('iframe');f.id='pffr';f.title='profile';f.srcdoc=document.getElementById('pfsrc').textContent.replace(/<\\\/script/g,'</scr'+'ipt');document.body.appendChild(f)}
  if(enter)f.style.visibility='hidden';f.hidden=false;scrollTo(0,0);cur();size();if(ready)f.contentWindow.pfShow(enter);if(!raf)loop()};
 addEventListener('resize',size);
