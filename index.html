@@ -2952,6 +2952,9 @@ if(ply!==null)lines()}
 html,body{cursor:var(--cur,auto)}
 a[href],button:not(:disabled),label,select,summary,input[type=range],input[type=file],input[type=checkbox],[data-rp],[data-king],[data-ply],#ml span span,.fig,.nm,#n0,#n1,.pop,.pop:active,.say,.say:active,body.edit .pop,body.edit .say,body.edit .pop::before,body.edit .say::before{cursor:var(--curp,pointer)!important}
 button:disabled,#rp button:disabled{cursor:var(--cur,default)!important}
+/* 휴대폰: 탭한 뒤 남는 회색 네모(편집 버튼) 숨김 */
+#dot{-webkit-tap-highlight-color:transparent}
+@media(hover:none){#dot,#dot:hover,#dot:focus,#dot:focus-visible{opacity:0!important;outline:0}}
 </style>
 </script>
 <style>#pffr{position:fixed;left:0;right:0;width:100%;border:0;z-index:6;background:var(--bg)}#pffr[hidden]{display:none}
