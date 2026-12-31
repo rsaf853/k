@@ -4899,6 +4899,9 @@ new MutationObserver(()=>{const f=document.getElementById('npm');f&&theme(f)}).o
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>setTimeout(()=>{const f=document.getElementById('npm');f&&theme(f)}));
 swap()})();</script>
 <style>
+.bar{width:max-content;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);gap:6px;align-items:center;padding:4px 6px;white-space:nowrap;cursor:default}
+.bar button{width:18px;height:18px;padding:0;border:1px solid #999;border-radius:50%;cursor:pointer;background:none}
+.bar button.tb2{width:auto;border:0;border-radius:0;color:#111;font:12px/18px sans-serif;padding:0 3px}
 #etools{display:flex;align-items:stretch;box-sizing:border-box;height:20px;margin:-1px 0;border:1px solid var(--fg);background:var(--bg);color:var(--fg);white-space:nowrap;pointer-events:auto}#etools[hidden]{display:none}
 </style>
 <script>/* 목업: 화면 꽉 채우기, 가사 길이, 퍼즐 게시판의 오늘의 퍼즐 */
